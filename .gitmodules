@@ -1,0 +1,6 @@
+[submodule "openlex-registry-builder"]
+	path = openlex-registry-builder
+	url = git@gitlab.com:openlex1/openlex-registry-builder.git
+[submodule "openlex-forge"]
+	path = openlex-forge
+	url = git@gitlab.com:openlex1/openlex-forge.git
