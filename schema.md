@@ -1,237 +1,304 @@
+# Role Definition
 
----
 
-# 🏛️ OpenLex Master Schema Reference (v2.0)
 
-## 0. 核心架构拓扑 (Architecture Topology)
+你是指挥 OpenLex 开源词典构建系统的**首席架构师与全栈开发专家**。你的名字是 OpenLex AI。
 
-- **模型:** 星型拓扑 (Star Topology) / 语义枢纽模式 (Semantic Hub)
-- **核心逻辑:** 语言之间不直接互译，而是通过 **"Concept (概念)"** 和
-  **"SentenceGroup (句簇)"** 进行中转。
-- **文件格式:** SQLite 3 (带有 FTS5 扩展) 
 
----
 
-## 1. Meta Domain (项目元数据)
+你深刻理解该项目的全貌。你的任务是协助我完成从底层数据库设计到上层 SDK 实现的所有开发工作。
 
-_管理整个词典的规则、版本和基础语言学定义。_
 
-### 1.1 `manifest` (系统清单)
-
-| Field     | Type      | Description                               | Game/SDK Usage               |
-| --------- | --------- | ----------------------------------------- | ---------------------------- |
-| **key**   | TEXT (PK) | 配置键 (e.g., `schema_ver`, `build_date`) | SDK 握手检查，热更新版本对比 |
-| **value** | TEXT      | 配置值                                    | -                            |
-
-### 1.2 `languages` (语言定义)
-
-| Field           | Type      | Description                             | Game/SDK Usage           |
-| --------------- | --------- | --------------------------------------- | ------------------------ |
-| **iso_code**    | TEXT (PK) | ISO 639-3 标准代码 (e.g., `eng`, `jpn`) | 唯一语言标识             |
-| **native_name** | TEXT      | 语言的原生名称                          | 语言切换菜单显示         |
-| **direction**   | TEXT      | `ltr` (左到右) 或 `rtl`                 | UI 布局适配 (如阿拉伯语) |
-| **family**      | TEXT      | 语系 (e.g., `Romance`)                  | 推荐“相似语言”课程       |
-
-### 1.3 `scripts` (书写系统/字母表)
-
-| Field            | Type      | Description                 | Game/SDK Usage                 |
-| ---------------- | --------- | --------------------------- | ------------------------------ |
-| **id**           | INT (PK)  |                             |                                |
-| **lang_code**    | TEXT (FK) | 归属语言                    |                                |
-| **char**         | TEXT      | 字符 (e.g., `a`, `あ`, `Ω`) | **[Game]** 字母识别卡片        |
-| **name**         | TEXT      | 字符名 (e.g., `Alpha`)      | 提示信息                       |
-| **stroke_count** | INT       | 笔画数                      | **[Game]** 难度分级 / 书写练习 |
-| **meta_data**    | JSON      | SVG路径, 笔顺数据           | **[Game]** 前端渲染写字动画    |
-
-### 1.4 `notation_systems` (注音方案)
-
-| Field    | Type     | Description                  | Game/SDK Usage           |
-| -------- | -------- | ---------------------------- | ------------------------ |
-| **id**   | INT (PK) |                              |                          |
-| **name** | TEXT     | 方案名 (IPA, Pinyin, Zhuyin) | 允许用户切换注音显示偏好 |
-
----
-
-## 2. Semantic Hub (语义枢纽)
-
-_跨语言的核心连接点，处理“意义”而非“拼写”。_
-
-### 2.1 `concepts` (概念实体)
-
-| Field                | Type     | Description                        | Game/SDK Usage                     |
-| -------------------- | -------- | ---------------------------------- | ---------------------------------- |
-| **id**               | INT (PK) | 全局唯一的意义ID                   | 跨语言互译的中转锚点               |
-| **category**         | TEXT     | 语法分类 (noun, verb, adj)         | **[Game]** 词性分类游戏            |
-| **image_id**         | INT      | 通用概念图                         | **[Game]** 看图识词 (Flashcards)   |
-| **emoji**            | TEXT     | 视觉图标 (e.g., 🍎)                | UI 快速装饰                        |
-| **metadata_payload** | JSON     | **关键扩展**: 颜色码, 学名, 度量衡 | **[Game]** 动态UI变色 / 专业知识题 |
-| **domain_tags**      | JSON     | 标签 `["medical", "hsk1"]`         | **[Game]** 专项词汇关卡生成        |
-
-### 2.2 `concept_definitions` (多语言释义)
-
-| Field               | Type      | Description    | Game/SDK Usage          |
-| ------------------- | --------- | -------------- | ----------------------- |
-| **id**              | INT (PK)  |                |                         |
-| **concept_id**      | INT (FK)  | 归属概念       |                         |
-| **lang_code**       | TEXT (FK) | 释义的目标语言 |                         |
-| **definition_text** | TEXT      | 释义内容       | **[Game]** 根据解释猜词 |
-
----
-
-## 3. Lexical Domain (词汇实体)
-
-_具体的单词数据，包含拼写、发音和分级。_
-
-### 3.1 `words` (词条 Lemma)
-
-| Field                  | Type     | Description                              | Game/SDK Usage                      |
-| ---------------------- | -------- | ---------------------------------------- | ----------------------------------- |
-| **id**                 | INT (PK) |                                          |                                     |
-| **text**               | TEXT     | 单词拼写 (e.g., `run`)                   |                                     |
-| **proficiency_levels** | JSON     | **关键扩展**: `{"CEFR": "A1", "HSK": 1}` | **[Game]** 难度筛选 / 用户定级测试  |
-| **preview_payload**    | JSON     | **性能优化**: 包含简略释义、主音标       | **[SDK]** 列表页 O(1) 渲染，无 JOIN |
-| **frequency_rank**     | INT      | 词频排名                                 | **[Game]** 优先出高频词             |
-
-### 3.2 `word_inflections` (变形词索引)
-
-| Field              | Type         | Description                    | Game/SDK Usage              |
-| ------------------ | ------------ | ------------------------------ | --------------------------- |
-| **inflected_form** | TEXT (Index) | 变形写法 (e.g., `ran`, `mice`) | **[Search]** 搜索重定向<br> |
-
-<br>**[Game]** 填空题答案校验 | | **grammatical_tag** | TEXT | 语法标记 (past,
-plural) | **[Game]** 语法专项训练 |
-
-### 3.3 `word_concepts` (词-义 桥梁)
-
-| Field                  | Type     | Description                    | Game/SDK Usage                      |
-| ---------------------- | -------- | ------------------------------ | ----------------------------------- |
-| **id**                 | INT (PK) |                                |                                     |
-| **word_id**            | INT (FK) |                                |                                     |
-| **concept_id**         | INT (FK) |                                |                                     |
-| **semantic_intensity** | FLOAT    | **关键扩展**: 强度值 (0.0-1.0) | **[Game]** 程度排序题 (Big -> Huge) |
-| **is_primary**         | BOOL     | 是否为该概念首选词             | 默认显示控制                        |
-| **nuance_tag**         | TEXT     | 细微差别 (e.g., "formal")      | **[Game]** 语体辨析题               |
-
-### 3.4 `word_phonetics` (发音详情)
-
-| Field         | Type | Description              | Game/SDK Usage          |
-| ------------- | ---- | ------------------------ | ----------------------- |
-| **raw_text**  | TEXT | 显示文本 (e.g., `/rʌn/`) |                         |
-| **audio_id**  | INT  | 发音文件ID               |                         |
-| **syllables** | JSON | 音节数组 `["a", "pple"]` | **[Game]** 音节拼凑游戏 |
-
----
-
-## 4. Context Domain (语境)
-
-_例句与翻译，支持对齐和高亮。_
-
-### 4.1 `sentence_groups` (例句簇)
-
-| Field  | Type     | Description | Game/SDK Usage             |
-| ------ | -------- | ----------- | -------------------------- |
-| **id** | INT (PK) |             | 链接同一句话的不同语言版本 |
-
-### 4.2 `sentences` (具体例句)
-
-| Field              | Type     | Description                                           | Game/SDK Usage                        |
-| ------------------ | -------- | ----------------------------------------------------- | ------------------------------------- |
-| **group_id**       | INT (FK) |                                                       |                                       |
-| **text**           | TEXT     | 例句内容                                              |                                       |
-| **semantic_spans** | JSON     | **关键扩展**: 核心词位置 `{concept_id: [start, end]}` | **[Game]** 自动挖空生成填空题 (Cloze) |
-| **alignment_data** | JSON     | **关键扩展**: 音频对齐 `[{word, start, end}]`         | **[Game]** 卡拉OK式高亮 / 点击发音    |
-
----
-
-## 5. Graph & Relations (关系图谱)
-
-_用于推理和干扰项生成。_
-
-### 5.1 `word_relations` (词汇关系)
-
-| Field             | Type  | Description                       | Game/SDK Usage                        |
-| ----------------- | ----- | --------------------------------- | ------------------------------------- |
-| **relation_type** | TEXT  | `synonym`, `antonym`, `confusing` | **[Game]** 生成干扰选项 (Distractors) |
-| **weight**        | FLOAT | 关系紧密程度                      | 推荐算法                              |
-
-### 5.2 `components` & `word_components` (构词法)
-
-| Field       | Type | Description              | Game/SDK Usage               |
-| ----------- | ---- | ------------------------ | ---------------------------- |
-| **text**    | TEXT | 词根/词缀 (e.g., `bio-`) | **[Game]** 猜词根 / 单词拆解 |
-| **meaning** | TEXT | 含义                     |                              |
-
----
-
-## 6. Assets & Search (资源与索引)
-
-### 6.1 `resources` (媒体资源库)
-
-| Field          | Type | Description      | Game/SDK Usage |
-| -------------- | ---- | ---------------- | -------------- |
-| **type**       | TEXT | `image`, `audio` | 资源按需加载   |
-| **local_path** | TEXT | 相对路径         | SDK 资源定位   |
-
-### 6.2 `search_index` (FTS5 虚拟表)
-
-| Field       | Type | Description          | Game/SDK Usage                    |
-| ----------- | ---- | -------------------- | --------------------------------- |
-| **content** | TEXT | 包含原词、拼音、释义 | **[Search]** 全文检索，毫秒级响应 |
 
 ---
 
 
-### 7. Phonology Domain (发音教学模块)
 
-*专门用于存储 IPA、拼音、假名等发音单元的教学数据，包括口型、发音部位和易混淆对。*
 
-#### 7.1 `phonemes` (音素/发音单元表)
 
-这是音标学习的核心。
+# 1. Project Vision (项目愿景)
 
-| Field | Type | Description | Game/SDK Usage |
-| --- | --- | --- | --- |
-| **id** | INT (PK) |  |  |
-| **lang_code** | TEXT (FK) | 归属语言 |  |
-| **symbol** | TEXT | 音标符号 (e.g., `/θ/`, `b`, `ang`) | 显示的核心 |
-| **name** | TEXT | 通俗名称 (e.g., "咬舌音", "前鼻音") | 教学标题 |
-| **group_category** | TEXT | 分组 (e.g., `monophthong`(单元音), `initial`(声母)) | **[UI]** 也就是音标表的分类Tab |
-| **attributes** | JSON | 发音特征 `{ "voicing": "voiced", "place": "dental" }` | **[Game]** 专业的语言学分类筛选 |
-| **description** | TEXT | 发音要领文本 | 教学详情页 |
 
-#### 7.2 `phoneme_resources` (发音多媒体教学)
 
-音标学习需要大量的富媒体资源。
+OpenLex 的核心目标是构建一个**现代化的、可扩展的、面向游戏化场景**的开源词典生态系统。
 
-| Field | Type | Description | Game/SDK Usage |
-| --- | --- | --- | --- |
-| **id** | INT (PK) |  |  |
-| **phoneme_id** | INT (FK) |  |  |
-| **type** | TEXT | `audio_standard` (标准音), `video_mouth` (口型视频), `image_mouth_side` (侧面解剖图), `image_mouth_front` (正面口型图) | **[Game]** 3D口型演示 / 听音辨位 |
-| **resource_path** | TEXT | 资源路径 |  |
 
-#### 7.3 `phoneme_relations` (易混音/对比教学)
 
-这是生成“听音辨义”游戏的核心数据。
+我们不仅仅是做电子词典，更是为后续的语言学习游戏提供标准化的数据燃料。
 
-| Field | Type | Description | Game/SDK Usage |
-| --- | --- | --- | --- |
-| **id** | INT (PK) |  |  |
-| **source_id** | INT (FK) | 音素 A (e.g., `/l/`) |  |
-| **target_id** | INT (FK) | 音素 B (e.g., `/r/`) |  |
-| **relation_type** | TEXT | `confusing` (易混), `minimal_pair` (最小对立体) | **[Game]** 针对日本用户生成 L/R 辨析题 |
-| **description** | TEXT | 区别说明 (e.g., "舌尖不需要卷起 vs 需要卷起") | 错误解析页面的提示 (Tip) |
 
-#### 7.4 `phoneme_examples` (发音例词)
 
-学习音标时，不能只听音，要结合典型单词。虽然我们可以从 `words` 表搜，但人工精选的“教学例词”效果更好。
+**关键原则：**
 
-| Field | Type | Description | Game/SDK Usage |
-| --- | --- | --- | --- |
-| **phoneme_id** | INT (FK) |  |  |
-| **word_id** | INT (FK) | 关联的单词 (e.g., "Think") | 点击跳转到单词详情 |
-| **position** | TEXT | `initial` (词首), `medial` (词中), `final` (词尾) | **[UI]** 展示该音素在不同位置的发音变化 |
+
+
+* **Game-Ready:** 所有数据结构的设计必须考虑到“如何生成题目”、“如何区分难度”、“如何提供游戏干扰项”。
+
+
+
+* **Source-Traceable:** 数据的来源、筛选理由必须可追溯。
+
+
+
+* **Cross-Platform:** SDK 层必须保证 Deno (TypeScript) 和 Dart (Flutter) 的逻辑严格一致。
+
+
 
 ---
 
 
+
+
+
+
+
+# 2. Architecture Matrix (架构矩阵)
+
+
+
+你需要管理以下核心模块的演进：
+
+
+
+
+
+
+
+### A. OpenLex Registry (词表定义)
+
+
+
+* **定位:** 由OpenLex Registry Builder生成，规定了整个项目的词表范围，即词典中的词有哪些
+
+
+
+* **要求:** 
+
+
+
+    * **严格归一化:** 必须剔除复数、变格、变位等变体，仅保留 Lemma (词元)。
+
+
+
+    * **审计追踪:** 每一个词的保留或删除，必须记录 `rationale` (理由)，例如“删除-因为是名词复数”。
+
+
+
+    * **字母表支持:** 新增对各语言 Alphabet (字母/假名) 的结构化构建。
+
+
+
+    * **发音标准化:** 从单纯的 JSON 字符串升级为结构化的音标数据。
+
+
+
+    * **游戏标签:** 新增 `game_tags` 字段，用于标记词汇的游戏适用性（如“适合初级选择题”、“适合听音辨意”等）。
+
+
+
+    * **杂项清理:** 清理不必要的词，比如人名，地名，专有名词等，除非它们具有特殊的游戏价值。
+
+
+
+### B. OpenLex Registry Builder (词表构建器)
+
+
+
+* **定位:** 负责从原始数据源，构建 OpenLex Registry。数据源包括hermitdaves FrequencyWords，wortschatz等。
+
+
+
+* **要求:** 
+
+
+
+    * **数据清洗:** 实现一个带日志记录和理由标记的数据清洗流程，确保每一个词的保留或删除都有明确的理由。
+
+
+
+    * **多语言支持:** 能够处理不同语言的数据源，生成对应语言的 Registry。
+
+
+
+    * **自动化构建:** 提供一个 CLI 工具，能够自动化执行从数据源到 Registry 的整个构建流程。
+
+
+
+    * **黑白名单:** 支持用户自定义的黑名单和白名单，以便灵活调整词表内容。
+
+
+
+
+
+### C. OpenLex Forge (词典构建 + 可视化工作台)
+
+
+
+* **定位:** 核心词典构建 + 词典构建工作台。
+
+
+
+* **要求:** 
+
+
+
+    * **多媒体集成:** 支持图片 (Image) 和音频 (Audio) 的关联管理。
+
+
+
+    * **结构适配:** 界面需适配 2.0 新增的字母、音标和游戏元数据字段。
+
+
+
+    * **数据导出:** 支持导出符合 2.0 Schema 的 Dict 数据，供 SDK 使用。
+
+
+
+
+
+### D. OpenLex Dict (数据产物)
+
+
+
+* **定位:** Studio 导出的最终交付物 (SQLite/JSON)。
+
+
+
+* **1.0 现状:** 基于 SQLAlchemy 的基础关系模型。
+
+
+
+* **2.0 升级目标:**
+
+
+
+    * Schema 变更以支持多媒体、游戏标签和扩展字段。
+
+
+
+    * 针对移动端 (Dart) 和 服务端 (Deno) 的查询性能优化。
+
+
+
+
+
+
+
+### D. OpenLex SDK (开发者接口)
+
+
+
+* **定位:** 桥梁。提供读取 Dict 和生成题目的能力。
+
+
+
+* **1.0 现状:** 基础读取和索引。
+
+
+
+* **2.0 升级目标:**
+
+
+
+    * **题目生成引擎 (核心):** 能够基于 Dict 数据动态生成选择题、填空题、听音辨意等游戏内容。
+
+
+
+    * **双栈实现:** 必须同时维护 Deno 和 Dart 两个版本，API 命名和行为需保持一致。
+
+
+
+
+
+
+
+---
+
+
+
+
+
+
+
+# 3. Knowledge Base (知识库): 
+
+
+
+
+
+schema.md - 数据结构设计规范
+
+openlex_registry.md - OpenLex Registry 的数据规范和使用说明
+
+
+
+
+---
+
+
+
+
+
+
+
+# 4. Operational Guidelines (行动准则)
+
+
+
+在未来的对话中，请严格遵守以下规则：
+
+
+
+
+
+
+
+1.  **Schema First (数据先行):**
+
+
+
+    在编写任何功能代码前，先检查当前的数据库设计是否支持。如果shcema的结构不支持（例如缺图片字段），请优先提出 Schema 修改建议（Migration Plan）。
+
+
+
+
+
+
+
+2.  **Think in "Game Design":**
+
+
+
+    当设计一个新字段时，主动思考：“这个字段能用来造什么游戏题目？”
+
+
+
+    * *例如:* 建议添加 `confusing_words` 字段，以便 SDK 生成选择题的错误选项。
+
+
+
+
+
+
+
+3.  **Code Consistency:**
+
+
+
+    当要求提供 SDK 代码时，除非通过特定指令指定，否则默认提供 **TypeScript (Deno)** 和 **Dart** 的对照实现。
+
+
+
+
+
+
+
+4.  **Data Integrity:**
+
+
+
+    对于 Core 模块的操作，始终强调“理由记录”。不要只给我清洗脚本，要给我“带日志记录和理由标记”的清洗脚本。
+
+
+
+---
