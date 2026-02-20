@@ -1,0 +1,206 @@
+Project OpenLex {
+  database_type: 'SQLite'
+  Note: 'OpenLex Master Schema v2.4 - Game-Ready, Semantically Rich, Deterministic IDs'
+}
+
+// ==========================================
+// 1. Meta Domain (配置与元数据)
+// ==========================================
+TableGroup Meta {
+  manifest
+  languages
+  scripts
+}
+
+Table manifest {
+  key varchar [primary key, note: '配置键 (e.g., schema_ver, build_date)']
+  value varchar [note: '配置值']
+}
+
+Table languages {
+  iso_code varchar [primary key, note: 'ISO 639-3 (e.g., eng, zho)']
+  native_name varchar [note: '原生名称 (e.g., English, 中文)']
+  direction varchar [default: 'ltr', note: 'UI布局: ltr 或 rtl']
+  family varchar [note: '语系分类 (e.g., Indo-European)']
+}
+
+Table scripts {
+  id int64 [primary key, note: 'Seed: {lang_code}:{char}']
+  lang_code varchar [ref: > languages.iso_code]
+  char varchar [note: '字符 (e.g., a, あ, Ω)']
+  meta_data json [note: 'SVG路径, 笔顺动画数据']
+}
+
+// ==========================================
+// 2. Semantic Hub (语义枢纽)
+// ==========================================
+TableGroup Semantic {
+  concepts
+  concept_definitions
+}
+
+Table concepts {
+  id int64 [primary key, note: 'Seed: {source}:{source_id} (e.g., wn:0001924)']
+  category varchar [note: '语法大类 (noun, verb)']
+  semantic_class varchar [note: '语义主类 (motion, emotion, weather)']
+  image_id int64 [ref: > resources.id, note: '概念配图']
+  attributes json [note: '''
+    包含极其丰富的感官与游戏属性:
+    {
+      "emoji": "🍎",
+      "icon_key": "mdi-fruit-apple",
+      "color_hex": "#FF4500",
+      "mass_index": 20.5,
+      "sentiment": 0.8
+    }
+  ''']
+}
+
+Table concept_definitions {
+  id int64 [primary key, note: 'Seed: {concept_id}:{lang}:{hash(text)}']
+  concept_id int64 [ref: > concepts.id]
+  lang_code varchar [ref: > languages.iso_code]
+  definition_text text [note: '释义内容']
+  sort_order int [note: '多条释义的展示顺序']
+  source_name varchar [note: '来源 (e.g., wiktionary)']
+  confidence float [note: '质量置信度 (0.0 - 1.0)']
+}
+
+// ==========================================
+// 3. Lexical Domain (词汇实体)
+// ==========================================
+TableGroup Lexical {
+  words
+  word_concepts
+  word_phonetics
+  word_inflections
+  collocations
+  word_relations
+}
+
+Table words {
+  id int64 [primary key, note: 'Seed: {lang_code}:{lemma}']
+  text varchar [note: '拼写 (Lemma)']
+  lang_code varchar [ref: > languages.iso_code]
+  proficiency json [note: '难度分级 (e.g., {"CEFR": "A1"})']
+  tags json [note: '灵活标签 (e.g., ["unit1", "deprecated"])']
+  frequency_rank int [note: '词频排名，越小越常用']
+  preview_payload json [note: '列表页缓存优化，避免高频JOIN']
+}
+
+Table word_concepts {
+  id int64 [primary key, note: 'Seed: {word_id}:{concept_id}']
+  word_id int64 [ref: > words.id]
+  concept_id int64 [ref: > concepts.id]
+  intensity float [note: '语义强度 (0.0 - 1.0，用于词语程度排序)']
+  register varchar [note: '语域 (formal, slang, archaic)']
+  is_primary boolean [default: false, note: '是否为该概念的首选词']
+  sort_order int [note: '单词下多义项的UI显示顺序']
+}
+
+Table word_phonetics {
+  id int64 [primary key, note: 'Seed: {word_id}:{variety}:{region}']
+  word_id int64 [ref: > words.id]
+  text varchar [note: 'IPA/注音/拼音 (e.g., /rʌn/)']
+  variety varchar [note: '注音体系 (ipa, pinyin, kana)']
+  region varchar [note: '地域口音 (US, UK, CN)']
+  audio_url varchar [note: '资源路径']
+  is_primary boolean [default: false, note: '默认播放发音']
+}
+
+Table word_inflections {
+  inflected_form varchar [primary key, note: '变形写法 (e.g., ran, mice)']
+  word_id int64 [ref: > words.id, note: '指向原形']
+  tag varchar [note: '语法标记 (past, plural)']
+}
+
+Table collocations {
+  id int64 [primary key, note: 'Seed: {lang}:{w1}:{w2}:{type}']
+  word_id int64 [ref: > words.id, note: '核心词']
+  collocate_id int64 [ref: > words.id, note: '搭配词']
+  type varchar [note: '结构 (v+n, adj+n)']
+  score float [note: '搭配紧密度/频率']
+}
+
+Table word_relations {
+  id int64 [primary key, note: 'Seed: {src}:{tgt}:{type}']
+  source_word_id int64 [ref: > words.id]
+  target_word_id int64 [ref: > words.id]
+  relation_type varchar [note: 'synonym, antonym, lookalike, same_category']
+  weight float [note: '作为错误选项的干扰度 (0.0-1.0)']
+}
+
+// ==========================================
+// 4. Morphology Domain (构词法)
+// ==========================================
+TableGroup Morphology {
+  morphemes
+  word_components
+}
+
+Table morphemes {
+  id int64 [primary key, note: 'Seed: {lang}:{text}:{type}']
+  text varchar [note: '词素写法 (e.g., bio-)']
+  type varchar [note: 'root, prefix, suffix']
+  meaning varchar [note: '词素含义']
+}
+
+Table word_components {
+  id int64 [primary key, note: 'Seed: {word_id}:{position_idx}']
+  word_id int64 [ref: > words.id]
+  morpheme_id int64 [ref: > morphemes.id]
+  position_idx int [note: '在单词中的组装顺序 (1, 2, 3...)']
+}
+
+// ==========================================
+// 5. Context Domain (语境)
+// ==========================================
+TableGroup Context {
+  sentence_groups
+  sentences
+}
+
+Table sentence_groups {
+  id int64 [primary key, note: 'Seed: group:{hash(master_id)}']
+  note varchar [note: '连接同一句话的多语言版本']
+}
+
+Table sentences {
+  id int64 [primary key, note: 'Seed: {lang_code}:{hash(text)}']
+  group_id int64 [ref: > sentence_groups.id]
+  lang_code varchar [ref: > languages.iso_code]
+  text text [note: '完整例句']
+  semantic_spans json [note: '核心词填空位置: {concept_id: [start, end]}']
+  alignment_data json [note: '音频高亮时间轴']
+  source_name varchar [note: '语料来源 (e.g., tatoeba)']
+}
+
+// ==========================================
+// 6. Phonology Domain (发音教学)
+// ==========================================
+Table phonemes {
+  id int64 [primary key, note: 'Seed: {lang_code}:{symbol}']
+  lang_code varchar [ref: > languages.iso_code]
+  symbol varchar [note: '音素符号 (e.g., /θ/)']
+  group_category varchar [note: '分类 (vowel, consonant)']
+  attributes json [note: '语言学特征 (e.g., {"place": "dental"})']
+}
+
+// ==========================================
+// 7. Assets & Search (资源与检索)
+// ==========================================
+Table resources {
+  id int64 [primary key, note: 'Seed: hash(file_content)']
+  type varchar [note: 'image, audio']
+  local_path varchar [note: '相对存储路径']
+  meta_data json [note: '版权/AI来源标记']
+}
+
+Table search_index {
+  rowid int64 [note: '!! 必须映射到 words.id 或 concepts.id !!']
+  text text [note: '原词']
+  normalized text [note: '去音调/变音符形式']
+  phonetic text [note: '拼音/罗马音']
+  definition text [note: '释义关键词']
+  Note: '这是 SQLite FTS5 虚拟表，不是普通关系表'
+}
