@@ -1,0 +1,138 @@
+// =====================================================================================
+// 🌌 OpenLex Forge: Master Concept Seed Schema (v2.5 白金终极版)
+// 定位: Python 生产端的绝对真理源 (Single Source of Truth)
+// 终极护甲: SQLite 原生兼容、状态机联动约束、空值逻辑自洽
+// =====================================================================================
+
+// -------------------------------------------------------------------------------------
+// 🧬 强类型枚举区 (Strict Enums)
+// -------------------------------------------------------------------------------------
+
+Enum pos_enum {
+  ADJ, ADP, ADV, AUX, CCONJ, DET, INTJ, NOUN, NUM, PART, PRON, PROPN, SCONJ, SYM, VERB, X
+}
+
+Enum status_enum {
+  draft
+  reviewed
+  published
+  deprecated 
+}
+
+Enum relation_enum {
+  is_a, part_of, antonym, causes, used_for, has_attribute, requires         
+}
+
+Enum source_enum {
+  wordnet
+  wikidata
+  conceptnet
+  manual_curation   
+  llm_inferred
+}
+
+Enum cefr_enum {
+  A1, A2, B1, B2, C1, C2
+}
+
+// -------------------------------------------------------------------------------------
+// 📦 核心概念表 (The Absolute Nodes)
+// -------------------------------------------------------------------------------------
+
+Table master_concepts {
+  id varchar [pk, note: "绝对主键。Q-Node 或 LEX_ 自定义 ID"]
+  
+  replaced_by_id varchar [ref: > master_concepts.id, note: "废弃时必须指向新节点"]
+  
+  english_anchor varchar [note: "辅助入口词，可为空"]
+  universal_pos pos_enum [not null]
+  
+  universal_meaning text 
+  
+  // 🚀 核心重构 2: 移除 not null，依靠下方的 CHECK 与 meaning 联动
+  meaning_source source_enum 
+  
+  wordnet_id varchar 
+  emoji varchar
+  color_hex varchar
+  
+  global_cefr cefr_enum 
+  curation_status status_enum [default: 'draft']
+  
+  created_at timestamp [default: `now()`]
+  updated_at timestamp
+  
+  indexes {
+    wordnet_id [unique]
+  }
+
+  Note: '''
+  DATABASE_CONSTRAINTS:
+  -- 🚀 核心重构 1: 纯正 SQLite 兼容的 GLOB 模式校验
+  1. CONSTRAINT chk_id_format CHECK (id GLOB 'Q*' OR id GLOB 'LEX_*')
+  
+  -- 🚀 核心重构 3: 状态机联动 - 废弃状态必须有替代者，非废弃状态绝不能有替代者
+  2. CONSTRAINT chk_deprecated_replacement CHECK (
+      (curation_status = 'deprecated' AND replaced_by_id IS NOT NULL) OR 
+      (curation_status != 'deprecated' AND replaced_by_id IS NULL)
+  )
+  
+  -- 🚀 核心重构 2: 空值悖论防御 - 释义与来源同生共死
+  3. CONSTRAINT chk_meaning_source CHECK (
+      (universal_meaning IS NULL AND meaning_source IS NULL) OR 
+      (universal_meaning IS NOT NULL AND meaning_source IS NOT NULL)
+  )
+  '''
+}
+
+// -------------------------------------------------------------------------------------
+// 🏷️ 游戏主题与多维标签网络 (Semantic Tags)
+// -------------------------------------------------------------------------------------
+
+Table semantic_tags {
+  id varchar [pk]
+  name varchar [not null, unique]
+  description text
+  created_at timestamp [default: `now()`]
+  // 🚀 核心重构 4: 找回丢失的时间戳
+  updated_at timestamp 
+}
+
+Table concept_tag_links {
+  concept_id varchar [ref: > master_concepts.id, not null]
+  tag_id varchar [ref: > semantic_tags.id, not null]
+  
+  contextual_cefr cefr_enum 
+  source_name source_enum [not null]
+  
+  created_at timestamp [default: `now()`]
+  
+  indexes {
+    (concept_id, tag_id) [unique]
+  }
+}
+
+// -------------------------------------------------------------------------------------
+// 🕸️ 跨语言的通用本体关系 (Universal Ontology)
+// -------------------------------------------------------------------------------------
+
+Table universal_relations {
+  source_concept_id varchar [ref: > master_concepts.id, not null]
+  target_concept_id varchar [ref: > master_concepts.id, not null]
+  relation_type relation_enum [not null]
+  source_name source_enum [not null] 
+  
+  confidence_score float [not null]
+  
+  created_at timestamp [default: `now()`]
+  
+  indexes {
+    (source_concept_id, target_concept_id, relation_type, source_name) [pk]
+  }
+  
+  Note: '''
+  DATABASE_CONSTRAINTS:
+  1. CONSTRAINT chk_score_range CHECK (confidence_score >= 0.0 AND confidence_score <= 1.0)
+  2. CONSTRAINT chk_llm_cap CHECK (source_name != 'llm_inferred' OR confidence_score <= 0.8)
+  '''
+}
