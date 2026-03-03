@@ -1,0 +1,14 @@
+# 锻造厂全局设定
+database:
+  mongo_uri: "mongodb://localhost:27017/openlex_lake"
+  pg_uri: "postgresql://user:pass@localhost:5432/openlex_warehouse"
+
+network:
+  proxy_url: "http://127.0.0.1:10808" # 代理配置
+  timeout_seconds: 300
+
+plugins:
+  kaikki:
+    force_update_download: false  # 是否强制覆盖已有的 jsonl
+    target_languages:
+      - "est"

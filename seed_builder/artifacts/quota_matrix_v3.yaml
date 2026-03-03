@@ -1,0 +1,201 @@
+version: "3.6"
+total_target: 3007
+
+domains:
+  proper_nouns:
+    buckets:
+      - name: "Core Countries"
+        quota: 50
+        pos: "PROPN"
+        strategy: "sparql_shallow"
+        sparql_base: "?concept wdt:P31 wd:Q6256"
+      - name: "Major Cities"
+        quota: 30
+        pos: "PROPN"
+        strategy: "sparql_shallow"
+        sparql_base: "?concept wdt:P31 wd:Q515"
+      - name: "Continents & Oceans"
+        quota: 12  # 7洲+5洋=12，全库上限，降配额至实际容量
+        pos: "PROPN"
+        strategy: "sparql_shallow"
+        sparql_base: "?concept wdt:P31 ?type. VALUES ?type { wd:Q5101 wd:Q8162 }"
+      - name: "Core Languages"
+        quota: 25
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        sparql_base: "?concept wdt:P31 wd:Q34770"
+      - name: "Nationalities"
+        quota: 25
+        pos: "ADJ"
+        strategy: "sparql_shallow"
+        sparql_base: "?concept wdt:P31 wd:Q231002"
+
+  concrete_entities:
+    buckets:
+      - name: "People, Family & Occupations"
+        quota: 180
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # Q28640=profession, Q12737077=occupation, Q4164871=position（直接 P31，无 P279*）
+        sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q28640 wd:Q12737077 wd:Q4164871 wd:Q842318 }"
+      - name: "Food & Drinks"
+        quota: 200
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # Q746549=dish, Q40050=drink（pizza/burger/coffee 均直接 P31=Q746549/Q40050）
+        sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q746549 wd:Q40050 wd:Q11032 }"
+      - name: "House & Furniture"
+        quota: 150
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # Q14745=furniture piece, Q811979=architectural element, Q220=room
+        sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q14745 wd:Q811979 wd:Q220 }"
+      - name: "Places & Buildings"
+        quota: 100
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # Q41176=building（大量建筑直接 P31=Q41176）
+        sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q41176 wd:Q4022 wd:Q12280 }"
+      - name: "Animals"
+        quota: 150
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # Q16521=taxon + P105=Q7432(species) + P1843英语俨名过滤，只返回有英文常用名的知名物种
+        sparql_base: "?concept wdt:P31 wd:Q16521 . ?concept wdt:P105 wd:Q7432 . ?concept wdt:P1843 ?name . FILTER(lang(?name) = \"en\")"
+      - name: "Plants & Trees"
+        quota: 40
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # Q756=plant, Q8450=tree, Q11004=herbaceous plant — P31 直接实例，无传递闭包
+        sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q756 wd:Q8450 wd:Q11004 }"
+      - name: "Nature & Weather"
+        quota: 120
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # Q11741=natural phenomenon, Q2472587=meteorological phenomenon, Q55193=landform
+        sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q11741 wd:Q2472587 wd:Q55193 }"
+      - name: "Tech, Education & Office"
+        quota: 100
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # Q7397=software type, Q2166=word processor? No: Q7397=software, Q3918=university, Q9842=primary school
+        sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q7397 wd:Q3918 wd:Q15621286 }"
+      - name: "Time & Calendar"
+        quota: 80
+        pos: "NOUN"
+        strategy: "hybrid_curation"
+        fallback_file: "${WORKSPACE_ROOT}/seed_builder/manual_seeds/time_anchors.json"
+        # sparql_base 留空（hybrid 会先尝试 SPARQL；此处无 SPARQL 直接走 fallback）
+      - name: "Body Parts & Health"
+        quota: 80
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # Q4936952=body part of animal, Q12140=medication
+        sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q4936952 wd:Q12140 wd:Q12147 }"
+      - name: "Clothing & Accessories"
+        quota: 70
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # Q11460=clothing（shirt/pants 等直接 P31=Q11460）
+        sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q11460 wd:Q2111585 }"
+      - name: "Transport & Travel"
+        quota: 50
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # Q1361065=vehicle type, Q11436=aircraft, Q42889=watercraft type
+        sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q1361065 wd:Q11436 wd:Q42889 }"
+      - name: "Sports & Arts"
+        quota: 150
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # Q349=sport（足球/篮球直接 P31=Q349）, Q11862829=art type
+        sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q349 wd:Q11862829 wd:Q2743 }"
+      - name: "Musical Instruments & Genres"
+        quota: 50
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # Q34379=musical instrument（吉他/钢琴等直接 P31=Q34379），Q188451=music genre
+        sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q34379 wd:Q188451 }"
+
+  abstract_nouns:
+    buckets:
+      - name: "Emotions, Ideas & Society"
+        quota: 130
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # WordNet 3.1 名词后缀 -n，涵盖所有节点编号，移除编号开头限制，排除已归入 emoji bucket 的项
+        sparql_base: "?concept wdt:P2888 ?wn . FILTER(CONTAINS(STR(?wn), \"/wn31/\") && STRENDS(STR(?wn), \"-n\")) . MINUS { ?concept wdt:P487 ?e }"
+      - name: "Math, Relations & Quantities"
+        quota: 80
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # Q11563=number concept，Q47574=unit of measurement
+        sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q11563 wd:Q47574 }"
+      - name: "Economy & Work"
+        quota: 70
+        pos: "NOUN"
+        strategy: "sparql_shallow"
+        # Q8134=economic sector，Q4830453=business
+        sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q8134 wd:Q4830453 }"
+
+  verbs:
+    buckets:
+      - name: "L0 Core Verbs"
+        quota: 10 # 💡 缩减至10，与脚本人工生成的数量完全对应，避开熔断
+        pos: "VERB"
+        strategy: "hybrid_curation"
+        fallback_file: "${WORKSPACE_ROOT}/seed_builder/manual_seeds/l0_verbs.json"
+        strict_quota: true  
+      - name: "L1 Extended Verbs"
+        quota: 590
+        pos: "VERB"
+        strategy: "lexeme_sparql"
+        # sparql_base = Wikidata Lexeme 词性类目 Q-ID：Q24905=verb
+        sparql_base: "Q24905"
+
+  descriptions:
+    buckets:
+      - name: "Core Adjectives"
+        quota: 250
+        pos: "ADJ"
+        strategy: "lexeme_sparql"
+        # sparql_base = Wikidata Lexeme 词性类目 Q-ID：Q34698=adjective
+        sparql_base: "Q34698"
+      - name: "Colors & Shapes"
+        quota: 50
+        pos: "ADJ"
+        strategy: "hybrid_curation"
+        sparql_base: "?concept wdt:P31 wd:Q1075"  # Q1075=color 实例（red/blue 等）
+        fallback_file: "${WORKSPACE_ROOT}/seed_builder/manual_seeds/colors_shapes.json"
+        strict_quota: true
+      - name: "Core Adverbs"
+        quota: 100
+        pos: "ADV"
+        strategy: "hybrid_curation"
+        fallback_file: "${WORKSPACE_ROOT}/seed_builder/manual_seeds/core_adverbs.json"
+
+  function_words:
+    buckets:
+      - name: "Prepositions"
+        quota: 6 # 对应人工脚本数量
+        pos: "ADP"
+        strategy: "manual_curation"
+        fallback_file: "${WORKSPACE_ROOT}/seed_builder/manual_seeds/prepositions.json"
+        strict_quota: true  
+      - name: "Conjunctions & Articles"
+        quota: 6 # 对应人工脚本数量
+        pos: "CCONJ" 
+        strategy: "manual_curation"
+        fallback_file: "${WORKSPACE_ROOT}/seed_builder/manual_seeds/conjunctions_articles.json"
+        strict_quota: true  
+      - name: "Pronouns"
+        quota: 10 # 对应人工脚本数量
+        pos: "PRON"
+        strategy: "manual_curation"
+        fallback_file: "${WORKSPACE_ROOT}/seed_builder/manual_seeds/pronouns.json"
+        strict_quota: true  
+      - name: "Number System"
+        quota: 43 # 对应人工脚本数量
+        pos: "NUM"
+        strategy: "script_generated"
+        strict_quota: true
