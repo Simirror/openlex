@@ -18,7 +18,7 @@ OpenLex v3.1 是一个概念驱动、游戏化就绪、多语言强关联的开�
 
 2. Data Forge (数据锻造厂): Python 编写，基于 `uv` Workspace 的 ELT 流水线。使用 MongoDB 作为数据湖，Pydantic 清洗，Meilisearch 模糊对齐，最终入库 PostgreSQL，受严苛 DBML 枚举与约束保护，最后导出单文件 SQLite。调度系统强制使用 Dagster。
 
-3. Engine Core (服务端引擎): Rust 编写，编译目标为 `wasm32-wasi`。在 Deno 服务端通过 WASI 直读 SQLite 文件。纯无状态纯函数设计，出题防重与用户进度交由外部 Redis/PG 管理。API 接口强制使用 Component Model (`wit-bindgen`) 生成类型安全的 TypeScript 定义。
+3. Engine Core (服务端引擎): Rust 编写，编译目标为 `wasm32-wasi`。在 Deno 服务端通过 WASI 直读 SQLite 文件。纯无状态纯函数设计，出题防重与用户进度交由外部 Deno KV 管理。API 接口强制使用 Component Model (`wit-bindgen`) 生成类型安全的 TypeScript 定义。
 
 
 

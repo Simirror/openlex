@@ -1,9 +1,10 @@
+import hashlib
 import os
 import json
 import urllib.request
 from pathlib import Path
 from dagster import asset, AssetExecutionContext
-from pymongo import MongoClient, UpdateOne
+from pymongo import MongoClient, UpdateOne, ASCENDING
 from tqdm import tqdm  # 🚀 引入进度条神器
 
 from data_forge.core_config import settings
@@ -72,74 +73,73 @@ def kaikki_raw_files(context: AssetExecutionContext) -> dict[str, Path]:
     return downloaded_paths
 
 
-@asset(group_name="data_lake", description="2. 将本地 JSONL 灌入 MongoDB 数据湖")
-def kaikki_mongodb_collection(
-    context: AssetExecutionContext, kaikki_raw_files: dict[str, Path]
-) -> str:
-    # 🚀 防御性探针：将超时时间从默认的 30 秒缩短为 3 秒 (Fail-Fast)
+@asset(group_name="data_lake", description="2. 将本地 JSONL 灌入 MongoDB 数据湖 (指纹防线版)")
+def kaikki_mongodb_collection(context: AssetExecutionContext, kaikki_raw_files: dict[str, Path]) -> str:
     client = MongoClient(settings.database.mongo_uri, serverSelectionTimeoutMS=3000)
-
-    try:
-        # 发送 ping 命令测试连接
-        client.admin.command("ping")
-        context.log.info("🔌 MongoDB 数据湖连接成功，通道已建立。")
-    except Exception as e:
-        # 🚀 架构级降级策略：打出警告并抛出异常
-        context.log.error(f"❌ 无法连接到 MongoDB: {e}")
-        context.log.warning(
-            "💾 降级生效：数据已安全保留在本地磁盘！等待数据库恢复后，请在 Dagster 中重试本节点。"
-        )
-        raise  # 必须 raise，让 Dagster 知道这个资产失败了，切断下游传递
-
     db = client["openlex_lake"]
     total_inserted = 0
-
-    # 这里的 lang 现在是纯粹的 iso3 代码 (如 'est', 'eng')
+    total_skipped = 0
+    
     for iso3, filepath in kaikki_raw_files.items():
-        # 🚀 集合命名绝对标准化：kaikki_raw_est
         collection = db[f"kaikki_raw_{iso3}"]
+        
+        # 🚀 1. 建立基于文档指纹的唯一索引 (替代原来极其缓慢的复合比对)
+        collection.create_index([("_doc_hash", ASCENDING)], unique=True)
+        
+        # -----------------------------------------------------------
+        # 🚀 2. 架构师防线：抽取已有哈希，构建 O(1) 内存集
+        # -----------------------------------------------------------
+        context.log.info(f"🔍 正在扫描数据湖，提取已入库的 {iso3.upper()} 词汇指纹...")
+        # 仅查询 _doc_hash 字段，极大节省内存
+        existing_hashes = {
+            doc["_doc_hash"] for doc in collection.find({"_doc_hash": {"$exists": True}}, {"_doc_hash": 1, "_id": 0})
+        }
+        context.log.info(f"🛡️ 内存防线建立完毕！已缓存 {len(existing_hashes)} 个历史指纹。")
 
         operations = []
         batch_size = 5000
         file_size = os.path.getsize(filepath)
-
-        with (
-            open(filepath, "r", encoding="utf-8") as f,
-            tqdm(
-                total=file_size, unit="B", unit_scale=True, desc=f"Mongo {iso3.upper()}"
-            ) as pbar,
-        ):
-
-            for line_num, line in enumerate(f):
-                pbar.update(len(line.encode("utf-8")))
-
+        
+        with open(filepath, 'r', encoding='utf-8') as f, \
+             tqdm(total=file_size, unit='B', unit_scale=True, desc=f"Mongo {iso3.upper()}") as pbar:
+             
+            for line in f:
+                # 记录物理读取进度
+                pbar.update(len(line.encode('utf-8')))
+                
+                # 🚀 核心拦截：计算当前原始文本行的 MD5 指纹
+                line_hash = hashlib.md5(line.encode('utf-8')).hexdigest()
+                
+                # 如果指纹存在，说明这行数据连一个标点符号都没变过，直接放过！
+                if line_hash in existing_hashes:
+                    total_skipped += 1
+                    continue
+                
                 try:
                     doc = json.loads(line)
-                    # 🚀 打上 ISO-639-3 的思想钢印，为后续流转铺平道路
-                    doc["_source_lang_iso3"] = iso3
-
+                    doc['_source_lang_iso3'] = iso3 
+                    doc['_doc_hash'] = line_hash # 烙上唯一指纹
+                    
                     operations.append(
                         UpdateOne(
-                            {
-                                "word": doc.get("word"),
-                                "pos": doc.get("pos"),
-                                "senses": doc.get("senses"),
-                            },
+                            {"_doc_hash": line_hash}, # 极速匹配
                             {"$set": doc},
-                            upsert=True,
+                            upsert=True
                         )
                     )
+                    
                     if len(operations) >= batch_size:
                         collection.bulk_write(operations)
                         total_inserted += len(operations)
                         operations = []
-
+                        
                 except json.JSONDecodeError:
-                    pass  # 静默跳过脏格式
-
+                    pass # 静默跳过脏格式
+                    
+        # 处理尾部数据
         if operations:
             collection.bulk_write(operations)
             total_inserted += len(operations)
 
-    context.log.info(f"🎉 入湖完毕！总计写入 {total_inserted} 条文档。")
-    return "SUCCESS_LAKE_INGESTION"
+    context.log.info(f"🎉 Kaikki 增量入湖完毕！新写入: {total_inserted} 条，极速跳过: {total_skipped} 条。")
+    return "SUCCESS_KAIKKI_INCREMENTAL_INGESTION"

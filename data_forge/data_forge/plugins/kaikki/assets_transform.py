@@ -1,3 +1,5 @@
+import json
+
 import mmh3  # 使用 MurmurHash3 生成 64位 int 主键 (需在 pyproject.toml 补充 mmh3)
 from typing import List, Dict, Any
 from dagster import asset, AssetExecutionContext
@@ -31,7 +33,9 @@ def generate_word_id(lang_id: str, lemma: str, pos: str) -> int:
     description="从 MongoDB 抽取清洗 Kaikki 数据，并批量灌入 PostgreSQL",
 )
 def kaikki_pg_warehouse(
-    context: AssetExecutionContext, kaikki_mongodb_collection: str
+    context: AssetExecutionContext,
+    kaikki_mongodb_collection: str,
+    pg_warehouse_schema: str,
 ) -> dict:
     mongo_client = MongoClient(settings.database.mongo_uri)
     db = mongo_client["openlex_lake"]
@@ -40,62 +44,73 @@ def kaikki_pg_warehouse(
     stats = {"processed": 0, "inserted": 0, "dlq_dropped": 0}
     BATCH_SIZE = 2000
 
-    # 🚀 架构师核心修复：声明一个轻量级的词汇表结构，仅包含 Upsert 需要感知的列
     words_table = table(
-        "words", column("id"), column("ipa"), column("traits"), column("updated_at")
+        "words",
+        column("id"),
+        column("lang_id"),  # 补齐
+        column("lemma"),  # 补齐
+        column("pos"),  # 补齐
+        column("ipa"),
+        column("traits"),
+        column("updated_at"),
     )
 
-    for lang in settings.plugins.get("kaikki").target_languages:
-        collection_name = f"kaikki_raw_{lang.lower()}"
+    for lang_meta in settings.plugins.get("kaikki").target_languages:
+        iso3 = lang_meta.iso_639_3  # 提取纯正的 iso-639-3 代码 (如 'est')
+        # 🚀 修复：使用 iso3 拼接集合名称
+        collection_name = f"kaikki_raw_{iso3}"
         collection = db[collection_name]
-
-        # 使用 yield 流式读取 MongoDB，防 OOM
         cursor = collection.find(no_cursor_timeout=True)
 
-        batch_words = []
+        # 🚀 修复 1：将 list 升级为 dict，彻底阻断批次内 ID 重复
+        batch_words_dict = {}
 
         try:
             for raw_doc in cursor:
                 stats["processed"] += 1
-
-                # -----------------------------------------
-                # ⚔️ 关卡 1: Pydantic 严格内存清洗
-                # -----------------------------------------
                 try:
-                    # 将松散的 dict 压入强类型的模型
-                    clean_word = KaikkiWordRecord(**raw_doc)
+                    record = KaikkiWordRecord(**raw_doc)
+                    word_id = generate_word_id(iso3, record.word, record.pos)
+
+                    new_senses = [s.model_dump() for s in record.senses]
+                    new_ipa = record.get_best_ipa()
+
+                    if word_id in batch_words_dict:
+                        # 💥 🚀 修复 2：发生批次内碰撞！完美合并 Senses 数据，不丢失任何词源
+                        existing_traits = json.loads(
+                            batch_words_dict[word_id]["traits"]
+                        )
+                        existing_traits["senses"].extend(new_senses)
+                        batch_words_dict[word_id]["traits"] = json.dumps(
+                            existing_traits
+                        )
+
+                        # 如果之前没发音，现在有了，就补上
+                        if not batch_words_dict[word_id]["ipa"] and new_ipa:
+                            batch_words_dict[word_id]["ipa"] = new_ipa
+                    else:
+                        # 全新词汇，正常记录
+                        batch_words_dict[word_id] = {
+                            "id": word_id,
+                            "lang_id": iso3,
+                            "lemma": record.word,
+                            "pos": record.pos,
+                            "ipa": new_ipa,
+                            "traits": json.dumps({"senses": new_senses}),
+                        }
                 except Exception as e:
-                    # 脏数据拦截！不阻断主流程，记录入 DLQ
                     stats["dlq_dropped"] += 1
-                    # 真实生产中这里应将 raw_doc 写入特定的 dlq_records 表或集合
                     continue
-
-                # -----------------------------------------
-                # ⚔️ 关卡 2: 映射到 DBML 物理表结构
-                # -----------------------------------------
-                word_id = generate_word_id(lang, clean_word.word, clean_word.pos)
-                best_ipa = clean_word.get_best_ipa()
-
-                batch_words.append(
-                    {
-                        "id": word_id,
-                        "lang_id": lang,
-                        "lemma": clean_word.word,
-                        "pos": clean_word.pos,  # 已在 Pydantic 层被映射为标准 pos
-                        "ipa": best_ipa,
-                        "source_name": "kaikki",
-                        # JSON 类型字段需转储
-                        "traits": {"senses_count": len(clean_word.senses)},
-                    }
-                )
 
                 # -----------------------------------------
                 # ⚔️ 关卡 3: 批量落盘 PostgreSQL
                 # -----------------------------------------
-                if len(batch_words) >= BATCH_SIZE:
+                if len(batch_words_dict) >= BATCH_SIZE:
                     with pg_engine.begin() as conn:
-                        # 🚀 修复：将 text("words") 替换为 words_table
-                        stmt = insert(words_table).values(batch_words)
+                        # 🚀 修复 3：提取 dict 的 values 转为 list 发给 SQL
+                        stmt = insert(words_table).values(
+                            list(batch_words_dict.values())
+                        )
                         upsert_stmt = stmt.on_conflict_do_update(
                             index_elements=["id"],
                             set_={
@@ -106,17 +121,16 @@ def kaikki_pg_warehouse(
                         )
                         conn.execute(upsert_stmt)
 
-                    stats["inserted"] += len(batch_words)
+                    stats["inserted"] += len(batch_words_dict)
                     context.log.info(
-                        f"[{lang}] 成功清洗并 Upsert {stats['inserted']} 条核心词汇..."
+                        f"[{iso3.upper()}] 成功合并清洗并 Upsert {stats['inserted']} 条核心词汇..."
                     )
-                    batch_words = []
+                    batch_words_dict.clear()  # 🚀 清空字典，迎接下一个批次
 
-            # 刷入尾部数据 (同样修复这里！)
-            if batch_words:
+            # 刷入尾部数据
+            if batch_words_dict:
                 with pg_engine.begin() as conn:
-                    # 🚀 修复：将 text("words") 替换为 words_table
-                    stmt = insert(words_table).values(batch_words)
+                    stmt = insert(words_table).values(list(batch_words_dict.values()))
                     upsert_stmt = stmt.on_conflict_do_update(
                         index_elements=["id"],
                         set_={
@@ -126,7 +140,7 @@ def kaikki_pg_warehouse(
                         },
                     )
                     conn.execute(upsert_stmt)
-                stats["inserted"] += len(batch_words)
+                stats["inserted"] += len(batch_words_dict)
         finally:
             cursor.close()  # 极度重要：释放 MongoDB 游标，防止服务端游标泄漏
 

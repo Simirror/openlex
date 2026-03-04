@@ -49,7 +49,7 @@ OpenLex v3.1 是一个**概念驱动 (Concept-Driven)**、**游戏化就绪 (Gam
 * **WASI 原生 I/O 模型**：将 Rust 编译为 `wasm32-wasi`。在 Deno 服务端获得原生级别的文件系统读写能力，极速直读数十 MB 的 SQLite 词库。
 * **无状态引擎与状态外部化**：
 * **引擎侧**：出题逻辑（如 `generateClozeTest`）为纯函数，由调用方传入 `exclude_word_ids` 以防止重复出题。
-* **状态侧**：引入 **Redis + PostgreSQL** 维护高频出题历史与长效 SRS（间隔重复）进度。
+* **状态侧**：引入 **Deno KV** 维护高频出题历史与长效 SRS（间隔重复）进度。
 
 
 * **零宕机热重载 (Hot Reload)**：数据产出新版 SQLite DB 后，服务端利用 Symlink (软链接) 或蓝绿部署切换实例，玩家全程零感知。
@@ -89,7 +89,7 @@ OpenLex v3.1 是一个**概念驱动 (Concept-Driven)**、**游戏化就绪 (Gam
 | **数据入湖 (Data Lake)** | MongoDB | 容纳百川，无视嵌套深度的非结构化缓冲池 |
 | **清洗与对齐** | Pydantic 2.0, Meilisearch | 严苛的数据结构门神与跨语言模糊搜索引擎 |
 | **数仓与终极介质** | PostgreSQL -> SQLite | PG 承载业务校验，导出极速只读的 SQLite 发布盘 |
-| **玩家状态基建** | **Redis + PostgreSQL** | 维护高并发防重出题历史与长效游戏进度 |
+| **玩家状态基建** | **Deno KV** | 维护高并发防重出题历史与长效游戏进度 |
 | **核心算法引擎** | **Rust (`rusqlite`)** | 内存安全的出题机与图谱分析器 |
 | **服务端运行宿主** | **Deno (TypeScript) + WASI** | 高并发服务端网关，通过 `wit-bindgen` 桥接 Wasm |
 
@@ -142,7 +142,7 @@ openlex-v3-monorepo/
     └── src/
         ├── main.ts                 # Deno HTTP/WebSocket 接口路由
         ├── wasi_loader.ts          # 初始化 WASI 上下文并挂载 SQLite
-        └── state_manager.ts        # 连接 Redis/PG，注入玩家历史状态去重
+        └── state_manager.ts        # 连接 Deno KV，注入玩家历史状态去重
 
 ```
 

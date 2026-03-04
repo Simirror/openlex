@@ -53,22 +53,10 @@ services:
     volumes:
       - meili_data:/meili_data
 
-  # ---------------------------------------------------------
-  # ⚡ Redis: 玩家出题防重与高速会话缓存 (为 Engine Core 准备)
-  # ---------------------------------------------------------
-  redis:
-    image: redis:7-alpine
-    container_name: openlex_redis
-    restart: unless-stopped
-    ports:
-      - "6379:6379"
-    volumes:
-      - redis_data:/data
-    command: redis-server --save 60 1 --loglevel warning
+
 
 # 声明持久化卷，防止容器重启导致海量字典数据灰飞烟灭
 volumes:
   pg_data:
   mongo_data:
   meili_data:
-  redis_data:

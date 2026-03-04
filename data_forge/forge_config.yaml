@@ -1,8 +1,10 @@
 # 锻造厂全局设定
 database:
-  mongo_uri: "mongodb://localhost:27017/openlex_lake"
-  pg_uri: "postgresql://user:pass@localhost:5432/openlex_warehouse"
-
+  mongo_uri: "mongodb://mongo_admin:mongo_secret_2026@localhost:27017/openlex_lake?authSource=admin"
+  pg_uri: "postgresql://openlex_admin:forge_secret_2026@localhost:5432/openlex_forge"
+# 🚀 新增 Meilisearch 罗盘节点
+  meili_url: "http://localhost:7700"
+  meili_key: "forge_secret_2026"
 network:
   proxy_url: "http://127.0.0.1:10808" # 代理配置
   timeout_seconds: 300
@@ -10,5 +12,9 @@ network:
 plugins:
   kaikki:
     force_update_download: false  # 是否强制覆盖已有的 jsonl
+    target_languages:
+      - "est"
+  tatoeba:
+    force_update_download: false
     target_languages:
       - "est"
