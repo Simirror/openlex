@@ -51,10 +51,14 @@ async def _run_sparql(
     sparql_base: str,
     limit: int,
     require_emoji: bool,
+    rank_principle: str = "A",           # "A"=sitelinks  "B"=statements
 ) -> List[str]:
     """
     执行单次 SPARQL 发现查询，返回 Q-Node 字符串列表（如 ['Q144', 'Q146']）。
     sparql_base 是 YAML 中的 WHERE 子句片段，直接嵌入 SELECT 模板。
+
+    原则 A（默认）：ORDER BY DESC(?sl)  基于 sitelinks（跨语言知名度）
+    原则 B：        ORDER BY DESC(?stmts) 基于 statements（本体信息丰富度）
 
     性能规则：sparql_base 不得含 wdt:P279*（传递闭包），只用 wdt:P31。
     """
@@ -67,7 +71,18 @@ SELECT DISTINCT ?concept WHERE {{
 }}
 LIMIT {limit}
 """
+    elif rank_principle == "B":
+        # 原则 B：按 wikibase:statements 降序——statements 越多，概念越成熟通用
+        query = f"""
+SELECT DISTINCT ?concept ?stmts WHERE {{
+  {sparql_base} .
+  OPTIONAL {{ ?concept wikibase:statements ?stmts . }}
+}}
+ORDER BY DESC(?stmts)
+LIMIT {limit}
+"""
     else:
+        # 原则 A（默认）：按 wikibase:sitelinks 降序——sitelinks 越多，全球认知度越高
         query = f"""
 SELECT DISTINCT ?concept ?sl WHERE {{
   {sparql_base} .
@@ -76,7 +91,7 @@ SELECT DISTINCT ?concept ?sl WHERE {{
 ORDER BY DESC(?sl)
 LIMIT {limit}
 """
-    print(f"    🔍 发送查询 (limit={limit})：{sparql_base[:120]}{'...' if len(sparql_base) > 120 else ''}")
+    print(f"    🔍 发送查询 [原则{rank_principle}] (limit={limit})：{sparql_base[:120]}{'...' if len(sparql_base) > 120 else ''}")
     resp = await client.get(WIKIDATA_SPARQL_URL, params={"query": query}, headers=HEADERS)
     if resp.status_code == 429:
         retry_after = int(resp.headers.get("Retry-After", "10"))
@@ -96,12 +111,17 @@ async def discover_qnodes_for_bucket(
     sparql_base: str,
     quota: int,
     require_emoji: bool = False,
+    rank_principle: str = "A",           # "A"=sitelinks（默认）  "B"=statements
 ) -> List[str]:
     """
     对外接口：给定 sparql_base 和配额，返回候选 Q-Node 列表（溢出抓取）。
+    rank_principle 控制 Wikidata 内部排序策略，对应设计文档三原则中的 A 和 B。
     """
     async with httpx.AsyncClient(timeout=SPARQL_TIMEOUT) as client:
-        return await _run_sparql(client, sparql_base, quota * DISCOVERY_MULTIPLIER, require_emoji)
+        return await _run_sparql(
+            client, sparql_base, quota * DISCOVERY_MULTIPLIER,
+            require_emoji, rank_principle,
+        )
 
 
 async def discover_lexemes_for_bucket(

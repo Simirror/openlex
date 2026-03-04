@@ -11,6 +11,18 @@ dependencies = [
     "typer>=0.9.0",
 ]
 
+[project.optional-dependencies]
+# corpus: WordNet 语义分类支持（需额外运行 nltk.downloader wordnet）
+corpus = [
+    "nltk>=3.8.0",
+]
+# dev: 测试与 mock 工具
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "respx>=0.21.0",
+]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
@@ -19,12 +31,6 @@ build-backend = "hatchling.build"
 # 修复：使用完整包路径，确保 uv run / pip install 后可正确寻址
 seed-build = "seed_builder.cli:app"
 
-[project.optional-dependencies]
-dev = [
-    "pytest>=8.0.0",
-    "pytest-asyncio>=0.23.0",
-    "respx>=0.21.0",   # httpx mock 库，用于 SPARQL 测试打桩
-]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"          # pytest-asyncio 0.21+ 自动识别 async 测试函数

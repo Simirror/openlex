@@ -4,7 +4,7 @@ database:
   pg_uri: "postgresql://openlex_admin:forge_secret_2026@localhost:5432/openlex_forge"
 # 🚀 新增 Meilisearch 罗盘节点
   meili_url: "http://localhost:7700"
-  meili_key: "forge_secret_2026"
+  meili_key: "meili_super_secret_key_v3"
 network:
   proxy_url: "http://127.0.0.1:10808" # 代理配置
   timeout_seconds: 300

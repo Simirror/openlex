@@ -1,5 +1,15 @@
 version: "3.6"
 total_target: 3007
+# 原则说明 (rank_principle)
+# A = wikibase:sitelinks 降序（专有名词，默认）
+# B = wikibase:statements 降序（具象实体名词）
+# C = SUBTLEX-US 词频排序（动词/形容词）
+# SUBTLEX-US 下载： http://crr.ugent.be/databases-and-apps/subtitle-frequency/subtlex-us
+# CEFR-J 下载： https://www.cefr-j.org/download.html
+
+# 共享语料库路径（在各 bucket 的 subtlex_file/cefr_file 中引用）
+#   SUBTLEX : ${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv
+#   CEFR-J  : ${WORKSPACE_ROOT}/seed_builder/data/cefrj-vocabulary-profile-1.5.csv
 
 domains:
   proper_nouns:
@@ -8,26 +18,31 @@ domains:
         quota: 50
         pos: "PROPN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         sparql_base: "?concept wdt:P31 wd:Q6256"
       - name: "Major Cities"
         quota: 30
         pos: "PROPN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         sparql_base: "?concept wdt:P31 wd:Q515"
       - name: "Continents & Oceans"
         quota: 12  # 7洲+5洋=12，全库上限，降配额至实际容量
         pos: "PROPN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         sparql_base: "?concept wdt:P31 ?type. VALUES ?type { wd:Q5101 wd:Q8162 }"
       - name: "Core Languages"
         quota: 25
         pos: "NOUN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         sparql_base: "?concept wdt:P31 wd:Q34770"
       - name: "Nationalities"
         quota: 25
         pos: "ADJ"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         sparql_base: "?concept wdt:P31 wd:Q231002"
 
   concrete_entities:
@@ -36,48 +51,59 @@ domains:
         quota: 180
         pos: "NOUN"
         strategy: "sparql_shallow"
+        rank_principle: "B"  # 原则B：职业/角色类概念用本体声明数排序
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # Q28640=profession, Q12737077=occupation, Q4164871=position（直接 P31，无 P279*）
         sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q28640 wd:Q12737077 wd:Q4164871 wd:Q842318 }"
       - name: "Food & Drinks"
         quota: 200
         pos: "NOUN"
         strategy: "sparql_shallow"
+        rank_principle: "B"  # 原则B：食物概念用statements排序，淘汰冷门品种
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # Q746549=dish, Q40050=drink（pizza/burger/coffee 均直接 P31=Q746549/Q40050）
         sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q746549 wd:Q40050 wd:Q11032 }"
       - name: "House & Furniture"
         quota: 150
         pos: "NOUN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # Q14745=furniture piece, Q811979=architectural element, Q220=room
         sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q14745 wd:Q811979 wd:Q220 }"
       - name: "Places & Buildings"
         quota: 100
         pos: "NOUN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # Q41176=building（大量建筑直接 P31=Q41176）
         sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q41176 wd:Q4022 wd:Q12280 }"
       - name: "Animals"
         quota: 150
         pos: "NOUN"
         strategy: "sparql_shallow"
+        rank_principle: "B"  # 原则B：动物物种用statements排序，淘汰冷门品种
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # Q16521=taxon + P105=Q7432(species) + P1843英语俨名过滤，只返回有英文常用名的知名物种
         sparql_base: "?concept wdt:P31 wd:Q16521 . ?concept wdt:P105 wd:Q7432 . ?concept wdt:P1843 ?name . FILTER(lang(?name) = \"en\")"
       - name: "Plants & Trees"
         quota: 40
         pos: "NOUN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # Q756=plant, Q8450=tree, Q11004=herbaceous plant — P31 直接实例，无传递闭包
         sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q756 wd:Q8450 wd:Q11004 }"
       - name: "Nature & Weather"
         quota: 120
         pos: "NOUN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # Q11741=natural phenomenon, Q2472587=meteorological phenomenon, Q55193=landform
         sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q11741 wd:Q2472587 wd:Q55193 }"
       - name: "Tech, Education & Office"
         quota: 100
         pos: "NOUN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # Q7397=software type, Q2166=word processor? No: Q7397=software, Q3918=university, Q9842=primary school
         sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q7397 wd:Q3918 wd:Q15621286 }"
       - name: "Time & Calendar"
@@ -90,30 +116,35 @@ domains:
         quota: 80
         pos: "NOUN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # Q4936952=body part of animal, Q12140=medication
         sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q4936952 wd:Q12140 wd:Q12147 }"
       - name: "Clothing & Accessories"
         quota: 70
         pos: "NOUN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # Q11460=clothing（shirt/pants 等直接 P31=Q11460）
         sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q11460 wd:Q2111585 }"
       - name: "Transport & Travel"
         quota: 50
         pos: "NOUN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # Q1361065=vehicle type, Q11436=aircraft, Q42889=watercraft type
         sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q1361065 wd:Q11436 wd:Q42889 }"
       - name: "Sports & Arts"
         quota: 150
         pos: "NOUN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # Q349=sport（足球/篮球直接 P31=Q349）, Q11862829=art type
         sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q349 wd:Q11862829 wd:Q2743 }"
       - name: "Musical Instruments & Genres"
         quota: 50
         pos: "NOUN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # Q34379=musical instrument（吉他/钢琴等直接 P31=Q34379），Q188451=music genre
         sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q34379 wd:Q188451 }"
 
@@ -123,18 +154,21 @@ domains:
         quota: 130
         pos: "NOUN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # WordNet 3.1 名词后缀 -n，涵盖所有节点编号，移除编号开头限制，排除已归入 emoji bucket 的项
         sparql_base: "?concept wdt:P2888 ?wn . FILTER(CONTAINS(STR(?wn), \"/wn31/\") && STRENDS(STR(?wn), \"-n\")) . MINUS { ?concept wdt:P487 ?e }"
       - name: "Math, Relations & Quantities"
         quota: 80
         pos: "NOUN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # Q11563=number concept，Q47574=unit of measurement
         sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q11563 wd:Q47574 }"
       - name: "Economy & Work"
         quota: 70
         pos: "NOUN"
         strategy: "sparql_shallow"
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
         # Q8134=economic sector，Q4830453=business
         sparql_base: "?concept wdt:P31 ?type . VALUES ?type { wd:Q8134 wd:Q4830453 }"
 
@@ -150,6 +184,9 @@ domains:
         quota: 590
         pos: "VERB"
         strategy: "lexeme_sparql"
+        rank_principle: "C"  # 原则C：SUBTLEX词频排序，取高频动词
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
+        cefr_file: "${WORKSPACE_ROOT}/seed_builder/data/cefrj-vocabulary-profile-1.5.csv"
         # sparql_base = Wikidata Lexeme 词性类目 Q-ID：Q24905=verb
         sparql_base: "Q24905"
 
@@ -159,6 +196,9 @@ domains:
         quota: 250
         pos: "ADJ"
         strategy: "lexeme_sparql"
+        rank_principle: "C"  # 原则C：SUBTLEX词频排序，取高频形容词
+        subtlex_file: "${WORKSPACE_ROOT}/seed_builder/data/subtlex_us.csv"
+        cefr_file: "${WORKSPACE_ROOT}/seed_builder/data/cefrj-vocabulary-profile-1.5.csv"
         # sparql_base = Wikidata Lexeme 词性类目 Q-ID：Q34698=adjective
         sparql_base: "Q34698"
       - name: "Colors & Shapes"

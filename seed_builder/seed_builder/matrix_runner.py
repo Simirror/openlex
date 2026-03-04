@@ -14,14 +14,24 @@ strict_quota 语义：
 """
 import asyncio
 import json
+import logging
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from .quota_loader import BucketConfig, BucketStrategy, QuotaMatrix
 from .schemas import MasterConceptSeed, POSEnum, SourceEnum, ConceptStatus
 from .sparql_discoverer import discover_qnodes_for_bucket, generate_number_qnodes, discover_lexemes_for_bucket
 from .wikidata_client import fetch_qnodes
+from .scorer import apply_principle_c
+from .corpus.subtlex_loader import load_subtlex, SubtlexEntry
+from .corpus.cefr_loader import load_cefr, CefrEntry
+
+logger = logging.getLogger(__name__)
+
+# 全局语料库缓存：同路径只加载一次
+_subtlex_cache: Dict[str, Dict[str, SubtlexEntry]] = {}
+_cefr_cache:    Dict[str, Dict[str, CefrEntry]]    = {}
 
 
 # ---------------------------------------------------------------------------
@@ -90,6 +100,26 @@ def _load_manual_json(path: Path, bucket: BucketConfig) -> List[MasterConceptSee
     return results
 
 
+def _best_subtlex_rank_for_label(label: str, subtlex: Dict[str, "SubtlexEntry"]) -> int:
+    """
+    在多词标签中查找 SUBTLEX 频率最高（rank 最小）的单词。
+    未找到任何词时返回 999_999（排到最末）。
+
+    例：'domestic dog' → min(rank('domestic'), rank('dog')) → rank('dog')=150 胜出
+    """
+    import re
+    tokens = re.split(r"[\s\-,;./()]+", label.lower())
+    best = 999_999
+    for tok in tokens:
+        tok = tok.strip("\"'")
+        if len(tok) < 2:
+            continue
+        entry = subtlex.get(tok)
+        if entry and entry.frequency_rank < best:
+            best = entry.frequency_rank
+    return best
+
+
 # ---------------------------------------------------------------------------
 # 策略实现
 # ---------------------------------------------------------------------------
@@ -101,11 +131,17 @@ async def _exec_sparql_shallow(
             "id": "WORDNET_PLACEHOLDER", "bucket": bucket.name,
             "error": f"sparql_base '{bucket.sparql_base}' 是占位符，需人工配置 fallback_file"
         }]
+    # 当 subtlex_file 配置时，多抓候选词供过滤排序用（6× 而非默认 3×）
+    subtlex_path = bucket.resolve_subtlex_path() if bucket.subtlex_file else None
+    use_subtlex_rerank = subtlex_path and subtlex_path.exists()
+    fetch_quota = bucket.quota * (6 if use_subtlex_rerank else 1)
+
     try:
         q_nodes = await discover_qnodes_for_bucket(
             sparql_base=bucket.sparql_base,
-            quota=bucket.quota,
+            quota=fetch_quota,
             require_emoji=bucket.require_emoji,
+            rank_principle=bucket.rank_principle,    # A/B 原则路由
         )
     except Exception as e:
         # 解包 tenacity.RetryError 拿到真实异常
@@ -124,7 +160,30 @@ async def _exec_sparql_shallow(
     if not q_nodes:
         return [], [{"id": "NO_RESULTS", "bucket": bucket.name, "error": "SPARQL 发现查询返回零结果"}]
 
-    return await fetch_qnodes(q_nodes[: bucket.quota])
+    # 取全部候选 Q-Node 富化（SUBTLEX 后再截断至配额）
+    all_concepts, failed = await fetch_qnodes(q_nodes, pos_hint=bucket.pos)
+
+    # ── SUBTLEX 标签重排：把英文标签是常见词的概念排到最前面 ────────────────
+    if use_subtlex_rerank:
+        subtlex_key = str(subtlex_path)
+        if subtlex_key not in _subtlex_cache:
+            logger.info("[sparql_shallow] 加载 SUBTLEX: %s", subtlex_path)
+            _subtlex_cache[subtlex_key] = load_subtlex(subtlex_path)
+        subtlex_table = _subtlex_cache[subtlex_key]
+
+        def _sort_key(s: MasterConceptSeed) -> int:
+            label = (s.english_anchor or "").strip()
+            if not label:
+                return 999_999
+            return _best_subtlex_rank_for_label(label, subtlex_table)
+
+        all_concepts.sort(key=_sort_key)
+        logger.info(
+            "[sparql_shallow] SUBTLEX 重排后前 5: %s",
+            [s.english_anchor for s in all_concepts[:5]]
+        )
+
+    return all_concepts[: bucket.quota], failed
 
 
 async def _exec_hybrid_curation(
@@ -191,16 +250,48 @@ async def _exec_lexeme_sparql(
     """
     策略：lexeme_sparql — 在 Wikidata Lexeme 命名空间查词目，直接从词形构造 Seed。
     bucket.sparql_base 须填写词性类目 Q-ID（如 Q24905=动词 / Q34698=形容词）。
+
+    当 rank_principle == "C" 时，自动对词形列表应用 SUBTLEX 过滤功能。
     """
     pos_cat_qid = (bucket.sparql_base or "").strip()
     language_qid = "Q1860"   # 英语（暂时硬编码；后续可在 YAML 中扩展 lexeme_language 字段）
     try:
         pairs = await discover_lexemes_for_bucket(pos_cat_qid, language_qid, bucket.quota)
-        from .wikidata_client import build_lexeme_seeds
-        concepts, failed = build_lexeme_seeds(pairs, bucket.pos)
-        return concepts[: bucket.quota], failed
     except Exception as e:
         return [], [{"bucket": bucket.name, "error": f"[{type(e).__name__}] {str(e)[:200]}"}]
+
+    # ── 原则 C：SUBTLEX 过滤 ───────────────────────────────────
+    if bucket.rank_principle == "C":
+        subtlex_path = bucket.resolve_subtlex_path()
+        if subtlex_path:
+            cache_key = str(subtlex_path)
+            if cache_key not in _subtlex_cache:
+                logger.info("[Runner] 加载 SUBTLEX: %s", subtlex_path)
+                _subtlex_cache[cache_key] = load_subtlex(subtlex_path)
+            subtlex = _subtlex_cache[cache_key]
+        else:
+            subtlex = {}
+            logger.warning("[Runner] rank_principle=C 但无 subtlex_file，降级为直接截断")
+
+        # ── CEFR 二级过滤（可选）：只保留出现在 CEFR-J 词表中的词 ──
+        cefr_path = bucket.resolve_cefr_path()
+        if cefr_path:
+            cefr_key = str(cefr_path)
+            if cefr_key not in _cefr_cache:
+                logger.info("[Runner] 加载 CEFR-J: %s", cefr_path)
+                _cefr_cache[cefr_key] = load_cefr(cefr_path)
+            cefr = _cefr_cache[cefr_key]
+            before_cefr = len(pairs)
+            pairs = [(lid, lemma) for lid, lemma in pairs if lemma.lower() in cefr]
+            print(f"    📚 [CEFR-J] 过滤: {before_cefr} → {len(pairs)} 词（仅保留词表内词汇）")
+
+        filtered_lemmas = apply_principle_c(pairs, subtlex, bucket.quota)
+        print(f"    📊 [原则C] SUBTLEX 过滤: {len(pairs)} → {len(filtered_lemmas)} 词")
+        pairs = filtered_lemmas
+
+    from .wikidata_client import build_lexeme_seeds
+    concepts, failed = build_lexeme_seeds(pairs, bucket.pos)
+    return concepts[: bucket.quota], failed
 
 
 async def run_matrix(matrix: QuotaMatrix) -> MatrixRunResult:

@@ -1,11 +1,23 @@
 # src/wikidata_client.py
 import httpx
 from tenacity import retry, wait_exponential, stop_after_attempt, retry_if_exception_type
-from typing import List, Tuple
-from .schemas import MasterConceptSeed, SourceEnum, ConceptStatus
+from typing import List, Optional, Tuple
+from .schemas import MasterConceptSeed, SourceEnum, ConceptStatus, POSEnum
 
 WIKIDATA_SPARQL_URL = "https://query.wikidata.org/sparql"
 BATCH_SIZE = 50  # Wikidata SPARQL 单次 VALUES 条目上限（防止超时/限流）
+
+
+def _pos_from_hint(pos_hint: Optional[str]) -> Optional[POSEnum]:
+    """将 bucket.pos 字符串（如 'NOUN', 'PROPN'）转换为 POSEnum，失败时返回 None。"""
+    if not pos_hint:
+        return None
+    primary = pos_hint.split("/")[0].strip()
+    try:
+        return POSEnum(primary)
+    except ValueError:
+        return None
+
 
 HEADERS = {
     "User-Agent": "OpenLex-SeedBuilder/3.1 (https://github.com/openlex; contact@openlex.dev)",
@@ -23,10 +35,11 @@ async def _fetch_batch(client: httpx.AsyncClient, q_nodes: List[str]) -> dict:
     """对单个批次执行 SPARQL 查询，失败时由 tenacity 自动重试"""
     values_str = " ".join([f"wd:{q}" for q in q_nodes])
     query = f"""
-    SELECT ?concept ?conceptLabel ?conceptDescription ?emoji ?wordnet WHERE {{
+    SELECT ?concept ?conceptLabel ?conceptDescription ?emoji ?wordnet ?zhLabel WHERE {{
       VALUES ?concept {{ {values_str} }}
       OPTIONAL {{ ?concept wdt:P487 ?emoji. }}
       OPTIONAL {{ ?concept wdt:P2888 ?wordnet. }}
+      OPTIONAL {{ ?concept rdfs:label ?zhLabel . FILTER(lang(?zhLabel) = "zh") }}
       SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }}
     }}
     """
@@ -36,10 +49,14 @@ async def _fetch_batch(client: httpx.AsyncClient, q_nodes: List[str]) -> dict:
 
 
 async def fetch_qnodes(
-    q_nodes: List[str]
+    q_nodes: List[str],
+    pos_hint: str | None = None,   # 来自 bucket.pos，如 "NOUN" "PROPN" "ADJ"
 ) -> Tuple[List[MasterConceptSeed], List[dict]]:
     """
     批量从 Wikidata 提取核心节点，自动分批（每批 BATCH_SIZE 个）。
+
+    pos_hint: 由调用方传入 bucket 配置的词性，注入到每条 MasterConceptSeed。
+              Wikidata 本身没有通用词性属性，依赖 bucket YAML 提供语义分类。
 
     Returns:
         (成功列表, 失败列表)  —— 调用方负责将失败列表写入 DLQ
@@ -68,6 +85,7 @@ async def fetch_qnodes(
                 "emoji":   item.get("emoji", {}).get("value"),
                 # 保留第一个非 None 的 wordnet_id，防止多行覆盖丢失数据
                 "wordnet": item.get("wordnet", {}).get("value"),
+                "zh":      item.get("zhLabel", {}).get("value"),
             }
         else:
             # 仅在尚未有值时补充（保留先到者，避免静默覆盖）
@@ -75,6 +93,8 @@ async def fetch_qnodes(
                 aggregated[raw_id]["wordnet"] = item.get("wordnet", {}).get("value")
             if aggregated[raw_id]["emoji"] is None:
                 aggregated[raw_id]["emoji"] = item.get("emoji", {}).get("value")
+            if aggregated[raw_id]["zh"] is None:
+                aggregated[raw_id]["zh"] = item.get("zhLabel", {}).get("value")
 
     # 组装 Pydantic 模型，失败的推入 DLQ 列表
     success: List[MasterConceptSeed] = []
@@ -85,13 +105,15 @@ async def fetch_qnodes(
         raw_desc    = fields["desc"]
         raw_emoji   = fields["emoji"]
         raw_wordnet = fields["wordnet"]
+        raw_zh      = fields["zh"]
 
         try:
             concept = MasterConceptSeed(
                 id=raw_id,
                 english_anchor=raw_label if raw_label and raw_label != raw_id else None,
-                # universal_pos 留空：Wikidata 无通用词性属性，由人工/AI 在 DRAFT 阶段标注
-                universal_pos=None,
+                chinese_anchor=raw_zh or None,
+                # 使用 bucket 传入的 pos_hint；Wikidata 无内置词性属性
+                universal_pos=_pos_from_hint(pos_hint),
                 universal_meaning=raw_desc or None,
                 meaning_source=SourceEnum.WIKIDATA if raw_desc else None,
                 emoji=raw_emoji,

@@ -58,10 +58,13 @@ class MasterConceptSeed(BaseModel):
     universal_meaning: Optional[str]        = None
     meaning_source:   Optional[SourceEnum]  = None
 
-    wordnet_id:   Optional[str]      = None
-    emoji:        Optional[str]      = None
-    color_hex:    Optional[str]      = None
-    global_cefr:  Optional[CefrEnum] = None
+    wordnet_id:     Optional[str]      = None
+    emoji:          Optional[str]      = None
+    color_hex:      Optional[str]      = None
+    global_cefr:    Optional[CefrEnum] = None
+
+    # 多语言锚点
+    chinese_anchor: Optional[str]      = None   # 中文锚点（普通话简体，来源：Wikidata rdfs:label zh）
 
     # 废弃重定向指针：仅 DEPRECATED 状态时填入
     replaced_by_id: Optional[str] = None

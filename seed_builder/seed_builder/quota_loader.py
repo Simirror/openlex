@@ -4,7 +4,7 @@ import yaml
 from enum import Enum
 from pathlib import Path
 from pydantic import BaseModel, Field, model_validator
-from typing import List, Dict, Optional
+from typing import List, Dict, Literal, Optional
 
 
 # ---------------------------------------------------------------------------
@@ -32,14 +32,26 @@ WORDNET_PLACEHOLDERS = {
 # Bucket 配置模型
 # ---------------------------------------------------------------------------
 class BucketConfig(BaseModel):
-    name:          str
-    quota:         int            = Field(..., gt=0)
-    pos:           str
-    strategy:      BucketStrategy
-    sparql_base:   Optional[str]  = None
-    strict_quota:  bool           = False
-    require_emoji: bool           = False
-    fallback_file: Optional[str]  = None
+    name:           str
+    quota:          int            = Field(..., gt=0)
+    pos:            str
+    strategy:       BucketStrategy
+    sparql_base:    Optional[str]  = None
+    strict_quota:   bool           = False
+    require_emoji:  bool           = False
+    fallback_file:  Optional[str]  = None
+
+    # ── 原则路由 ──────────────────────────────────────────────────────────
+    # A = sitelinks（专有名词，默认）
+    # B = statements（具象实体名词：食物/动物/建筑等）
+    # C = subtlex（动词/形容词，需配合 subtlex_file）
+    rank_principle: Literal["A", "B", "C"] = "A"
+
+    # 原则 C 需要的 SUBTLEX 词频文件路径（支持 ${WORKSPACE_ROOT} 占位符）
+    subtlex_file:   Optional[str]  = None
+
+    # 语料库候选池文件：指定开放 CEFR CSV 路径，可选，用于矩阵合成阶段
+    cefr_file:      Optional[str]  = None
 
     @model_validator(mode='after')
     def check_strategy_fields(self) -> 'BucketConfig':
@@ -49,6 +61,12 @@ class BucketConfig(BaseModel):
             raise ValueError(f"[{self.name}] hybrid_curation 必须指定 fallback_file")
         if self.strategy == BucketStrategy.LEXEME_SPARQL and not self.sparql_base:
             raise ValueError(f"[{self.name}] lexeme_sparql 必须在 sparql_base 填写词性类目 Q-ID（如 Q24905）")
+        # 原则 C 警告（不强制，缺文件时降级为直接截断）
+        if self.rank_principle == "C" and not self.subtlex_file:
+            import logging
+            logging.getLogger(__name__).warning(
+                "[%s] rank_principle=C 但未指定 subtlex_file，将退化为直接截断", self.name
+            )
         return self
 
     @property
@@ -59,11 +77,27 @@ class BucketConfig(BaseModel):
         """将 ${WORKSPACE_ROOT} 替换为实际环境变量或自动推断的根目录。"""
         if not self.fallback_file:
             return None
+        return Path(self._resolve_var(self.fallback_file))
+
+    def resolve_subtlex_path(self) -> Optional[Path]:
+        """解析 subtlex_file 路径（原则 C 专用）。"""
+        if not self.subtlex_file:
+            return None
+        return Path(self._resolve_var(self.subtlex_file))
+
+    def resolve_cefr_path(self) -> Optional[Path]:
+        """解析 cefr_file 路径（矩阵合成阶段专用）。"""
+        if not self.cefr_file:
+            return None
+        return Path(self._resolve_var(self.cefr_file))
+
+    @staticmethod
+    def _resolve_var(template: str) -> str:
         root = os.environ.get(
             "WORKSPACE_ROOT",
             str(Path(__file__).parents[2])  # seed_builder/seed_builder/../../ = monorepo 根
         )
-        return Path(self.fallback_file.replace("${WORKSPACE_ROOT}", root))
+        return template.replace("${WORKSPACE_ROOT}", root)
 
 
 # ---------------------------------------------------------------------------
@@ -82,16 +116,21 @@ class DomainConfig(BaseModel):
 # ---------------------------------------------------------------------------
 class QuotaMatrix(BaseModel):
     version:      str
-    total_target: int
+    total_target: Optional[int] = None   # None = 自动由各 domain 之和填充
     domains:      Dict[str, DomainConfig]
 
     @model_validator(mode='after')
-    def validate_total(self) -> 'QuotaMatrix':
+    def fill_total_target(self) -> 'QuotaMatrix':
         actual = sum(d.total_quota for d in self.domains.values())
-        if actual != self.total_target:
-            raise ValueError(
-                f"配额总计不符: 各领域之和 {actual} ≠ total_target {self.total_target}"
+        if self.total_target is None:
+            object.__setattr__(self, 'total_target', actual)
+        elif self.total_target != actual:
+            import logging
+            logging.getLogger(__name__).warning(
+                "total_target=%d 与 domains 实际之和 %d 不符，以实际值为准",
+                self.total_target, actual,
             )
+            object.__setattr__(self, 'total_target', actual)
         return self
 
     @property

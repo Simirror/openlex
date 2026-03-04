@@ -15,27 +15,24 @@ def master_concepts_seed(context: AssetExecutionContext, pg_warehouse_schema: st
     pg_engine = get_pg_engine()
     meili = get_meili_client()
     
-    # 🚀 请确保这里的路径指向你真实生成的 seed_builder 文件！
-    # 如果文件在其他地方，请修改此处的路径。
     seed_file_path = Path("data/seed_latest.jsonl") 
     
     if not seed_file_path.exists():
         raise FileNotFoundError(f"💥 找不到概念种子文件，请检查路径: {seed_file_path.absolute()}")
 
-    # 声明 PG 表映射
     concepts_table = table(
         "master_concepts",
         column("concept_id"), column("concept_type"), 
         column("gloss_en"), column("aliases"), column("metadata"), column("updated_at")
     )
     
-    pg_records = []
-    meili_docs = []
+    # 🚀 架构师防线：将 List 升级为 Dict，建立全局内存去重网
+    pg_records_dict = {}
+    meili_docs_dict = {}
     BATCH_SIZE = 2000
-    total_processed = 0
 
     # -----------------------------------------
-    # 📦 1. 流式读取 JSONL 并组装数据
+    # 📦 1. 流式读取 JSONL 并内存去重组装
     # -----------------------------------------
     with open(seed_file_path, 'r', encoding='utf-8') as f:
         for line in f:
@@ -48,39 +45,38 @@ def master_concepts_seed(context: AssetExecutionContext, pg_warehouse_schema: st
             meaning = row.get("universal_meaning", "")
             emoji = row.get("emoji", "")
             
-            # 🐘 PG 数据组装
-            pg_records.append({
+            # 🚀 如果存在重复 ID，这里直接覆盖，保留最后一次的记录，完美避开基数冲突
+            pg_records_dict[concept_id] = {
                 "concept_id": concept_id,
                 "concept_type": "entity",
-                # 将锚点和释义组合成标准的解释
-                "gloss_en": f"{anchor} ({meaning})",
-                # 将英文锚点存入别名数组
-                "aliases": json.dumps([anchor]),
-                # 杂项放入 JSONB，保留极致的扩展性
+                "gloss_en": f"{anchor} ({meaning})" if meaning else anchor,
+                "aliases": json.dumps([anchor] if anchor else []),
                 "metadata": json.dumps({
                     "emoji": emoji,
                     "meaning_source": row.get("meaning_source", ""),
                     "curation_status": row.get("curation_status", "")
                 })
-            })
+            }
             
-            # 🔍 Meili 数据组装 (为了极致的搜索体验，我们将字段打平)
-            meili_docs.append({
+            meili_docs_dict[concept_id] = {
                 "id": concept_id,
                 "anchor": anchor,
                 "meaning": meaning,
                 "emoji": emoji
-            })
-            total_processed += 1
+            }
+
+    # 提取去重后的纯净数组
+    pg_values = list(pg_records_dict.values())
+    meili_values = list(meili_docs_dict.values())
+    
+    context.log.info(f"🛡️ 内存去重完毕！从文件中提取到 {len(pg_values)} 个唯一概念种子。")
 
     # -----------------------------------------
     # 🐘 2. 批量灌入 PostgreSQL (真理中心)
     # -----------------------------------------
-    context.log.info(f"🐘 开始将 {total_processed} 个概念种子写入 PostgreSQL...")
     with pg_engine.begin() as conn:
-        # 分批插入防止 SQL 过大
-        for i in range(0, len(pg_records), BATCH_SIZE):
-            batch = pg_records[i:i + BATCH_SIZE]
+        for i in range(0, len(pg_values), BATCH_SIZE):
+            batch = pg_values[i:i + BATCH_SIZE]
             stmt = insert(concepts_table).values(batch)
             conn.execute(stmt.on_conflict_do_update(
                 index_elements=['concept_id'],
@@ -99,17 +95,14 @@ def master_concepts_seed(context: AssetExecutionContext, pg_warehouse_schema: st
     context.log.info(f"🔍 正在连接 Meilisearch 索引 [{index_name}]...")
     meili_index = meili.index(index_name)
     
-    # 将文档分批推入 Meili
-    for i in range(0, len(meili_docs), BATCH_SIZE):
-        batch = meili_docs[i:i + BATCH_SIZE]
+    for i in range(0, len(meili_values), BATCH_SIZE):
+        batch = meili_values[i:i + BATCH_SIZE]
         meili_index.add_documents(batch)
     
-    # 🚀 架构师防线：配置检索引擎权重
-    # 当外语单词拿着释义来搜索时，优先匹配 'meaning'，其次是 'anchor'
     meili_index.update_searchable_attributes([
         'meaning',
         'anchor'
     ])
     
-    context.log.info(f"🎉 概念播种完毕！共计双写了 {total_processed} 个 Q-Node。")
-    return {"status": "success", "seeded_count": total_processed}
+    context.log.info(f"🎉 概念播种完毕！共计双写了 {len(pg_values)} 个 Q-Node。")
+    return {"status": "success", "seeded_count": len(pg_values)}
