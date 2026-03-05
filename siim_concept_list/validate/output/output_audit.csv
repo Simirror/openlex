@@ -1,0 +1,1250 @@
+﻿Wikidata_ID,中文概念,英文概念,分类,子分类,label_status,wikidata_en_label,wikidata_zh_label,wikidata_en_aliases,category_match,wikidata_category,source_file
+Q973,头/头部,Head,人类与身体,身体外部部位,MISMATCH,Ob,鄂畢河,Obi | Ob River | Ob R. | Obi R. | Obi River | R. Ob | R. Obi | River Ob | River Obi,NO,自然与地理,人类与身体.csv
+Q26853,头发,Hair,人类与身体,身体外部部位,MISMATCH,Camilo Cienfuegos,卡米洛·西恩富戈斯,Camilo Cienfuegos Gorriaran | Camilo Cienfuegos Gorriarán | El Héroe De Yaguajay,YES,人类与身体,人类与身体.csv
+Q7374,眼睛,Eye,人类与身体,身体外部部位,MISMATCH,Alfred Hitchcock,阿尔弗雷德·希区柯克,Hitchcock | Master of Suspense | Alfred J. Hitchcock | Alfred Joseph Hitchcock | Sir Alfred Hitchcock | Sir Alfred J. Hitchcock | Sir Alfred Joseph Hitchcock | The Master of Suspense,YES,人类与身体,人类与身体.csv
+Q25312,耳朵,Ear,人类与身体,身体外部部位,MISMATCH,Diptera,雙翅目,Dipteran | Dipterans | Dipterous | true flies | true fly | fly | flies,NO,生物：动植物,人类与身体.csv
+Q9643,嘴,Mouth,人类与身体,身体外部部位,MISMATCH,Molli railway,莫利浴场铁路,Mecklenburgische Bäderbahn Molli | Mollibahn,UNKNOWN,未知,人类与身体.csv
+Q16328,嘴唇,Lip,人类与身体,身体外部部位,MISMATCH,Vauchignon,沃希尼翁,,UNKNOWN,未知,人类与身体.csv
+Q1348,牙齿,Tooth,人类与身体,身体外部部位,MISMATCH,Kolkata,加尔各答,City of Joy | Cal | Calcutta | Kol | City of Palaces | City of Processions,UNKNOWN,未知,人类与身体.csv
+Q174728,舌头,Tongue,人类与身体,身体外部部位,MISMATCH,centimetre,厘米,centimetres | ㎝,UNKNOWN,未知,人类与身体.csv
+Q83011,下巴,Chin,人类与身体,身体外部部位,MISMATCH,Nanuque,纳努克,,UNKNOWN,未知,人类与身体.csv
+Q33633,脸颊,Cheek,人类与身体,身体外部部位,INVALID,,,,UNKNOWN,未知,人类与身体.csv
+Q42742,胡须,Beard,人类与身体,身体外部部位,MISMATCH,Cassina Valsassina,卡西纳瓦尔萨西纳,,UNKNOWN,未知,人类与身体.csv
+Q15302,睫毛,Eyelash,人类与身体,身体外部部位,MISMATCH,Stockhorn,,,NO,自然与地理,人类与身体.csv
+Q10943,脖子/颈部,Neck,人类与身体,身体外部部位,MISMATCH,cheese,奶酪,cheeses,UNKNOWN,未知,人类与身体.csv
+Q241103,手臂/胳膊,Arm,人类与身体,身体外部部位,MISMATCH,Emiliano Viviano,埃米利亚诺·维维亚诺,,YES,人类与身体,人类与身体.csv
+Q170275,手肘,Elbow,人类与身体,身体外部部位,INVALID,,,,UNKNOWN,未知,人类与身体.csv
+Q175027,手腕,Wrist,人类与身体,身体外部部位,MISMATCH,12 Rounds,,,UNKNOWN,未知,人类与身体.csv
+Q184136,手指,Finger,人类与身体,身体外部部位,INVALID,,,,UNKNOWN,未知,人类与身体.csv
+Q83488,大拇指,Thumb,人类与身体,身体外部部位,MISMATCH,Mesut Özil,梅苏特·厄齐尔,,YES,人类与身体,人类与身体.csv
+Q178022,指甲,Nail,人类与身体,身体外部部位,MISMATCH,fingerprint,指紋,finger impression,UNKNOWN,未知,人类与身体.csv
+Q337060,胸部,Chest,人类与身体,身体外部部位,MISMATCH,perceptible physical object,可識物體,perceptible object | macroscopic physical object,UNKNOWN,未知,人类与身体.csv
+Q133379,背部,Back,人类与身体,身体外部部位,MISMATCH,Frederick Valentine Melsheimer,,,YES,人类与身体,人类与身体.csv
+Q10046,腹部/肚子,Abdomen,人类与身体,身体外部部位,MISMATCH,Leusden,雷斯登,,UNKNOWN,未知,人类与身体.csv
+Q249114,腰,Waist,人类与身体,身体外部部位,MISMATCH,salsa (food),萨尔萨酱,sauce,UNKNOWN,未知,人类与身体.csv
+Q133030,腿,Leg,人类与身体,身体外部部位,MISMATCH,Miacis,小古貓,,UNKNOWN,未知,人类与身体.csv
+Q161138,大腿,Thigh,人类与身体,身体外部部位,MISMATCH,Bluebeard,藍鬍子,Barbe Blue,UNKNOWN,未知,人类与身体.csv
+Q16353,膝盖,Knee,人类与身体,身体外部部位,MISMATCH,aerobraking,氣阻減速,,UNKNOWN,未知,人类与身体.csv
+Q16853,脚踝,Ankle,人类与身体,身体外部部位,MISMATCH,Olli Pekkala,,,YES,人类与身体,人类与身体.csv
+Q319445,脚趾,Toe,人类与身体,身体外部部位,MISMATCH,Biłgoraj,比烏戈拉伊,Bilgoray | Bilgoraj,UNKNOWN,未知,人类与身体.csv
+Q25577,脚后跟,Heel,人类与身体,身体外部部位,MISMATCH,Kyzylzhar District,克孜勒扎爾區,,UNKNOWN,未知,人类与身体.csv
+Q107431,皮肤,Skin,人类与身体,身体外部部位,MISMATCH,Pedro Pires,佩德罗·皮雷斯,Pedro de Verona Rodrigues Pires | Pedro Verona Rodrigues Pires,YES,人类与身体,人类与身体.csv
+Q1074,心脏,Heart,人类与身体,内部器官与骨骼,MISMATCH,skin,皮膚,,UNKNOWN,未知,人类与身体.csv
+Q11085,肺,Lung,人类与身体,内部器官与骨骼,MISMATCH,Parkinson's disease,帕金森病,Parkinson | paralysis agitans | Parkinson disease | parkinsonismus idiopathicus,UNKNOWN,未知,人类与身体.csv
+Q10006,胃,Stomach,人类与身体,内部器官与骨骼,MISMATCH,Hengelo,亨厄洛,,NO,社会、城市与交通,人类与身体.csv
+Q232353,喉咙,Throat,人类与身体,内部器官与骨骼,MISMATCH,Agency,,Agentuur,UNKNOWN,未知,人类与身体.csv
+Q9387,膀胱,Bladder,人类与身体,内部器官与骨骼,MISMATCH,Max Weber,马克斯·韦伯,,YES,人类与身体,人类与身体.csv
+Q163158,肋骨,Rib,人类与身体,内部器官与骨骼,MISMATCH,Potentilla inclinata,薄毛委陵菜,,NO,生物：动植物,人类与身体.csv
+Q48083,脊柱/脊椎,Spine,人类与身体,内部器官与骨骼,MISMATCH,Magdeburg District,马格德堡区,Bezirk Magdeburg,UNKNOWN,未知,人类与身体.csv
+Q181285,骨架/人体骨骼,Skeleton,人类与身体,内部器官与骨骼,MISMATCH,Cambrai,康布雷,Cambray,UNKNOWN,未知,人类与身体.csv
+Q171439,血管,Blood vessel,人类与身体,内部器官与骨骼,MISMATCH,Tarso Marques,塔爾索·馬克斯,Tarso Anibal Santanna Marques,YES,人类与身体,人类与身体.csv
+Q118225,神经,Nerve,人类与身体,内部器官与骨骼,MISMATCH,Carmen Nebel,卡门·内贝尔,,YES,人类与身体,人类与身体.csv
+Q11453,睡眠,Sleep,人类与身体,生理现象与状态,MISMATCH,agricultural irrigation,灌溉,watering | irrigation,NO,基础抽象概念,人类与身体.csv
+Q36154,梦,Dream,人类与身体,生理现象与状态,MISMATCH,Senna siamea,鐵刀木,cassia tree | cassod tree | kassod tree | pheasantwood | Siamese cassia,NO,生物：动植物,人类与身体.csv
+Q33065,汗水,Sweat,人类与身体,生理现象与状态,MISMATCH,Crimea Shield,克里米亚盾章,,UNKNOWN,未知,人类与身体.csv
+Q76409,眼泪,Tear,人类与身体,生理现象与状态,MISMATCH,Charles Bukowski,亨利·查爾斯·布可夫斯基,Henry Charles Bukowski | Buk,YES,人类与身体,人类与身体.csv
+Q173977,声音,Voice,人类与身体,生理现象与状态,MISMATCH,Basville,巴维尔,,UNKNOWN,未知,人类与身体.csv
+Q1064299,心跳,Heartbeat,人类与身体,生理现象与状态,MISMATCH,Set the Controls for the Heart of the Sun,,,UNKNOWN,未知,人类与身体.csv
+Q80949,疲劳,Fatigue,人类与身体,生理现象与状态,MISMATCH,April Fools' Day,愚人节,April Fool's Day | April Fools | AFD,UNKNOWN,未知,人类与身体.csv
+Q163750,饥饿,Hunger,人类与身体,生理现象与状态,MISMATCH,Jorginho,若日尼奥,Jorge de Amorim Campos Oliveira,YES,人类与身体,人类与身体.csv
+Q145452,口渴,Thirst,人类与身体,生理现象与状态,MISMATCH,Zambeccari,,,UNKNOWN,未知,人类与身体.csv
+Q148198,出生,Birth,人类与身体,生理现象与状态,MISMATCH,2212 Hephaistos,小行星2212,Hephaistos,UNKNOWN,未知,人类与身体.csv
+Q4,死亡,Death,人类与身体,生理现象与状态,OK,death,死亡,morbidity | fatal | cessation | fallen | deceased | exit | oblivion | passing away | decease | perish | succumbs | passes away | deaths | dies | bereft of life | final rest | has died | has kicked the bucket | has passed away | has succumbed | meeting the Reaper | mortem | mortis | went to the afterlife,NO,基础抽象概念,人类与身体.csv
+Q8408,健康,Health,人类与身体,生理现象与状态,MISMATCH,Modena F.C.,摩德纳足球俱乐部,Modena Calcio | Modena F.C. 2018 | Modena Football Club,UNKNOWN,未知,人类与身体.csv
+Q124336,发烧,Fever,人类与身体,生理现象与状态,MISMATCH,Marina von Ditmar,,,YES,人类与身体,人类与身体.csv
+Q35850,咳嗽,Cough,人类与身体,生理现象与状态,MISMATCH,Interlingue,西方国际语,Occidental | Interlingue (Occidental) | Interlingue language,UNKNOWN,未知,人类与身体.csv
+Q211751,打喷嚏,Sneeze,人类与身体,生理现象与状态,MISMATCH,ichthys,耶穌魚,ichthus | Ichthys ichtus | ichthys symbol | ikhthys | Jesus fish | sign of the fish | Ichthys,UNKNOWN,未知,人类与身体.csv
+Q327020,呕吐,Vomiting,人类与身体,生理现象与状态,MISMATCH,Alexander Gorchakov,亚历山大·戈尔恰科夫,Gorchakov | Aleksandr Gorchakov | A. M. Gorchakof | A. M. Gorchakoff | A. M. Gorchakov | A. M. Gortchakoff | Aleksandr Mikhailovich Gorchakov | Alexander Gorchakof | Alexander Gorchakoff | Alexander Gortchakoff | Alexander Michailowitsch Gotschakow | Alexander Mikhailovich Gorchakov | Gorchakof | Gorchakoff | Gortchakoff | Prince Alexander Mikhailovich Gorchakov | Prince Gorchakov | Prince Gortchakoff,YES,人类与身体,人类与身体.csv
+Q203923,打哈欠,Yawn,人类与身体,生理现象与状态,MISMATCH,Achelous River,阿克洛奥斯河,Acheloos | Aspropotamos | Acheloüs,NO,自然与地理,人类与身体.csv
+Q3968,医生,Doctor / Physician,人类与身体,医疗与健康,MISMATCH,algebra,代數,Al-Gebra | ALGEBRA | Algebra (mathematics) | Aljebra | Cossic art | Rule of Coss,UNKNOWN,未知,人类与身体.csv
+Q1053049,护士,Nurse,人类与身体,医疗与健康,INVALID,,,,UNKNOWN,未知,人类与身体.csv
+Q27349,牙医,Dentist,人类与身体,医疗与健康,OK,dentist,牙醫,dentists | odontist,NO,社会、城市与交通,人类与身体.csv
+Q15386,药丸/药片,Pill,人类与身体,医疗与健康,MISMATCH,Medak district,梅德格县,,UNKNOWN,未知,人类与身体.csv
+Q130562,药房/药店,Pharmacy,人类与身体,医疗与健康,MISMATCH,Our Lady and the English Martyrs Church,圣母暨英国殉道圣人堂,Catholic Church of Our Lady and the English Martyrs | Church of Our Lady and the English Martyrs | OLEM | Our Lady and the English Martyrs | Our Lady and the English Martyrs Church in Cambridge,UNKNOWN,未知,人类与身体.csv
+Q800155,处方,Prescription,人类与身体,医疗与健康,MISMATCH,Bagua,巴瓜,,NO,社会、城市与交通,人类与身体.csv
+Q48344,救护车,Ambulance,人类与身体,医疗与健康,MISMATCH,Recife,累西腓,,NO,社会、城市与交通,人类与身体.csv
+Q160249,急救,First aid,人类与身体,医疗与健康,MISMATCH,European route E30,欧洲E30公路,E 30 | E30,NO,社会、城市与交通,人类与身体.csv
+Q136919,注射/打针,Injection,人类与身体,医疗与健康,MISMATCH,,小行星1197,Rhodesia | (1197) Rhodesia,UNKNOWN,未知,人类与身体.csv
+Q1130656,体检,Physical examination,人类与身体,医疗与健康,MISMATCH,Liu Ying,刘英,,UNKNOWN,未知,人类与身体.csv
+Q808,病毒,Virus,人类与身体,医疗与健康,OK,virus,病毒,infectious agent,NO,生物：动植物,人类与身体.csv
+Q10876,细菌,Bacteria,人类与身体,医疗与健康,OK,bacteria,细菌域,eubacteria | Bacteria,NO,生物：动植物,人类与身体.csv
+Q42004,过敏,Allergy,人类与身体,医疗与健康,MISMATCH,Jannat al-Mu'alla,,Al Muallaa Cemetery | Cennetülmualla | Jannat al-Mualla | Jannatul Mualla,UNKNOWN,未知,人类与身体.csv
+Q160356,流血/出血,Bleeding,人类与身体,医疗与健康,MISMATCH,Kittlitz,,,UNKNOWN,未知,人类与身体.csv
+Q174240,骨折,Bone fracture,人类与身体,医疗与健康,MISMATCH,Transparency International,透明国际,TI | Transparency International Secretariat,UNKNOWN,未知,人类与身体.csv
+Q175224,近视,Myopia,人类与身体,医疗与健康,MISMATCH,Pedro Fernández de Castro,,Pedro Fernandez de Castro,UNKNOWN,未知,人类与身体.csv
+Q133039,温度计/体温计,Thermometer,人类与身体,医疗与健康,MISMATCH,Janenschia,詹尼斯龍屬,,UNKNOWN,未知,人类与身体.csv
+Q34569,X光/X射线,X-ray,人类与身体,医疗与健康,INVALID,,,,UNKNOWN,未知,人类与身体.csv
+Q131558,绷带,Bandage,人类与身体,医疗与健康,MISMATCH,Uintatherium,猶因他獸,,UNKNOWN,未知,人类与身体.csv
+Q223029,创可贴,Adhesive bandage,人类与身体,医疗与健康,MISMATCH,"3,6-dibromocatechol",,,UNKNOWN,未知,人类与身体.csv
+Q191957,轮椅,Wheelchair,人类与身体,医疗与健康,MISMATCH,Ignacy Jan Paderewski,伊格纳齐·扬·帕德雷夫斯基,Ignace Jan Paderewski | Ignacy Paderewski,YES,人类与身体,人类与身体.csv
+Q3503250,拐杖,Crutch,人类与身体,医疗与健康,MISMATCH,1969,,,UNKNOWN,未知,人类与身体.csv
+Q165683,听诊器,Stethoscope,人类与身体,医疗与健康,INVALID,,,,UNKNOWN,未知,人类与身体.csv
+Q105086885,口罩,Surgical mask,人类与身体,医疗与健康,INVALID,,,,UNKNOWN,未知,人类与身体.csv
+Q131540,血管,Blood vessel,人类与身体,细分人体器官与组织,MISMATCH,Megaraptor,大盜龍屬,,UNKNOWN,未知,人类与身体.csv
+Q79822,肺,Lung,人类与身体,细分人体器官与组织,MISMATCH,Adam Mickiewicz,亞當·密茨凱維奇,Adam Bernard Mickiewicz,YES,人类与身体,人类与身体.csv
+Q10243,胃,Stomach,人类与身体,细分人体器官与组织,MISMATCH,Rosta,罗斯塔,,UNKNOWN,未知,人类与身体.csv
+Q9374,肾脏,Kidney,人类与身体,细分人体器官与组织,INVALID,,,,UNKNOWN,未知,人类与身体.csv
+Q123789,脊柱/脊椎,Spine,人类与身体,细分人体器官与组织,MISMATCH,Come,,,UNKNOWN,未知,人类与身体.csv
+Q108259,肋骨,Rib,人类与身体,细分人体器官与组织,MISMATCH,Bert Rürup,,,YES,人类与身体,人类与身体.csv
+Q173321,喉咙,Throat,人类与身体,细分人体器官与组织,MISMATCH,Ferrari 150° Italia,法拉利F150,,UNKNOWN,未知,人类与身体.csv
+Q9605,子宫,Uterus,人类与身体,细分人体器官与组织,MISMATCH,Sarah Allen,莎拉·艾伦,,YES,人类与身体,人类与身体.csv
+Q41464,发烧/发热,Fever,人类与身体,常见症状与疾病,MISMATCH,Filip David,菲利普·戴维,,YES,人类与身体,人类与身体.csv
+Q86157,头痛,Headache,人类与身体,常见症状与疾病,MISMATCH,Vostochny Manych,東馬內奇河,East Manych,NO,自然与地理,人类与身体.csv
+Q134015,骨折,Bone fracture,人类与身体,常见症状与疾病,MISMATCH,meerkat,狐獴,mierkat | Suricata suricatta | suricate,NO,生物：动植物,人类与身体.csv
+Q165315,出血/流血,Bleeding,人类与身体,常见症状与疾病,MISMATCH,Smilax,菝葜属,,NO,生物：动植物,人类与身体.csv
+Q165108,感染,Infection,人类与身体,常见症状与疾病,MISMATCH,Tomáš Najbrt,,,YES,人类与身体,人类与身体.csv
+Q41312,过敏,Allergy,人类与身体,常见症状与疾病,MISMATCH,Gibraltar Cruise Terminal,,,UNKNOWN,未知,人类与身体.csv
+Q35198,哮喘,Asthma,人类与身体,常见症状与疾病,MISMATCH,Chumburung,,Chumburung language | Kyongborong | Nchimburu | Nchummuru,UNKNOWN,未知,人类与身体.csv
+Q12090,糖尿病,Diabetes,人类与身体,常见症状与疾病,MISMATCH,cholera,霍亂,,UNKNOWN,未知,人类与身体.csv
+Q808,病毒,Virus,人类与身体,医疗用品与治疗,OK,virus,病毒,infectious agent,NO,生物：动植物,人类与身体.csv
+Q10876,细菌,Bacteria,人类与身体,医疗用品与治疗,OK,bacteria,细菌域,eubacteria | Bacteria,NO,生物：动植物,人类与身体.csv
+Q48624,救护车,Ambulance,人类与身体,医疗用品与治疗,MISMATCH,Afanasy Nikitin,阿发那西·尼吉丁,,YES,人类与身体,人类与身体.csv
+Q216091,创可贴/邦迪,Adhesive bandage,人类与身体,医疗用品与治疗,INVALID,,,,UNKNOWN,未知,人类与身体.csv
+Q192324,绷带,Bandage,人类与身体,医疗用品与治疗,MISMATCH,Adobe Dreamweaver,Adobe Dreamweaver,DW | Dreamweaver | Macromedia Dreamweaver,UNKNOWN,未知,人类与身体.csv
+Q273318,注射器/针筒,Syringe,人类与身体,医疗用品与治疗,OK,syringe,注射器,syringes,NO,科学、技术与工具,人类与身体.csv
+Q155890,药丸/药片,Pill,人类与身体,医疗用品与治疗,MISMATCH,heavy water,重水,deuterium oxide | D₂O | dideuterium monoxide,UNKNOWN,未知,人类与身体.csv
+Q131649,处方,Medical prescription,人类与身体,医疗用品与治疗,MISMATCH,Corynebacterium diphtheriae,白喉桿菌,,NO,生物：动植物,人类与身体.csv
+Q40878,手术,Surgery,人类与身体,医疗用品与治疗,MISMATCH,diarrhea,腹瀉,diarrhoea | diarrhea of presumed infectious origin | upset stomach | diarrhœa,UNKNOWN,未知,人类与身体.csv
+Q133646,急救,First aid,人类与身体,医疗用品与治疗,MISMATCH,Emanuel Herrera,,,YES,人类与身体,人类与身体.csv
+Q33900,体温计/温度计,Thermometer,人类与身体,医疗用品与治疗,MISMATCH,Ndonga,恩东加语,ng | Ndonga dialect | Ndonga Oshiwambo,UNKNOWN,未知,人类与身体.csv
+Q47419,纸币/钞票,Banknote,商业、经济与工作,货币与金融,MISMATCH,Plesio,普莱肖,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q1456105,价值,Value,商业、经济与工作,货币与金融,MISMATCH,Fricker,,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q202535,工资/薪水,Salary / Wage,商业、经济与工作,货币与金融,MISMATCH,Hugo Enomiya-Lassalle,愛宮真備,Hugo Makibi Enomiya-Lassalle,NO,人类与身体,商业、经济与职业进阶.csv
+Q8134,税/税收,Tax,商业、经济与工作,货币与金融,MISMATCH,economics,经济学,economics as a science,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q211603,借记卡,Debit card,商业、经济与工作,货币与金融,MISMATCH,1931 in Brazil,1931年巴西,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q335759,账户,Bank account,商业、经济与工作,货币与金融,MISMATCH,"Frances D'Souza, Baroness D'Souza",達蘇莎女男爵法蘭西絲·達蘇莎,"Baroness D'Souza | Dr. Frances Gertrude Clair D'Souza, Baroness D'Souza | Frances D'Souza",NO,人类与身体,商业、经济与职业进阶.csv
+Q186326,贷款/借款,Loan,商业、经济与工作,货币与金融,MISMATCH,Ryūnosuke Akutagawa,芥川龙之介,Akutagawa Ryunosuke | Akutagawa Ryūnosuke | Ryunosuke Akutagawa | Ryuunosuke Akutagawa,NO,人类与身体,商业、经济与职业进阶.csv
+Q4181,投资,Investment,商业、经济与工作,货币与金融,MISMATCH,Gummersbach,古默斯巴赫,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q42806,保险,Insurance,商业、经济与工作,货币与金融,MISMATCH,Cesana Brianza,切萨纳布里亚恩扎,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q188543,破产,Bankruptcy,商业、经济与工作,货币与金融,MISMATCH,ammonium chloride,氯化铵,[NH4]Cl | amchlor | ammoneric | ammonium muriate | azanium chloride | darammon | NH4Cl | sal ammonia | sal ammoniac | salammonite | salmiac | ammonia hydrochloride | chloride of ammonia | chloride of ammonium,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q80068,支票,Cheque,商业、经济与工作,货币与金融,MISMATCH,Lincoln,林肯,"Georgetown | Lincoln, AR | Lincoln, Arkansas",UNKNOWN,未知,商业、经济与职业进阶.csv
+Q191431,收据,Receipt,商业、经济与工作,货币与金融,MISMATCH,mandala,曼荼羅,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q838965,账单,Invoice / Bill,商业、经济与工作,货币与金融,MISMATCH,Northfleet,諾思弗利特,,NO,社会、城市与交通,商业、经济与职业进阶.csv
+Q178160,利润,Profit,商业、经济与工作,货币与金融,INVALID,,,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q8134,经济,Economy,商业、经济与工作,货币与金融,MISMATCH,economics,经济学,economics as a science,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q783794,公司/企业,Company,商业、经济与工作,公司与工作环境,OK,company,公司,firm | co.,NO,社会、城市与交通,商业、经济与职业进阶.csv
+Q935327,老板/雇主,Boss / Employer,商业、经济与工作,公司与工作环境,MISMATCH,U.S. Route 219 in Pennsylvania,美國219號公路賓州段,,NO,社会、城市与交通,商业、经济与职业进阶.csv
+Q685217,员工/雇员,Employee,商业、经济与工作,公司与工作环境,MISMATCH,flag of Bashkortostan,巴什科爾托斯坦共和國國旗,Bashkortostan flag,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q147137,经理/主管,Manager,商业、经济与工作,公司与工作环境,MISMATCH,vowel harmony,元音和谐律,vowel syncopation,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q1256345,同事,Colleague,商业、经济与工作,公司与工作环境,MISMATCH,"Santa Maria della Sapienza, Naples",上智之座圣母堂 (那不勒斯),,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q93048,合同/合约,Contract,商业、经济与工作,公司与工作环境,MISMATCH,list of municipalities in Álava,,List of municipalities in Alava,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q178619,面试,Interview,商业、经济与工作,公司与工作环境,MISMATCH,Dresden Transport Museum,德累斯顿交通博物馆,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q186619,简历,Resume / CV,商业、经济与工作,公司与工作环境,MISMATCH,argument,逻辑论证,logical argument,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q731551,辞职,Resignation,商业、经济与工作,公司与工作环境,MISMATCH,Molas Pass,,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q1123996,退休,Retirement,商业、经济与工作,公司与工作环境,INVALID,,,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q28640,职业/工作,Profession / Job,商业、经济与工作,公司与工作环境,OK,profession,專業,craft,NO,社会、城市与交通,商业、经济与职业进阶.csv
+Q4830453,商业/生意,Business,商业、经济与工作,产业与商业活动,OK,business,企業,enterprise,NO,社会、城市与交通,商业、经济与职业进阶.csv
+Q114131,贸易,Trade,商业、经济与工作,产业与商业活动,MISMATCH,National Hotel,,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q1326461,进口,Import,商业、经济与工作,产业与商业活动,MISMATCH,Peter Bockius,,,NO,人类与身体,商业、经济与职业进阶.csv
+Q1041151,出口,Export,商业、经济与工作,产业与商业活动,INVALID,,,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q37038,广告,Advertising,商业、经济与工作,产业与商业活动,OK,advertising,廣告,ad | advertisement | advert,NO,商业、经济与职业进阶,商业、经济与职业进阶.csv
+Q2063300,基金,Fund,商业、经济与工作,进阶金融与经济,MISMATCH,Paul Zurmühlen,,,NO,人类与身体,商业、经济与职业进阶.csv
+Q436004,股票,Stock,商业、经济与工作,进阶金融与经济,MISMATCH,Mühle,,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q166060,债券,Bond,商业、经济与工作,进阶金融与经济,MISMATCH,Umineko When They Cry,海猫鸣泣之时,Umineko no Naku Koro ni,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q170814,汇率,Exchange rate,商业、经济与工作,进阶金融与经济,MISMATCH,flag of Zambia,尚比亞國旗,Zambia flag,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q41113,收入,Income,商业、经济与工作,进阶金融与经济,MISMATCH,.ec,.ec,ec,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q188589,支出,Expense,商业、经济与工作,进阶金融与经济,MISMATCH,tokamak,托卡马克,токамак,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q300063,债务,Debt,商业、经济与工作,进阶金融与经济,INVALID,,,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q162590,抵押贷款/房贷,Mortgage,商业、经济与工作,进阶金融与经济,MISMATCH,Fred P. Cone,,Frederick Preston Cone,NO,人类与身体,商业、经济与职业进阶.csv
+Q174549,财富,Wealth,商业、经济与工作,进阶金融与经济,MISMATCH,Malacolimax tenellus,,,NO,生物：动植物,商业、经济与职业进阶.csv
+Q12187,通货膨胀,Inflation,商业、经济与工作,进阶金融与经济,MISMATCH,antibiotic,抗菌药,anti-bacterial agent | anti-bacterial agents | antibacterial agent | antibacterial drug,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q81165,自动取款机/ATM,Automated teller machine,商业、经济与工作,进阶金融与经济,MISMATCH,342 BC,前342年,342 BCE | Year of the Consulship of Ahala and Rutilus,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q161113,利息/利率,Interest,商业、经济与工作,进阶金融与经济,MISMATCH,Euonymus,卫矛属,,NO,生物：动植物,商业、经济与职业进阶.csv
+Q170150,项目,Project,商业、经济与工作,工作发展与职场,MISMATCH,Carsten Jancker,卡斯滕·扬克尔,,NO,人类与身体,商业、经济与职业进阶.csv
+Q326690,团队,Team,商业、经济与工作,工作发展与职场,MISMATCH,Unveiled,掀起我的愛,,NO,文化、艺术与娱乐,商业、经济与职业进阶.csv
+Q484250,领导力,Leadership,商业、经济与工作,工作发展与职场,INVALID,,,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q375053,培训,Training,商业、经济与工作,工作发展与职场,MISMATCH,color calibration,色彩校准,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q1254452,晋升/升职,Promotion,商业、经济与工作,工作发展与职场,MISMATCH,Yaima Ortíz,亚伊玛·奥尔蒂斯,Yaima Ortiz | Yaima Ortiz Charro,NO,人类与身体,商业、经济与职业进阶.csv
+Q560548,解雇/开除,Dismissal,商业、经济与工作,工作发展与职场,MISMATCH,Joos de Momper the Younger,约斯·德蒙佩尔,"Joos de, the younger Momper | Mompart | Monbert | Judocus de Momper | Mombert | Momber | Momper | Mumper | de jonge Momper | De Mompert | Demompre | Giuseppe Montper | Iod. Mombert | J. de Momper | J. Momper | J. Monper | J. Monpre | Jesse Monper | jod. de momper | Jod. de. Momper | Jod. Momper | Jodoc. Momper | Jodoc. Mompert | Jodocus d.J. Momper | jodocus de momper | Jodocus de Momper | Jodocus de Momper (II) | jodocus de momper d. a. | jodocus de momper d.j. | Jodocus de Momper the Younger | Jodocus de, II Momper | jodocus II momper | jodocus momper | Jodocus Momper | Jodocus Mompert | jodokus de momper | Jodokus de Momper | jodokus momper | Jodokus, de Momper | Joes de Momper | Joes de Momper (II) | Joes de, II Momper | Joes Momper | Joeys de Momper | Joeys de Momper (II) | Joeys de, II Momper | Joeys Momper | Joos de (II) Momper | Joos De (II) Momper | Joos de II Momper | Joos De II Momper | Joos de Momper (II) | joos de momper II | Joos de Momper II | Joos de, II Momper | Joos de, the younger Momber | Joos de, the younger Mombre | Joos de, the younger Mompart | Joos de, the younger Mompert | Joos de, the younger Momperts | Joos de, the younger Mompertz | Joos de, the younger Mompfer | Joos de, the younger Monbè | Joos de, the younger Monfer | Joos de, the younger Montper | Joos DeMomper | Joos II de Momper | joos momper | Joos Momper | joost de momper | Joost de Momper | Joost De Momper | Joost de Momper (II) | Joost de Mompes | Joost Momper | Joost van Momper | jordocus de momper | Jos. Momper | Jose Monpaire | josse de momper | Josse de Momper | Josse De Momper | Josse de Momper (II) | Josse de Montpre | Josse de, II Momper | Josse II Momper | Josse II. de Momper | Josse Iide Momper | Josse Momper | Josse Monper | Josse Monpre | Jost Momper | Judocius de Momper | Judocus Mompre | le Monpre | Maniere de Momper | Momberts | Mombre | Mommberts | Mompare | Mompeer | Mompel | Momper Fiammingo | Momper' | Mompert | Mompert de Venice | Mompert of Italy | Momperte | Momperts | Momperts of Italy | Mompertz | Mompes | Mompet | Mompfer | Momporit | Momport | Momport of Italy | Mompre | Momprè Fiammingo | Monbè | Monbe` | Moncter | Monfer | Monfer' | Monfert | Monpere | Monpert | Monpertz | Monpoort van Antwerpen | Monpre | Monsieur Monpert | Monsu Mamper Fiamengo | Monsù Mamper Fiamengo | Monsu Momper | Monsu Monper | monsu Mumper | Montper | Montpert | Mumber | Mumpert | Mumpett | of Italy Momperts | school of momper",NO,人类与身体,商业、经济与职业进阶.csv
+Q49635,罢工,Strike,商业、经济与工作,工作发展与职场,MISMATCH,Democratic National Front,民主主義民族戰線,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q1452422,年假/休假,Annual leave,商业、经济与工作,工作发展与职场,MISMATCH,Dactylioceras,指菊石,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q255403,养老金,Pension,商业、经济与工作,工作发展与职场,MISMATCH,Tony Sandler,,Sandler | Lucien Joseph Santelé,NO,人类与身体,商业、经济与职业进阶.csv
+Q484876,首席执行官/CEO,Chief executive officer,商业、经济与工作,工作发展与职场,OK,chief executive officer,首席执行官,CEO | chief executive | CE | CEx,NO,社会、城市与交通,商业、经济与职业进阶.csv
+Q131524,创业/企业家精神,Entrepreneurship,商业、经济与工作,工作发展与职场,OK,entrepreneur,企业家,undertaking,NO,社会、城市与交通,商业、经济与职业进阶.csv
+Q187068,制造业,Manufacturing,商业、经济与工作,商业模式与供应链,MISMATCH,Probus,马库斯·奥里利乌斯·普罗布斯,Equitius | Imperator Caesar M. Aurelius Probus Augustus | Marcus Aurelius Probus | Marcus Aurelius Valerius Probus,NO,人类与身体,商业、经济与职业进阶.csv
+Q171243,零售,Retail,商业、经济与工作,商业模式与供应链,MISMATCH,Carl Salemann,,Carl Hermann Salemann | Karl Genrikhovich Zaleman | Karl Germanovich Zaleman | Karl Zaleman,NO,人类与身体,商业、经济与职业进阶.csv
+Q1034035,批发,Wholesale,商业、经济与工作,商业模式与供应链,MISMATCH,Finlandia Vodka,Finlandia,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q131751,电子商务/电商,E-commerce,商业、经济与工作,商业模式与供应链,MISMATCH,Agathaumas,奇蹟龍屬,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q256247,供应链,Supply chain,商业、经济与工作,商业模式与供应链,MISMATCH,TAS,TAS,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q125186,物流,Logistics,商业、经济与工作,商业模式与供应链,MISMATCH,Karl Egli,,,NO,人类与身体,商业、经济与职业进阶.csv
+Q177916,仓库,Warehouse,商业、经济与工作,商业模式与供应链,MISMATCH,Juan Carlos Chávez,胡安·卡洛斯·查韦斯,Juan Carlos Chavez,NO,人类与身体,商业、经济与职业进阶.csv
+Q228020,消费者,Consumer,商业、经济与工作,商业模式与供应链,MISMATCH,Friedberg,,,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q492021,供应商,Supplier,商业、经济与工作,商业模式与供应链,MISMATCH,Macon County,梅肯縣,"Macon County, GA | Macon County, Georgia",UNKNOWN,未知,商业、经济与职业进阶.csv
+Q191515,竞争,Competition,商业、经济与工作,商业模式与供应链,MISMATCH,Mensheviks,孟什维克,Minority,UNKNOWN,未知,商业、经济与职业进阶.csv
+Q2334,周/星期,Week,基础动作与抽象概念,时间与日期,MISMATCH,February 15,2月15日,15 February | 15th of February | Feb 15 | February 15th,UNKNOWN,未知,基础抽象概念.csv
+Q1251785,过去,Past,基础动作与抽象概念,时间与日期,MISMATCH,1997 Croatian Chamber of Counties election,,,UNKNOWN,未知,基础抽象概念.csv
+Q192138,现在,Present,基础动作与抽象概念,时间与日期,MISMATCH,Ibrahim Rugova,易卜拉欣·鲁戈瓦,,NO,人类与身体,基础抽象概念.csv
+Q866034,未来,Future,基础动作与抽象概念,时间与日期,MISMATCH,Conventional Prompt Strike,先进高超音速武器,Advanced Hypersonic Weapon | Prompt Global Strike | CPS | PGS,UNKNOWN,未知,基础抽象概念.csv
+Q130545,今天,Today,基础动作与抽象概念,时间与日期,MISMATCH,Nikita the Tanner,,,UNKNOWN,未知,基础抽象概念.csv
+Q594452,昨天,Yesterday,基础动作与抽象概念,时间与日期,MISMATCH,functional equation,函数方程,,UNKNOWN,未知,基础抽象概念.csv
+Q130522,明天,Tomorrow,基础动作与抽象概念,时间与日期,MISMATCH,Gande,,,NO,自然与地理,基础抽象概念.csv
+Q214246,早晨/早上,Morning,基础动作与抽象概念,时间与日期,MISMATCH,Georg Schories,,,NO,人类与身体,基础抽象概念.csv
+Q168214,中午,Noon,基础动作与抽象概念,时间与日期,MISMATCH,1954 in film,1954年電影列表,,UNKNOWN,未知,基础抽象概念.csv
+Q852028,下午,Afternoon,基础动作与抽象概念,时间与日期,MISMATCH,Bewafa,,,UNKNOWN,未知,基础抽象概念.csv
+Q165609,傍晚/黄昏,Evening / Dusk,基础动作与抽象概念,时间与日期,MISMATCH,San Juan Bautista,,,UNKNOWN,未知,基础抽象概念.csv
+Q211364,周末,Weekend,基础动作与抽象概念,时间与日期,MISMATCH,principle,原理,rule,UNKNOWN,未知,基础抽象概念.csv
+Q1315,冬天,Winter,基础动作与抽象概念,时间与日期,MISMATCH,equinox,分點,,UNKNOWN,未知,基础抽象概念.csv
+Q2456070,时刻/片刻,Moment,基础动作与抽象概念,时间与日期,MISMATCH,Paus Stefanus III,,,UNKNOWN,未知,基础抽象概念.csv
+Q1070689,空间,Space,基础动作与抽象概念,空间与位置,MISMATCH,digital image processing,數位图像處理,"computer-assisted image processing | image processing, computer-assisted",UNKNOWN,未知,基础抽象概念.csv
+Q13196752,前面,Front,基础动作与抽象概念,空间与位置,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q13196765,后面,Back / Rear,基础动作与抽象概念,空间与位置,MISMATCH,Maregnu,,,UNKNOWN,未知,基础抽象概念.csv
+Q13196746,上面/上方,Top / Up,基础动作与抽象概念,空间与位置,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q13196750,下面/下方,Bottom / Down,基础动作与抽象概念,空间与位置,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q15843431,里面/内部,Inside / Interior,基础动作与抽象概念,空间与位置,MISMATCH,Rymanow,,,UNKNOWN,未知,基础抽象概念.csv
+Q14272825,外面/外部,Outside / Exterior,基础动作与抽象概念,空间与位置,MISMATCH,,俞溪头村,,UNKNOWN,未知,基础抽象概念.csv
+Q3510521,中间/中央,Middle / Center,基础动作与抽象概念,空间与位置,MISMATCH,computer security,计算机安全,cybersecurity | IT security | cyber security | information technology security | computer security industry,UNKNOWN,未知,基础抽象概念.csv
+Q1254394,起点,Starting point,基础动作与抽象概念,空间与位置,MISMATCH,Draconus,,,UNKNOWN,未知,基础抽象概念.csv
+Q1051915,终点/目的地,Destination,基础动作与抽象概念,空间与位置,MISMATCH,Yu Hasebe,,,NO,人类与身体,基础抽象概念.csv
+Q1550977,边界/边缘,Boundary / Edge,基础动作与抽象概念,空间与位置,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q1074744,角落,Corner,基础动作与抽象概念,空间与位置,MISMATCH,Erzhu Rong,尔朱荣,Rong Erzhu,NO,人类与身体,基础抽象概念.csv
+Q475654,表面,Surface,基础动作与抽象概念,空间与位置,MISMATCH,sailing at the 2008 Summer Olympics,2008年夏季奧林匹克運動會帆船比賽,,UNKNOWN,未知,基础抽象概念.csv
+Q2135011,中心,Center,基础动作与抽象概念,空间与位置,MISMATCH,Witchwood Media,,,UNKNOWN,未知,基础抽象概念.csv
+Q2151336,方向,Direction,基础动作与抽象概念,空间与位置,MISMATCH,Richtfunkstelle Berlin-Frohnau,,,UNKNOWN,未知,基础抽象概念.csv
+Q104975,行走/走,Walking,基础动作与抽象概念,高频物理动作,MISMATCH,Wilhelm Kratz,,,NO,人类与身体,基础抽象概念.csv
+Q1142205,跳跃/跳,Jumping,基础动作与抽象概念,高频物理动作,MISMATCH,Tama Toshi Monorail Line,多摩都市单轨电车线,Tama Monorail Line,NO,社会、城市与交通,基础抽象概念.csv
+Q1430002,跌倒/掉落,Falling,基础动作与抽象概念,高频物理动作,MISMATCH,Florianikirche of 1725,,,UNKNOWN,未知,基础抽象概念.csv
+Q1336449,坐,Sitting,基础动作与抽象概念,高频物理动作,MISMATCH,Kaycee Stroh,凯切·斯特罗,,NO,人类与身体,基础抽象概念.csv
+Q1336442,站立/站,Standing,基础动作与抽象概念,高频物理动作,MISMATCH,Emil Laurich,,,NO,人类与身体,基础抽象概念.csv
+Q3516568,躺,Lying down,基础动作与抽象概念,高频物理动作,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q1118335,吃/进食,Eating,基础动作与抽象概念,高频物理动作,MISMATCH,Community of Municipalities of the Three Rivers,,,UNKNOWN,未知,基础抽象概念.csv
+Q148810,喝/饮用,Drinking,基础动作与抽象概念,高频物理动作,MISMATCH,,小行星23644,Yamaneko,UNKNOWN,未知,基础抽象概念.csv
+Q878844,咬,Biting,基础动作与抽象概念,高频物理动作,MISMATCH,Nergal-ushezib,内尔伽尔·乌塞吉布,,NO,人类与身体,基础抽象概念.csv
+Q831456,咀嚼,Chewing,基础动作与抽象概念,高频物理动作,MISMATCH,Ruhrpolen,鲁尔波兰人,,UNKNOWN,未知,基础抽象概念.csv
+Q211756,吞咽,Swallowing,基础动作与抽象概念,高频物理动作,MISMATCH,dance-pop,流行舞曲,dance pop,UNKNOWN,未知,基础抽象概念.csv
+Q161048,看/视觉,Visual perception / Seeing,基础动作与抽象概念,高频物理动作,MISMATCH,Alois Senefelder,阿罗斯·塞尼菲尔德,Aloys Senefelder | J N F Alois Senefelder | Johann Alois Senefelder | Johann Nepomuk Franz Alois Senefelder,NO,人类与身体,基础抽象概念.csv
+Q176251,触摸/触觉,Somatosensory / Touching,基础动作与抽象概念,高频物理动作,MISMATCH,Thyssen-Bornemisza Museum,提森-博内米萨博物馆,Museo Nacional Thyssen-Bornemisza | Museo Thyssen-Bornemisza | Thyssen-Bornemisza National Museum,UNKNOWN,未知,基础抽象概念.csv
+Q189525,微笑,Smiling,基础动作与抽象概念,高频物理动作,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q170566,笑,Laughing,基础动作与抽象概念,高频物理动作,MISMATCH,Japan men's national football team,日本國家足球隊,Japan national football team | Japan's national football team | Japanese national football team | national football team of Japan,UNKNOWN,未知,基础抽象概念.csv
+Q301889,哭泣/哭,Crying,基础动作与抽象概念,高频物理动作,MISMATCH,North Bend,北湾,"North Bend, WA | North Bend, Washington",UNKNOWN,未知,基础抽象概念.csv
+Q2609063,呼喊/大喊,Shouting,基础动作与抽象概念,高频物理动作,MISMATCH,Universal Rocket,,,UNKNOWN,未知,基础抽象概念.csv
+Q330685,说话/讲话,Talking / Speaking,基础动作与抽象概念,高频物理动作,MISMATCH,Sigelwara Land,,,UNKNOWN,未知,基础抽象概念.csv
+Q1054363,工作,Working,基础动作与抽象概念,高频物理动作,MISMATCH,Centrotec Sustainable,,,NO,商业、经济与职业进阶,基础抽象概念.csv
+Q1150958,玩耍/玩,Playing,基础动作与抽象概念,高频物理动作,OK,playing,玩耍,play | gameplay | playing of a game,NO,基础抽象概念,基础抽象概念.csv
+Q133383,学习,Learning,基础动作与抽象概念,高频物理动作,MISMATCH,Eusthenopteron,真掌鰭鱼,,UNKNOWN,未知,基础抽象概念.csv
+Q199657,阅读/读,Reading,基础动作与抽象概念,高频物理动作,OK,reading,閱讀,,NO,基础抽象概念,基础抽象概念.csv
+Q37234,书写/写,Writing,基础动作与抽象概念,高频物理动作,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q3447953,推,Pushing,基础动作与抽象概念,高频物理动作,MISMATCH,rue Francisque-Gay,,,UNKNOWN,未知,基础抽象概念.csv
+Q2111162,拉/扯,Pulling,基础动作与抽象概念,高频物理动作,MISMATCH,private observatory,,,UNKNOWN,未知,基础抽象概念.csv
+Q1075798,扔/投掷,Throwing,基础动作与抽象概念,高频物理动作,MISMATCH,Choiseul-Praslin,,,UNKNOWN,未知,基础抽象概念.csv
+Q5051680,接住/抓,Catching,基础动作与抽象概念,高频物理动作,MISMATCH,Catch Your Wave,,,UNKNOWN,未知,基础抽象概念.csv
+Q1084206,踢,Kicking,基础动作与抽象概念,高频物理动作,MISMATCH,Princeton Junction,普林斯顿枢纽,"Princeton Junction, New Jersey | Princeton Junction, NJ",UNKNOWN,未知,基础抽象概念.csv
+Q3501048,击打/打,Striking / Hitting,基础动作与抽象概念,高频物理动作,MISMATCH,Vidauja,,,NO,自然与地理,基础抽象概念.csv
+Q1631526,清洗/洗,Washing,基础动作与抽象概念,高频物理动作,MISMATCH,25677 Aaronenten,小行星25677,Aaronenten,UNKNOWN,未知,基础抽象概念.csv
+Q2408332,打扫/清洁,Cleaning,基础动作与抽象概念,高频物理动作,MISMATCH,Verminking,,,UNKNOWN,未知,基础抽象概念.csv
+Q112001,购买/买,Purchasing / Buying,基础动作与抽象概念,高频物理动作,MISMATCH,Taygete,塔宇革忒,,UNKNOWN,未知,基础抽象概念.csv
+Q112042,销售/卖,Selling,基础动作与抽象概念,高频物理动作,MISMATCH,Eduard Roschmann,,Butcher of Riga | Frederico Wagner | Frederico Wegener,NO,人类与身体,基础抽象概念.csv
+Q1041913,寻找/发现,Discovery / Finding,基础动作与抽象概念,高频物理动作,MISMATCH,NGC 1164,,,UNKNOWN,未知,基础抽象概念.csv
+Q41444002,丢失/失去,Loss / Losing,基础动作与抽象概念,高频物理动作,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q56402772,等待/等,Waiting,基础动作与抽象概念,高频物理动作,MISMATCH,Laura Bonaset Moner,,,NO,人类与身体,基础抽象概念.csv
+Q11209675,停止/停,Stopping,基础动作与抽象概念,高频物理动作,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q2111100,开始,Starting,基础动作与抽象概念,高频物理动作,MISMATCH,Jacob van Foreest,,,NO,人类与身体,基础抽象概念.csv
+Q20894080,结束/完成,Ending / Finishing,基础动作与抽象概念,高频物理动作,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q2384732,帮助/帮忙,Helping,基础动作与抽象概念,高频物理动作,MISMATCH,Badaidhidhdhoo,,,NO,自然与地理,基础抽象概念.csv
+Q1321683,杀/杀戮,Killing,基础动作与抽象概念,高频物理动作,MISMATCH,"Kishwer Falkner, Baroness Falkner of Margravine",,"Kishwer Falkner | Kishwer Khan, Baroness Falkner of Margravine",NO,人类与身体,基础抽象概念.csv
+Q3,生活/生存,Living / Life,基础动作与抽象概念,高频物理动作,OK,life,生命,biota,NO,自然与地理,基础抽象概念.csv
+Q200230,见面/会面,Meeting,基础动作与抽象概念,高频物理动作,MISMATCH,classical element,古典元素,element,UNKNOWN,未知,基础抽象概念.csv
+Q2135002,创造/制造,Creation / Making,基础动作与抽象概念,高频物理动作,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q1134269,破坏/毁坏,Destruction,基础动作与抽象概念,高频物理动作,MISMATCH,Rinoa Heartilly,,,UNKNOWN,未知,基础抽象概念.csv
+Q848802,改变/变化,Change,基础动作与抽象概念,高频物理动作,MISMATCH,Božjakovina,,,UNKNOWN,未知,基础抽象概念.csv
+Q7970341,移动,Movement,基础动作与抽象概念,高频物理动作,MISMATCH,Warren Lasch Conservation Center,,,UNKNOWN,未知,基础抽象概念.csv
+Q1291845,使用,Use,基础动作与抽象概念,高频物理动作,MISMATCH,Ilam County,伊拉姆县,,UNKNOWN,未知,基础抽象概念.csv
+Q316,爱/喜爱,Love / Loving,基础动作与抽象概念,高频认知与心理状态,OK,love,愛,affection,NO,基础抽象概念,基础抽象概念.csv
+Q3252004,欲望/想要,Desire / Wanting,基础动作与抽象概念,高频认知与心理状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q11036,思考/想,Thinking,基础动作与抽象概念,高频认知与心理状态,MISMATCH,The Rolling Stones,滚石乐队,,UNKNOWN,未知,基础抽象概念.csv
+Q380060,理解/懂,Understanding,基础动作与抽象概念,高频认知与心理状态,MISMATCH,advertorial,業務配合,,UNKNOWN,未知,基础抽象概念.csv
+Q551066,遗忘/忘记,Forgetting,基础动作与抽象概念,高频认知与心理状态,MISMATCH,Anja Ellermann,,,NO,人类与身体,基础抽象概念.csv
+Q318060,信仰/相信,Belief / Believing,基础动作与抽象概念,高频认知与心理状态,MISMATCH,Henri Salvador,,Henri Gabriel Salvador,NO,人类与身体,基础抽象概念.csv
+Q190656,希望/期盼,Hope / Hoping,基础动作与抽象概念,高频认知与心理状态,MISMATCH,multiculturalism,多元文化政策,,UNKNOWN,未知,基础抽象概念.csv
+Q44535,恐惧/害怕,Fear / Fearing,基础动作与抽象概念,高频认知与心理状态,MISMATCH,happy number,快樂數,happy numbers,UNKNOWN,未知,基础抽象概念.csv
+Q332717,惊讶/惊奇,Surprise / Surprising,基础动作与抽象概念,高频认知与心理状态,MISMATCH,Ferdinand II of the Two Sicilies,费迪南多二世,Ferdinando II | Ferdinand II,NO,人类与身体,基础抽象概念.csv
+Q8233,愤怒/生气,Anger / Being angry,基础动作与抽象概念,高频认知与心理状态,MISMATCH,Zollernalbkreis,措伦阿尔布县,Zollernalb,UNKNOWN,未知,基础抽象概念.csv
+Q169213,悲伤/伤心,Sadness / Being sad,基础动作与抽象概念,高频认知与心理状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q8088,快乐/高兴,Happiness / Being happy,基础动作与抽象概念,高频认知与心理状态,MISMATCH,1900 Summer Olympics,1900年夏季奥林匹克运动会,Games of the II Olympiad | Paris 1900,UNKNOWN,未知,基础抽象概念.csv
+Q342551,无聊/厌烦,Boredom / Being bored,基础动作与抽象概念,高频认知与心理状态,MISMATCH,acquirer,,acquiring bank,UNKNOWN,未知,基础抽象概念.csv
+Q3022512,担忧/担心,Worry / Worrying,基础动作与抽象概念,高频认知与心理状态,MISMATCH,The Beast of Alice Cooper,,,UNKNOWN,未知,基础抽象概念.csv
+Q11078730,同意/赞同,Agreement / Agreeing,基础动作与抽象概念,高频认知与心理状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q3121511,拒绝/不同意,Refusal / Disagreeing,基础动作与抽象概念,高频认知与心理状态,MISMATCH,Guy Allouche,,,NO,人类与身体,基础抽象概念.csv
+Q873062,感谢/感激,Gratitude / Thanking,基础动作与抽象概念,高频认知与心理状态,MISMATCH,Sopron plebiscite,一次全民公决,referendum in Sopron,UNKNOWN,未知,基础抽象概念.csv
+Q1864070,道歉/抱歉,Apology / Apologizing,基础动作与抽象概念,高频认知与心理状态,MISMATCH,Microplitis sordidus,,,NO,生物：动植物,基础抽象概念.csv
+Q340536,原谅/宽恕,Forgiveness / Forgiving,基础动作与抽象概念,高频认知与心理状态,MISMATCH,Achiyalatopa,,,UNKNOWN,未知,基础抽象概念.csv
+Q461623,怀疑,Doubt,基础动作与抽象概念,高频认知与心理状态,MISMATCH,Leah Cairns,莱雅·卡里恩斯,,NO,人类与身体,基础抽象概念.csv
+Q306422,好奇,Curiosity,基础动作与抽象概念,高频认知与心理状态,MISMATCH,Ufotable,ufotable,,UNKNOWN,未知,基础抽象概念.csv
+Q2365943,信任,Trust,基础动作与抽象概念,高频认知与心理状态,MISMATCH,Amentotaxus hatuyenensis,越南穗花杉,,NO,生物：动植物,基础抽象概念.csv
+Q1076566,大/巨大,Large / Big,基础动作与抽象概念,高频属性与状态,MISMATCH,ordinary charge,,bend | ordinaries | heraldic ordinaries,UNKNOWN,未知,基础抽象概念.csv
+Q1147796,小/微小,Small,基础动作与抽象概念,高频属性与状态,MISMATCH,ReplayGain,回放增益,Replay Gain,UNKNOWN,未知,基础抽象概念.csv
+Q28073860,长,Long,基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q28073862,短,Short (length),基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q1147040,高,High / Tall,基础动作与抽象概念,高频属性与状态,MISMATCH,Dangé-Saint-Romain,当热-圣罗曼,,UNKNOWN,未知,基础抽象概念.csv
+Q28073865,矮/低,Low / Short (height),基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q11439,重,Heavy,基础动作与抽象概念,高频属性与状态,MISMATCH,home page,首页,homepage | front page | frontpage | index page | main page,UNKNOWN,未知,基础抽象概念.csv
+Q20090886,轻,Light (weight),基础动作与抽象概念,高频属性与状态,MISMATCH,Wilbur Heine,,,NO,人类与身体,基础抽象概念.csv
+Q10729706,厚,Thick,基础动作与抽象概念,高频属性与状态,MISMATCH,,Category:東晉宗教人物,,UNKNOWN,未知,基础抽象概念.csv
+Q10759082,薄,Thin,基础动作与抽象概念,高频属性与状态,MISMATCH,Esençay,,,UNKNOWN,未知,基础抽象概念.csv
+Q2063388,宽,Wide,基础动作与抽象概念,高频属性与状态,MISMATCH,Araneus acronotus,,,NO,生物：动植物,基础抽象概念.csv
+Q2063389,窄,Narrow,基础动作与抽象概念,高频属性与状态,MISMATCH,Paul von Blankenfelde,,,NO,人类与身体,基础抽象概念.csv
+Q274384,冷/寒冷,Cold,基础动作与抽象概念,高频属性与状态,MISMATCH,Iwaki,磐城市,,UNKNOWN,未知,基础抽象概念.csv
+Q80371,热/炎热,Hot / Heat,基础动作与抽象概念,高频属性与状态,MISMATCH,Survivor Series (1994),,,UNKNOWN,未知,基础抽象概念.csv
+Q24564563,温暖/暖和,Warm,基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q11306161,凉爽/凉,Cool,基础动作与抽象概念,高频属性与状态,MISMATCH,,サーキットの狼II モデナの剣,,UNKNOWN,未知,基础抽象概念.csv
+Q10729910,快/迅速,Fast / Quick,基础动作与抽象概念,高频属性与状态,MISMATCH,,Category:枣庄体育史,,UNKNOWN,未知,基础抽象概念.csv
+Q21051515,慢/缓慢,Slow,基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q12130541,新/崭新,New,基础动作与抽象概念,高频属性与状态,MISMATCH,Museum of the liberation struggle Ukraine,,,UNKNOWN,未知,基础抽象概念.csv
+Q111246714,旧/老旧,Old (object),基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q5261545,年轻,Young,基础动作与抽象概念,高频属性与状态,MISMATCH,derby pie,,,NO,饮食与烹饪,基础抽象概念.csv
+Q1262612,老/年老,Old (age),基础动作与抽象概念,高频属性与状态,MISMATCH,DHBW Stuttgart,斯图加特巴登-符腾堡联合大学,,NO,社会、城市与交通,基础抽象概念.csv
+Q7242,美丽/漂亮,Beautiful / Pretty,基础动作与抽象概念,高频属性与状态,MISMATCH,beauty,美,,UNKNOWN,未知,基础抽象概念.csv
+Q630282,丑陋/难看,Ugly,基础动作与抽象概念,高频属性与状态,MISMATCH,Measuring the World,测量世界,,UNKNOWN,未知,基础抽象概念.csv
+Q20652610,强壮/强大,Strong,基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q21051268,虚弱/弱小,Weak,基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q20862590,明亮/亮,Bright,基础动作与抽象概念,高频属性与状态,MISMATCH,George Washington  (after Gilbert Stuart's Athenaeum portrait),,,UNKNOWN,未知,基础抽象概念.csv
+Q203875,黑暗/暗,Dark,基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q1282928,干净/整洁,Clean,基础动作与抽象概念,高频属性与状态,MISMATCH,Eddie Parker,,,NO,人类与身体,基础抽象概念.csv
+Q18182282,脏/污秽,Dirty,基础动作与抽象概念,高频属性与状态,INVALID,,,,NO,自然与地理,基础抽象概念.csv
+Q3064402,硬/坚硬,Hard,基础动作与抽象概念,高频属性与状态,MISMATCH,Fadel Chaker,,Fadel Abdul Rahman Shamander Chaker | Fadel Shaker | Fadl Shaker,NO,人类与身体,基础抽象概念.csv
+Q106511393,软/柔软,Soft,基础动作与抽象概念,高频属性与状态,MISMATCH,Priestess,,Alessandra Prete,NO,人类与身体,基础抽象概念.csv
+Q20500918,干燥/干,Dry,基础动作与抽象概念,高频属性与状态,MISMATCH,Elizabeth Oliphant,,,UNKNOWN,未知,基础抽象概念.csv
+Q20025178,潮湿/湿,Wet,基础动作与抽象概念,高频属性与状态,MISMATCH,zhōng fú,中孚卦,Inner Truth | ䷼ | Center Returning | Central Return | hexagram 61 | Hexagram for Inner Truth | zhōngfú,UNKNOWN,未知,基础抽象概念.csv
+Q152132,好/优秀,Good,基础动作与抽象概念,高频属性与状态,MISMATCH,378 Holmia,小行星378,Holmia | (378) Holmia,UNKNOWN,未知,基础抽象概念.csv
+Q22079093,坏/糟糕,Bad,基础动作与抽象概念,高频属性与状态,MISMATCH,Wang Sanxi,王三錫,Huaiguo,NO,人类与身体,基础抽象概念.csv
+Q20021200,对/正确,Right / Correct,基础动作与抽象概念,高频属性与状态,MISMATCH,Janina Milewska-Duda,,,NO,人类与身体,基础抽象概念.csv
+Q10416972,错/错误,Wrong / Incorrect,基础动作与抽象概念,高频属性与状态,MISMATCH,Committee on the Labour Market,,,UNKNOWN,未知,基础抽象概念.csv
+Q1616075,真/真实,True / Real,基础动作与抽象概念,高频属性与状态,MISMATCH,television station,电视台,TV station,UNKNOWN,未知,基础抽象概念.csv
+Q20566336,假/虚假,False / Fake,基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q60515121,容易/简单,Easy / Simple,基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q104313576,困难/难,Difficult / Hard,基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q31084224,重要/关键,Important,基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q12516,安全,Safe,基础动作与抽象概念,高频属性与状态,MISMATCH,pyramid,金字塔,,NO,日常生活与居住,基础抽象概念.csv
+Q1216520,危险,Dangerous,基础动作与抽象概念,高频属性与状态,MISMATCH,Nebojsa,,Nemesnebojsza,UNKNOWN,未知,基础抽象概念.csv
+Q4623122,相同/一样,Same / Equal,基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q10724855,不同/不一样,Different,基础动作与抽象概念,高频属性与状态,MISMATCH,Zopheromyces fasciatus,,,NO,生物：动植物,基础抽象概念.csv
+Q4415867,贵/昂贵,Expensive,基础动作与抽象概念,高频属性与状态,MISMATCH,Dmitry Semyonov-Tyan-Shansky,,Dmitry Semyonov | Dmitrij Petrovič Semenov-Tânʹ-Šanskij | Dmitry Petrovich Semyonov | Dmitry Petrovich Semyonov-Tyan-Shansky,NO,人类与身体,基础抽象概念.csv
+Q13406211,便宜/廉价,Cheap,基础动作与抽象概念,高频属性与状态,MISMATCH,Template:IndyCar Series racetracks,,,UNKNOWN,未知,基础抽象概念.csv
+Q28005318,富/富有,Rich,基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q10294,穷/贫穷,Poor,基础动作与抽象概念,高频属性与状态,OK,poverty,貧窮,poor,NO,基础抽象概念,基础抽象概念.csv
+Q21111603,满/充满,Full,基础动作与抽象概念,高频属性与状态,MISMATCH,Nathan Torkington,,,NO,人类与身体,基础抽象概念.csv
+Q30211602,空/空白,Empty,基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q20718520,近/靠近,Near,基础动作与抽象概念,高频属性与状态,MISMATCH,Kangnasaurus coetzeei,,,UNKNOWN,未知,基础抽象概念.csv
+Q21050857,远/遥远,Far,基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q1368021,聪明/智慧,Smart / Clever,基础动作与抽象概念,高频属性与状态,MISMATCH,Espariz,,,UNKNOWN,未知,基础抽象概念.csv
+Q1800174,愚蠢/笨,Stupid,基础动作与抽象概念,高频属性与状态,MISMATCH,Laffer,,,UNKNOWN,未知,基础抽象概念.csv
+Q3115456,勇敢,Brave,基础动作与抽象概念,高频属性与状态,MISMATCH,antenna graph,,,UNKNOWN,未知,基础抽象概念.csv
+Q44535,害怕/胆小,Afraid / Cowardly,基础动作与抽象概念,高频属性与状态,MISMATCH,happy number,快樂數,happy numbers,UNKNOWN,未知,基础抽象概念.csv
+Q18086088,安静,Quiet,基础动作与抽象概念,高频属性与状态,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q582103,吵闹/喧哗,Noisy,基础动作与抽象概念,高频属性与状态,MISMATCH,Marzenego,,,NO,自然与地理,基础抽象概念.csv
+Q104634289,忙碌/忙,Busy,基础动作与抽象概念,高频属性与状态,MISMATCH,C.A. Lion Cachet: kunstnijverheid en vormgeving,,,UNKNOWN,未知,基础抽象概念.csv
+Q1426466,空闲/闲暇,Free / Idle,基础动作与抽象概念,高频属性与状态,MISMATCH,Scandola Nature Reserve,斯康多拉保護區,,UNKNOWN,未知,基础抽象概念.csv
+Q10759082,瘦/苗条,Thin / Slim,基础动作与抽象概念,高频属性与状态,MISMATCH,Esençay,,,UNKNOWN,未知,基础抽象概念.csv
+Q245716,诚实,Honest / Honesty,基础动作与抽象概念,性格与心理特征,MISMATCH,Zylla,,,UNKNOWN,未知,基础抽象概念.csv
+Q191771,懒惰,Lazy / Laziness,基础动作与抽象概念,性格与心理特征,MISMATCH,Manyakheta,,,UNKNOWN,未知,基础抽象概念.csv
+Q2211915,勤奋/努力,Hardworking / Diligence,基础动作与抽象概念,性格与心理特征,MISMATCH,,薩格拉多科拉松,,UNKNOWN,未知,基础抽象概念.csv
+Q1981650,自私,Selfish / Selfishness,基础动作与抽象概念,性格与心理特征,MISMATCH,Neusser Stadtwald,,,UNKNOWN,未知,基础抽象概念.csv
+Q251336,大方/慷慨,Generous / Generosity,基础动作与抽象概念,性格与心理特征,MISMATCH,Álvaro Vargas Llosa,,Alvaro Vargas Llosa,NO,人类与身体,基础抽象概念.csv
+Q133379,乐观,Optimistic / Optimism,基础动作与抽象概念,性格与心理特征,MISMATCH,Frederick Valentine Melsheimer,,,NO,人类与身体,基础抽象概念.csv
+Q484988,悲观,Pessimistic / Pessimism,基础动作与抽象概念,性格与心理特征,MISMATCH,Bao Ninh,保寧,Bảo Ninh | Hoàng Ấu Phương,NO,人类与身体,基础抽象概念.csv
+Q254249,自信,Confident / Self-confidence,基础动作与抽象概念,性格与心理特征,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q613134,害羞/腼腆,Shy / Shyness,基础动作与抽象概念,性格与心理特征,MISMATCH,leaping mullet,跳鮻,Liza saliens,NO,生物：动植物,基础抽象概念.csv
+Q188581,骄傲/自豪,Proud / Pride,基础动作与抽象概念,性格与心理特征,MISMATCH,Uza,于扎,Husar,UNKNOWN,未知,基础抽象概念.csv
+Q1162002,谦虚,Humble / Humility,基础动作与抽象概念,性格与心理特征,MISMATCH,Daniel O’Rourke,,Daniel O’Rourke’s Wonderful Voyage to the Moon,UNKNOWN,未知,基础抽象概念.csv
+Q17524095,固执,Stubborn / Obstinacy,基础动作与抽象概念,性格与心理特征,MISMATCH,Dune Landscape with a Village,,,UNKNOWN,未知,基础抽象概念.csv
+Q1088424,礼貌/有礼貌,Polite / Politeness,基础动作与抽象概念,性格与心理特征,MISMATCH,Chrysant,,,UNKNOWN,未知,基础抽象概念.csv
+Q18021156,粗鲁/无礼,Rude / Rudeness,基础动作与抽象概念,性格与心理特征,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q859353,耐心,Patient / Patience,基础动作与抽象概念,性格与心理特征,MISMATCH,Saint-Just,圣瑞斯特,La Fougère,UNKNOWN,未知,基础抽象概念.csv
+Q180635,幽默,Humorous / Humor,基础动作与抽象概念,性格与心理特征,MISMATCH,Ira Greenlief Hersey,,Ira G. Hersey,NO,人类与身体,基础抽象概念.csv
+Q3572886,冷静/镇定,Calm / Calmness,基础动作与抽象概念,性格与心理特征,MISMATCH,Youpi,,,UNKNOWN,未知,基础抽象概念.csv
+Q1773099,诚恳/真诚,Sincere / Sincerity,基础动作与抽象概念,性格与心理特征,MISMATCH,Sam Lufkin,,Samuel William Lufkin,NO,人类与身体,基础抽象概念.csv
+Q488085,善良/好心,Kind / Kindness,基础动作与抽象概念,性格与心理特征,OK,kindness,仁慈,empathic,NO,基础抽象概念,基础抽象概念.csv
+Q1318042,残忍/无情,Cruel / Cruelty,基础动作与抽象概念,性格与心理特征,MISMATCH,1928 European Figure Skating Championships,1928 奧帕瓦,,UNKNOWN,未知,基础抽象概念.csv
+Q473062,忠诚,Loyal / Loyalty,基础动作与抽象概念,性格与心理特征,MISMATCH,Ammergau,,Pagus Ammeri,UNKNOWN,未知,基础抽象概念.csv
+Q5111978,理智,Rational / Rationality,基础动作与抽象概念,性格与心理特征,MISMATCH,Christopher Bramwell,,,NO,人类与身体,基础抽象概念.csv
+Q1660421,冲动,Impulsive / Impulsivity,基础动作与抽象概念,性格与心理特征,MISMATCH,Improvisationstheater DRAMA light,,,UNKNOWN,未知,基础抽象概念.csv
+Q18020849,严格/严厉,Strict / Strictness,基础动作与抽象概念,性格与心理特征,MISMATCH,Henqu II.,,,NO,人类与身体,基础抽象概念.csv
+Q6056501,温柔,Gentle / Tenderness,基础动作与抽象概念,性格与心理特征,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q245367,内向/孤僻,Introverted / Introversion,基础动作与抽象概念,性格与心理特征,MISMATCH,Zygmunt Modzelewski,,,NO,人类与身体,基础抽象概念.csv
+Q1471383,外向,Extroverted / Extraversion,基础动作与抽象概念,性格与心理特征,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q39725,独立,Independent / Independence,基础动作与抽象概念,性格与心理特征,MISMATCH,Esterwegen concentration camp,埃斯特韦根集中营,Esterwegen (koncentrační tábor),UNKNOWN,未知,基础抽象概念.csv
+Q1089902,紧张,Nervous / Nervousness,基础动作与抽象概念,进阶情绪与感受,MISMATCH,,小行星20043,(20043) Ellenmacarthur | Ellenmacarthur,UNKNOWN,未知,基础抽象概念.csv
+Q10956972,放松,Relaxed / Relaxation,基础动作与抽象概念,进阶情绪与感受,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q1141249,兴奋,Excited / Excitement,基础动作与抽象概念,进阶情绪与感受,MISMATCH,list of volcanoes in Yemen,也門火山列表,,UNKNOWN,未知,基础抽象概念.csv
+Q1228514,失望,Disappointed / Disappointment,基础动作与抽象概念,进阶情绪与感受,MISMATCH,Kastro,,"Kastro, Thasos",UNKNOWN,未知,基础抽象概念.csv
+Q166945,嫉妒,Jealous / Jealousy,基础动作与抽象概念,进阶情绪与感受,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q1148281,尴尬,Embarrassed / Embarrassment,基础动作与抽象概念,进阶情绪与感受,MISMATCH,José María Bocanegra-farron,何塞·马里亚·博卡内格拉,Jose Maria Bocanegra-,NO,人类与身体,基础抽象概念.csv
+Q625575,内疚/惭愧,Guilty / Guilt,基础动作与抽象概念,进阶情绪与感受,MISMATCH,Hotan River,和田河,Hetian River,NO,自然与地理,基础抽象概念.csv
+Q1151602,后悔/遗憾,Regretful / Regret,基础动作与抽象概念,进阶情绪与感受,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q2098254,同情,Sympathetic / Sympathy,基础动作与抽象概念,进阶情绪与感受,MISMATCH,Cannenburger watermolen,,,UNKNOWN,未知,基础抽象概念.csv
+Q409425,孤独/寂寞,Lonely / Loneliness,基础动作与抽象概念,进阶情绪与感受,MISMATCH,Simmern,,,UNKNOWN,未知,基础抽象概念.csv
+Q1200543,绝望,Desperate / Despair,基础动作与抽象概念,进阶情绪与感受,MISMATCH,Deschner,,,UNKNOWN,未知,基础抽象概念.csv
+Q1100262,满足,Satisfied / Contentment,基础动作与抽象概念,进阶情绪与感受,MISMATCH,Nepenthes sumatrana,苏门答腊猪笼草,,NO,生物：动植物,基础抽象概念.csv
+Q5745778,犹豫,Hesitant / Hesitation,基础动作与抽象概念,进阶情绪与感受,MISMATCH,Campo de Almas,,,UNKNOWN,未知,基础抽象概念.csv
+Q4375323,震惊,Shocked / Shock,基础动作与抽象概念,进阶情绪与感受,INVALID,,,,UNKNOWN,未知,基础抽象概念.csv
+Q164405,疯狂/疯,Crazy / Madness,基础动作与抽象概念,进阶情绪与感受,MISMATCH,Henri Cartan,昂利·嘉当,,NO,人类与身体,基础抽象概念.csv
+Q223044,热情,Passion / Enthusiasm,基础动作与抽象概念,进阶情绪与感受,MISMATCH,Testudines,龟鳖目,tortoises | turtles | Chelonia | chelonian | chelonians,NO,生物：动植物,基础抽象概念.csv
+Q1060965,无助,Helpless / Helplessness,基础动作与抽象概念,进阶情绪与感受,MISMATCH,The Lost Episodes,,,UNKNOWN,未知,基础抽象概念.csv
+Q803126,疲惫/累,Tired / Fatigue,基础动作与抽象概念,进阶情绪与感受,MISMATCH,Rumburk–Sebnitz railway line,,,NO,社会、城市与交通,基础抽象概念.csv
+Q31965,游泳,Swimming,文化、艺术与娱乐,常见运动项目,MISMATCH,Javan Kingfisher,,blue-bellied kingfisher | halcyon cyanoventris | java kingfisher,NO,生物：动植物,文化、艺术与娱乐.csv
+Q46289,体操,Gymnastics,文化、艺术与娱乐,常见运动项目,MISMATCH,Mirkwood,幽暗密林,,UNKNOWN,未知,文化、艺术与娱乐.csv
+Q130006,滑雪,Skiing,文化、艺术与娱乐,常见运动项目,MISMATCH,Franklin County,富蘭克林縣,"Franklin County, Mississippi | Franklin County, MS",UNKNOWN,未知,文化、艺术与娱乐.csv
+Q779339,滑冰,Ice skating,文化、艺术与娱乐,常见运动项目,MISMATCH,János Aszalai,,János Szabó | Janos Aszalai,NO,人类与身体,文化、艺术与娱乐.csv
+Q32038,拳击,Boxing,文化、艺术与娱乐,常见运动项目,MISMATCH,Beriev Be-200 Altair,Be-200飛艇,Altair | Be-200 Altair,UNKNOWN,未知,文化、艺术与娱乐.csv
+Q5342,自行车运动,Cycling,文化、艺术与娱乐,常见运动项目,MISMATCH,sports in Israel,以色列體育,Israel sports | sport in Israel | sporting in Israel | sports of Israel,UNKNOWN,未知,文化、艺术与娱乐.csv
+Q11629,绘画,Painting,文化、艺术与娱乐,乐器与艺术形式,OK,art of painting,绘画,painting | to paint,NO,基础抽象概念,文化、艺术与娱乐.csv
+Q34379,乐器,Musical instrument,文化、艺术与娱乐,乐器与艺术形式,OK,musical instrument,乐器,instrument | music instrument | instrument (music) | instrument in music,NO,科学、技术与工具,文化、艺术与娱乐.csv
+Q98632,萨克斯管,Saxophone,文化、艺术与娱乐,乐器与艺术形式,MISMATCH,Karl Topp,卡尔·托普,Friedrich Karl Topp,NO,人类与身体,文化、艺术与娱乐.csv
+Q27939,唱歌/声乐,Singing,文化、艺术与娱乐,乐器与艺术形式,OK,singing,歌唱,chant | vocals | singing sound,NO,基础抽象概念,文化、艺术与娱乐.csv
+Q181228,音乐会,Concert,文化、艺术与娱乐,乐器与艺术形式,MISMATCH,Puppet Master,魔偶奇譚系列電影,,UNKNOWN,未知,文化、艺术与娱乐.csv
+Q11633,摄影,Photography,文化、艺术与娱乐,乐器与艺术形式,OK,photography,攝影,,NO,基础抽象概念,文化、艺术与娱乐.csv
+Q872,广播,Radio,文化、艺术与娱乐,娱乐与休闲活动,OK,radio,無線電,radio industry | radio market,NO,科学、技术与工具,文化、艺术与娱乐.csv
+Q11032,报纸,Newspaper,文化、艺术与娱乐,娱乐与休闲活动,OK,newspaper,報紙,newspapers | news paper | news papers,NO,社会、城市与交通,文化、艺术与娱乐.csv
+Q41298,杂志,Magazine,文化、艺术与娱乐,娱乐与休闲活动,OK,magazine,杂志,journal | serial | glossy,NO,沟通、信息与媒体进阶,文化、艺术与娱乐.csv
+Q571,书/书籍,Book,文化、艺术与娱乐,娱乐与休闲活动,OK,book,图书,,NO,沟通、信息与媒体进阶,文化、艺术与娱乐.csv
+Q62033,露营,Camping,文化、艺术与娱乐,娱乐与休闲活动,MISMATCH,Gisela of Swabia,士瓦本的吉塞拉,,NO,人类与身体,文化、艺术与娱乐.csv
+Q506284,野餐,Picnic,文化、艺术与娱乐,娱乐与休闲活动,MISMATCH,Isle of Gigha,吉厄島,Gigha | Gigha Island,NO,自然与地理,文化、艺术与娱乐.csv
+Q1195022,远足/徒步,Hiking,文化、艺术与娱乐,娱乐与休闲活动,INVALID,,,,UNKNOWN,未知,文化、艺术与娱乐.csv
+Q2831804,手工/工艺,Handicraft,文化、艺术与娱乐,娱乐与休闲活动,MISMATCH,Cis granarius,,,NO,生物：动植物,文化、艺术与娱乐.csv
+Q194195,游乐园,Amusement park,文化、艺术与娱乐,娱乐与休闲活动,OK,amusement park,游乐园,funfair | roller coaster park,NO,商业、经济与职业进阶,文化、艺术与娱乐.csv
+Q130693,马戏团,Circus,文化、艺术与娱乐,娱乐与休闲活动,MISMATCH,porcelain,瓷,china | fine china,UNKNOWN,未知,文化、艺术与娱乐.csv
+Q133036,魔术,Magic,文化、艺术与娱乐,娱乐与休闲活动,MISMATCH,lithography,石版印刷,,UNKNOWN,未知,文化、艺术与娱乐.csv
+Q192881,派对/聚会,Party,文化、艺术与娱乐,日常社交与节日,MISMATCH,tragicomedy,悲喜剧,,UNKNOWN,未知,文化、艺术与娱乐.csv
+Q1445582,假日/假期,Holiday,文化、艺术与娱乐,日常社交与节日,MISMATCH,Karina Bolaños,,,NO,人类与身体,文化、艺术与娱乐.csv
+Q201402,葬礼,Funeral,文化、艺术与娱乐,日常社交与节日,MISMATCH,José Chacón Díaz,,Jose Chacon Diaz,NO,人类与身体,文化、艺术与娱乐.csv
+Q124312,新年,New Year,文化、艺术与娱乐,日常社交与节日,MISMATCH,Llyn Cerrig Bach,,,NO,自然与地理,文化、艺术与娱乐.csv
+Q25130,万圣节,Halloween,文化、艺术与娱乐,日常社交与节日,MISMATCH,Spiekeroog,施皮克奥格,,UNKNOWN,未知,文化、艺术与娱乐.csv
+Q145241,感恩节,Thanksgiving,文化、艺术与娱乐,日常社交与节日,MISMATCH,"Dorothea of Brandenburg, Duchess of Saxe-Lauenburg",勃兰登堡的多罗特娅,Dorothea of Brandenburg,NO,人类与身体,文化、艺术与娱乐.csv
+Q37564,情人节,Valentine's Day,文化、艺术与娱乐,日常社交与节日,MISMATCH,Kadalundi Bird Sanctuary,,,UNKNOWN,未知,文化、艺术与娱乐.csv
+Q341,扑克牌,Playing card,文化、艺术与娱乐,游戏与玩具,MISMATCH,free software,自由软件,libre software,UNKNOWN,未知,文化、艺术与娱乐.csv
+Q136402,拼图,Jigsaw puzzle,文化、艺术与娱乐,游戏与玩具,MISMATCH,114 Kassandra,见神星,Kassandra | (114) Kassandra,UNKNOWN,未知,文化、艺术与娱乐.csv
+Q18104,魔方,Rubik's Cube,文化、艺术与娱乐,游戏与玩具,MISMATCH,Villars-les-Dombes,维拉尔莱栋布,Villars,UNKNOWN,未知,文化、艺术与娱乐.csv
+Q171954,捉迷藏,Hide-and-seek,文化、艺术与娱乐,游戏与玩具,MISMATCH,1971 Monaco Grand Prix,1971年摩納哥大獎賽,,UNKNOWN,未知,文化、艺术与娱乐.csv
+Q131186,合唱团,Choir,文化、艺术与娱乐,音乐艺术拓展,OK,choir,合唱團,chorale | chorus | Choral,NO,社会、城市与交通,文化、艺术与娱乐.csv
+Q9748,交响乐,Symphony,文化、艺术与娱乐,音乐艺术拓展,MISMATCH,concerto,协奏曲,Concert,UNKNOWN,未知,文化、艺术与娱乐.csv
+Q1333,歌剧,Opera,文化、艺术与娱乐,音乐艺术拓展,MISMATCH,Francisco Antonio Pinto,弗朗西斯科·安东尼奥·平托,Francisco Antonio Pinto y Diaz de la Puente | Francisco Antonio Pinto y Díaz de la Puente,NO,人类与身体,文化、艺术与娱乐.csv
+Q188509,公寓,Apartment,日常生活与居住,房屋结构与房间,MISMATCH,suburb,郊區,outskirt | suburbia | automobile suburb | city outskirts | residential suburb | suburban area | suburban community | suburban district | suburban environment | suburban landscape | suburban settlement,UNKNOWN,未知,日常生活与居住.csv
+Q973694,房间,Room,日常生活与居住,房屋结构与房间,MISMATCH,Henry Pope,,,UNKNOWN,未知,日常生活与居住.csv
+Q190772,浴室/卫生间,Bathroom,日常生活与居住,房屋结构与房间,MISMATCH,Siméon Denis Poisson,西莫恩·德尼·泊松,Denis Poisson | Simeon Denis Poisson | Simeon-Denis Poisson,NO,人类与身体,日常生活与居住.csv
+Q163166,屋顶,Roof,日常生活与居住,房屋结构与房间,INVALID,,,,UNKNOWN,未知,日常生活与居住.csv
+Q40085,墙壁,Wall,日常生活与居住,房屋结构与房间,MISMATCH,Harmony,和諧,,UNKNOWN,未知,日常生活与居住.csv
+Q213816,地板,Floor,日常生活与居住,房屋结构与房间,INVALID,,,,UNKNOWN,未知,日常生活与居住.csv
+Q510103,天花板,Ceiling,日常生活与居住,房屋结构与房间,MISMATCH,Valice,,,UNKNOWN,未知,日常生活与居住.csv
+Q105533,车库,Garage,日常生活与居住,房屋结构与房间,MISMATCH,brackish water,半咸水,,UNKNOWN,未知,日常生活与居住.csv
+Q165100,地下室,Basement,日常生活与居住,房屋结构与房间,MISMATCH,Mozambique Channel,莫桑比克海峡,,UNKNOWN,未知,日常生活与居住.csv
+Q308915,走廊,Corridor / Hallway,日常生活与居住,房屋结构与房间,MISMATCH,Mozilla Public License,Mozilla公共许可证,,UNKNOWN,未知,日常生活与居住.csv
+Q155106,钥匙,Key,日常生活与居住,房屋结构与房间,MISMATCH,Arturo Pérez-Reverte,阿圖洛·貝雷茲-雷維特,Arturo Perez-Reverte | Arturo Perez-Reverte Gutierrez | Arturo Perez-Reverte y Gutierrez | Arturo Pérez-Reverte y Gutiérrez,NO,人类与身体,日常生活与居住.csv
+Q148443,篱笆/栅栏,Fence,日常生活与居住,房屋结构与房间,MISMATCH,Fraktur,Fraktur,Latf,UNKNOWN,未知,日常生活与居住.csv
+Q44100,床,Bed,日常生活与居住,常见家具,MISMATCH,Walter Kasper,瓦爾特·卡斯珀,,NO,人类与身体,日常生活与居住.csv
+Q131501,沙发,Sofa / Couch,日常生活与居住,常见家具,MISMATCH,Restionaceae,帚灯草科,restiads | restios,NO,生物：动植物,日常生活与居住.csv
+Q1064032,书桌,Desk,日常生活与居住,常见家具,MISMATCH,Tura,圖勞,,UNKNOWN,未知,日常生活与居住.csv
+Q165970,书架,Bookshelf,日常生活与居住,常见家具,MISMATCH,touchscreen,觸控式螢幕,touch screen,UNKNOWN,未知,日常生活与居住.csv
+Q1429995,抽屉,Drawer,日常生活与居住,常见家具,MISMATCH,Kazenambo Kazenambo,,,NO,人类与身体,日常生活与居住.csv
+Q156066,柜子,Cabinet,日常生活与居住,常见家具,MISMATCH,Kurovskoye,庫羅夫斯科耶,,UNKNOWN,未知,日常生活与居住.csv
+Q13197,镜子,Mirror,日常生活与居住,常见家具,MISMATCH,Ratagnon,拉塔各农语,Datagnon | Latagnon | Ratagnon language,NO,沟通、信息与媒体进阶,日常生活与居住.csv
+Q5843,地毯,Carpet / Rug,日常生活与居住,常见家具,MISMATCH,backpack,背包,rucksack | pack | knapsack | book bag | Backpacks | Tas | schoolbag | packsack | Tas Ransel,UNKNOWN,未知,日常生活与居住.csv
+Q107621,窗帘,Curtain,日常生活与居住,常见家具,MISMATCH,Bernhard von Heß,,Bernhard Franz von,NO,人类与身体,日常生活与居住.csv
+Q13212,枕头,Pillow,日常生活与居住,常见家具,MISMATCH,Zeta Aquilae,天鷹座ζ,17 Aquilae | ζ Aquilae,UNKNOWN,未知,日常生活与居住.csv
+Q5969,毯子,Blanket,日常生活与居住,常见家具,MISMATCH,Eddie Cochran,艾迪·科克兰,Edward Ray Cochran | Edward Raymond 'Eddie' Cochran | Edward Raymond Cochran | Ray Edward Cochran | Ray Edward Cochrane | Edward Cochran,NO,人类与身体,日常生活与居住.csv
+Q2801481,床单,Bedsheet,日常生活与居住,常见家具,INVALID,,,,UNKNOWN,未知,日常生活与居住.csv
+Q8075,电视机,Television,日常生活与居住,家用电器,OK,television set,電視機,TV | television | telly | TV set | television receiver,NO,科学、技术与工具,日常生活与居住.csv
+Q181050,冰箱,Refrigerator,日常生活与居住,家用电器,MISMATCH,Méricourt,,Mericourt,UNKNOWN,未知,日常生活与居住.csv
+Q243243,空调,Air conditioner,日常生活与居住,家用电器,MISMATCH,Roiate,罗亚泰,,UNKNOWN,未知,日常生活与居住.csv
+Q190204,风扇/电风扇,Fan,日常生活与居住,家用电器,MISMATCH,Lake Mackay hare-wallaby,小兔袋鼠,Lagorchestes asomatus,UNKNOWN,未知,日常生活与居住.csv
+Q127231,微波炉,Microwave oven,日常生活与居住,家用电器,MISMATCH,Exidia cartilaginea,,,NO,生物：动植物,日常生活与居住.csv
+Q48360,熨斗,Iron,日常生活与居住,家用电器,MISMATCH,hippocampus,海马体,hipokampus | hippo teeth,UNKNOWN,未知,日常生活与居住.csv
+Q1500057,吹风机,Hair dryer,日常生活与居住,家用电器,MISMATCH,Lüxeberg,,"Lüxemkopf, Lüxemberg",NO,自然与地理,日常生活与居住.csv
+Q10853528,热水器,Water heater,日常生活与居住,家用电器,MISMATCH,Ribonuclease M5,,5S ribosomal maturation nuclease | 5S ribosomal RNA maturation endonuclease | RNase M5,UNKNOWN,未知,日常生活与居住.csv
+Q122558,牙膏,Toothpaste,日常生活与居住,洗漱与清洁用品,MISMATCH,Gianfelice Rocca,,,NO,人类与身体,日常生活与居住.csv
+Q159518,洗发水,Shampoo,日常生活与居住,洗漱与清洁用品,MISMATCH,Frank Rost,弗朗克·羅斯特,,NO,人类与身体,日常生活与居住.csv
+Q1073289,沐浴露,Shower gel,日常生活与居住,洗漱与清洁用品,MISMATCH,China Kantner,,China Wing Kantner,NO,人类与身体,日常生活与居住.csv
+Q58143,卫生纸,Toilet paper,日常生活与居住,洗漱与清洁用品,MISMATCH,Reinaldo Gargano,,Reinaldo Apolo Gargano Ostuni,NO,人类与身体,日常生活与居住.csv
+Q10887198,纸巾,Tissue,日常生活与居住,洗漱与清洁用品,MISMATCH,Sinocyclocheilus lateristritus,侧条金线鲃,,NO,生物：动植物,日常生活与居住.csv
+Q23423,梳子,Comb,日常生活与居住,洗漱与清洁用品,MISMATCH,battlement,垛口,crenellation | crenel,UNKNOWN,未知,日常生活与居住.csv
+Q203666,剃须刀,Razor,日常生活与居住,洗漱与清洁用品,INVALID,,,,UNKNOWN,未知,日常生活与居住.csv
+Q14524222,洗脸盆/水槽,Sink,日常生活与居住,洗漱与清洁用品,MISMATCH,Ypsolophus japonicus,,,NO,生物：动植物,日常生活与居住.csv
+Q134440,马桶,Toilet,日常生活与居住,洗漱与清洁用品,INVALID,,,,UNKNOWN,未知,日常生活与居住.csv
+Q152064,浴缸,Bathtub,日常生活与居住,洗漱与清洁用品,MISMATCH,2000 Dutch TT,2000年荷蘭TT,,UNKNOWN,未知,日常生活与居住.csv
+Q307584,淋浴,Shower,日常生活与居住,洗漱与清洁用品,MISMATCH,Fenouilia kreitneri,,,NO,生物：动植物,日常生活与居住.csv
+Q860686,洗衣液/洗衣粉,Laundry detergent,日常生活与居住,洗漱与清洁用品,MISMATCH,Chavagne,沙瓦涅,,UNKNOWN,未知,日常生活与居住.csv
+Q160163,扫把/扫帚,Broom,日常生活与居住,洗漱与清洁用品,MISMATCH,Norman Finkelstein,諾曼·芬克爾斯坦,Norman G. Finkelstein | Norman Gary Finkelstein,NO,人类与身体,日常生活与居住.csv
+Q1458882,拖把,Mop,日常生活与居住,洗漱与清洁用品,MISMATCH,Friedrich Döbrich,,,NO,人类与身体,日常生活与居住.csv
+Q211516,海绵,Sponge,日常生活与居住,洗漱与清洁用品,MISMATCH,Võrtsjärv,沃爾茨湖,Lake Võrtsjärv,NO,自然与地理,日常生活与居住.csv
+Q131336,垃圾桶,Trash can,日常生活与居住,洗漱与清洁用品,MISMATCH,Castorocauda,狸尾獸屬,,UNKNOWN,未知,日常生活与居住.csv
+Q1116244,垃圾,Garbage,日常生活与居住,洗漱与清洁用品,MISMATCH,NGC 4998,,,UNKNOWN,未知,日常生活与居住.csv
+Q191983,笔,Pen,日常生活与居住,办公与文具用品,MISMATCH,150er Tux,,,UNKNOWN,未知,日常生活与居住.csv
+Q206700,圆珠笔,Ballpoint pen,日常生活与居住,办公与文具用品,MISMATCH,Zitter Forest,,,UNKNOWN,未知,日常生活与居住.csv
+Q175155,信封,Envelope,日常生活与居住,办公与文具用品,INVALID,,,,UNKNOWN,未知,日常生活与居住.csv
+Q131238,剪刀,Scissors,日常生活与居住,办公与文具用品,MISMATCH,Bacillus subtilis,枯草桿菌,bacillus subtilis,NO,生物：动植物,日常生活与居住.csv
+Q131885,胶水,Glue,日常生活与居住,办公与文具用品,MISMATCH,Scripps-Booth,,,NO,商业、经济与职业进阶,日常生活与居住.csv
+Q167152,胶带,Adhesive tape,日常生活与居住,办公与文具用品,MISMATCH,Soissons,苏瓦松,,UNKNOWN,未知,日常生活与居住.csv
+Q188547,订书机,Stapler,日常生活与居住,办公与文具用品,MISMATCH,Castiglione della Pescaia,佩斯卡亚堡,,UNKNOWN,未知,日常生活与居住.csv
+Q218000,回形针,Paper clip,日常生活与居住,办公与文具用品,MISMATCH,Parenthood,为人父母,,UNKNOWN,未知,日常生活与居住.csv
+Q104561,尺子,Ruler,日常生活与居住,办公与文具用品,MISMATCH,Ernst Wilhelm Eschmann,,,NO,人类与身体,日常生活与居住.csv
+Q820124,文件夹,File folder,日常生活与居住,办公与文具用品,INVALID,,,,UNKNOWN,未知,日常生活与居住.csv
+Q1213768,公文包,Briefcase,日常生活与居住,办公与文具用品,MISMATCH,Stahlia monosperma,,,NO,生物：动植物,日常生活与居住.csv
+Q187384,计算器,Calculator,日常生活与居住,办公与文具用品,MISMATCH,1885 Atlantic hurricane season,1885年大西洋颶風季,,UNKNOWN,未知,日常生活与居住.csv
+Q736209,背包/书包,Backpack,日常生活与居住,办公与文具用品,MISMATCH,Asperden,,,UNKNOWN,未知,日常生活与居住.csv
+Q263884,黑板,Blackboard,日常生活与居住,办公与文具用品,MISMATCH,Camille Chautemps,卡米耶·肖当,,NO,人类与身体,日常生活与居住.csv
+Q170155,烟囱,Chimney,日常生活与居住,房屋结构与房间,MISMATCH,Red Orchestra,赤色交響樂 (間諜),Rote Kapelle | Die Rote Kapelle,UNKNOWN,未知,日常生活与居住.csv
+Q1500055,地下道/地窖,Cellar,日常生活与居住,房屋结构与房间,INVALID,,,,UNKNOWN,未知,日常生活与居住.csv
+Q55648,钟/时钟,Clock,日常生活与居住,常见家具,MISMATCH,Bèze,贝兹,,UNKNOWN,未知,日常生活与居住.csv
+Q1140026,相框,Picture frame,日常生活与居住,常见家具,MISMATCH,Azadi Tower,阿扎迪塔,Liberty Tower | Freedom Tower | Borj-e Azadi | King Memorial Tower | Shah Memorial Tower | Shahyād Āryāmehr | Shahyad Tower,UNKNOWN,未知,日常生活与居住.csv
+Q230005,衣架,Clothes hanger,日常生活与居住,常见家具,MISMATCH,4-methoxyamphetamine,4-甲氧基安非他命,"(2RS)-1-(4-methoxyphenyl)propan-2-amine | 4-methoxy-α-methyl-benzeneethanamine | 4-methoxyamfetamine | benzeneethanamine, 4-methoxy-α-methyl- | D,L-p-methoxyamphetamine | Formoterol fumarate related compound G | P-methoxyamfetamine | P-methoxyamphetamine | Paramethoxyamphetamine",UNKNOWN,未知,日常生活与居住.csv
+Q1228225,坐垫/靠垫,Cushion,日常生活与居住,常见家具,MISMATCH,Maik Nothnagel,,,NO,人类与身体,日常生活与居住.csv
+Q1122615,屏风,Folding screen,日常生活与居住,常见家具,INVALID,,,,UNKNOWN,未知,日常生活与居住.csv
+Q185091,遥控器,Remote control,日常生活与居住,家用电器,OK,remote control,遙控,remote | RCU,NO,科学、技术与工具,日常生活与居住.csv
+Q175150,插座,Electrical outlet,日常生活与居住,家用电器,MISMATCH,list of number-one hits of 1992 in the Netherlands,,Dutch Top 40 number-one hits of 1992,UNKNOWN,未知,日常生活与居住.csv
+Q1940989,插头,Plug,日常生活与居住,家用电器,MISMATCH,Michael Stremel,,,NO,人类与身体,日常生活与居住.csv
+Q2672202,电池,Battery,日常生活与居住,家用电器,MISMATCH,Battle of Fort Sanders,桑德斯堡戰役,,UNKNOWN,未知,日常生活与居住.csv
+Q187062,洗碗机,Dishwasher,日常生活与居住,家用电器,MISMATCH,nameplate,报头,masthead | masthead of publication | name plate of publication | nameplate (publishing) | nameplate of publication | newspaper nameplate | publication masthead | publication name plate | publication nameplate,UNKNOWN,未知,日常生活与居住.csv
+Q1091562,咖啡机,Coffee maker,日常生活与居住,家用电器,MISMATCH,Kōsuke Okano,冈野浩介,Kin'ichi Tōno | Kosuke Okano | Kousuke Okano | Okano Kosuke | Okano Kōsuke | Okano Kousuke | Tōno Kin'ichi,NO,人类与身体,日常生活与居住.csv
+Q909789,加湿器,Humidifier,日常生活与居住,家用电器,MISMATCH,earthquake engineering,地震工程,earthquake resistant,UNKNOWN,未知,日常生活与居住.csv
+Q812423,抹布/清洁布,Cleaning cloth,日常生活与居住,洗漱与清洁用品,MISMATCH,Bayerisches Landesamt für Verfassungsschutz,巴伐利亚州立宪法保护局,,UNKNOWN,未知,日常生活与居住.csv
+Q1753173,垃圾袋,Trash bag,日常生活与居住,洗漱与清洁用品,MISMATCH,The Moment After,,Moment After,NO,文化、艺术与娱乐,日常生活与居住.csv
+Q41616,伞/雨伞,Umbrella,日常生活与居住,家居与五金日用品,MISMATCH,Steve Mahre,,Philip Mahre | Steven Irving Mahre,NO,人类与身体,日常生活与居住.csv
+Q186498,手电筒,Flashlight,日常生活与居住,家居与五金日用品,MISMATCH,Saint-Julien-de-Lampon,圣于连德朗蓬,,UNKNOWN,未知,日常生活与居住.csv
+Q189033,绳子,Rope,日常生活与居住,家居与五金日用品,MISMATCH,medulla oblongata,延腦,bulb | medulla,UNKNOWN,未知,日常生活与居住.csv
+Q168639,梯子,Ladder,日常生活与居住,家居与五金日用品,OK,ladder,梯子,,NO,科学、技术与工具,日常生活与居住.csv
+Q141979,缝衣针,Sewing needle,日常生活与居住,家居与五金日用品,MISMATCH,Mixotoxodon,混合箭齿兽属,,UNKNOWN,未知,日常生活与居住.csv
+Q49003,线,Thread,日常生活与居住,家居与五金日用品,MISMATCH,Ghost,人鬼情未了,,NO,文化、艺术与娱乐,日常生活与居住.csv
+Q4982637,熨衣板,Ironing board,日常生活与居住,家居与五金日用品,MISMATCH,Annie Thorén,,Annie Thoren,NO,人类与身体,日常生活与居住.csv
+Q187654,杀虫剂,Insecticide,日常生活与居住,家居与五金日用品,MISMATCH,Villandraut,维朗德罗,,UNKNOWN,未知,日常生活与居住.csv
+Q193375,卷笔刀/削笔刀,Pencil sharpener,日常生活与居住,办公与文具用品,MISMATCH,Tate Modern,泰特現代藝術館,,UNKNOWN,未知,日常生活与居住.csv
+Q413476,荧光笔,Highlighter,日常生活与居住,办公与文具用品,INVALID,,,,UNKNOWN,未知,日常生活与居住.csv
+Q637213,图钉,Thumbtack / Drawing pin,日常生活与居住,办公与文具用品,MISMATCH,Thomas Seay,,,NO,人类与身体,日常生活与居住.csv
+Q186455,名片,Business card,日常生活与居住,办公与文具用品,INVALID,,,,UNKNOWN,未知,日常生活与居住.csv
+Q508375,修正液/涂改液,Correction fluid,日常生活与居住,办公与文具用品,MISMATCH,Lasioglossum euboeense,,,NO,生物：动植物,日常生活与居住.csv
+Q3499427,透明胶带,Clear tape,日常生活与居住,办公与文具用品,MISMATCH,Stig Pettersson,,,NO,人类与身体,日常生活与居住.csv
+Q7753,衬衫,Shirt,服饰与穿戴,基础衣物,MISMATCH,1872,1872年,,UNKNOWN,未知,服饰与穿戴.csv
+Q215646,裙子/半身裙,Skirt,服饰与穿戴,基础衣物,MISMATCH,Edo,江戶,Yedo | Yeddo,UNKNOWN,未知,服饰与穿戴.csv
+Q34560,外套/大衣,Coat,服饰与穿戴,基础衣物,MISMATCH,Giacciano con Baruchella,贾恰诺和巴鲁凯拉,,UNKNOWN,未知,服饰与穿戴.csv
+Q313531,毛衣,Sweater,服饰与穿戴,基础衣物,MISMATCH,Juan María Bordaberry,胡安·瑪麗亞·博達維里,Juan Maria Bordaberry,NO,人类与身体,服饰与穿戴.csv
+Q223101,西装,Suit,服饰与穿戴,基础衣物,MISMATCH,isoamyl alcohol,異戊醇,"isoamylol | 1-Hydroxy-3-methylbutane | 1-Hydroxy-3-Methylbutane | 2-methyl-4-butanol | 3-methyl-1-butanol | 3-Methyl-butan-(1)-ol | 3-Methyl-Butanol | 3-MethylbutanoI | 3-Methylbutanol | Butan-1-ol, 3-methyl | Fermentation amyl alcohol | Fusel oil | i-amyl alcohol | Iso-amyl alcohol | Isoamyl alcohol (3-methyl butanol) | Isoamyl alcohol (natural) | Isoamyl alkohol | Isoamylalcohol | Isobutyl carbinol | Isobutylcarbinol | isopentan-1-ol | Isopentanol | Isopentyl alcohol | Methyl-3-butan-1-ol | primary isoamyl alcohol",UNKNOWN,未知,服饰与穿戴.csv
+Q133602,内衣,Underwear,服饰与穿戴,基础衣物,MISMATCH,Carolingian dynasty,卡洛林王朝,Carlovingians | Carolings | Karlings,UNKNOWN,未知,服饰与穿戴.csv
+Q14093208,内裤,Underpants,服饰与穿戴,基础衣物,MISMATCH,,秦集村,,UNKNOWN,未知,服饰与穿戴.csv
+Q126305,睡衣,Pajamas,服饰与穿戴,基础衣物,MISMATCH,Eugen Drollinger,,,NO,人类与身体,服饰与穿戴.csv
+Q211108,泳衣,Swimsuit,服饰与穿戴,基础衣物,MISMATCH,Blassreiter,蒼色騎士,,UNKNOWN,未知,服饰与穿戴.csv
+Q181956,制服,Uniform,服饰与穿戴,基础衣物,MISMATCH,Rudolf Großmann,,Rudolph Grossmann | Rudolph Großmann,NO,人类与身体,服饰与穿戴.csv
+Q854128,校服,School uniform,服饰与穿戴,基础衣物,MISMATCH,Békéscsaba Synagogue,,,UNKNOWN,未知,服饰与穿戴.csv
+Q216174,雨衣,Raincoat,服饰与穿戴,基础衣物,MISMATCH,Rudy Boschwitz,鲁迪·博施维茨,Rudolph Ely Boschwitz,NO,人类与身体,服饰与穿戴.csv
+Q22656,鞋子,Shoe,服饰与穿戴,鞋帽与配饰,MISMATCH,petroleum,石油,black gold | conventional oil | fossil oil | fossil-oil | pampetro | petrol oil | raw oil | Petroleum | oil | crude oil,UNKNOWN,未知,服饰与穿戴.csv
+Q460451,运动鞋,Sneakers,服饰与穿戴,鞋帽与配饰,MISMATCH,Audra Lindley,,Audra Marie | Audra Marie Lindley,NO,人类与身体,服饰与穿戴.csv
+Q133682,拖鞋,Slipper,服饰与穿戴,鞋帽与配饰,MISMATCH,Howard Carter,霍華德·卡特,DR. Howard Carter,NO,人类与身体,服饰与穿戴.csv
+Q131554,凉鞋,Sandal,服饰与穿戴,鞋帽与配饰,MISMATCH,Nibelungenlied,尼伯龍根之歌,Nibelungen Lied,UNKNOWN,未知,服饰与穿戴.csv
+Q607000,高跟鞋,High heels,服饰与穿戴,鞋帽与配饰,MISMATCH,critical micelle concentration,臨界膠束濃度,CMC,UNKNOWN,未知,服饰与穿戴.csv
+Q511110,棒球帽,Baseball cap,服饰与穿戴,鞋帽与配饰,MISMATCH,Conrado San Martín,康拉多·聖·馬丁,Conrado San Martin,NO,人类与身体,服饰与穿戴.csv
+Q191156,围巾,Scarf,服饰与穿戴,鞋帽与配饰,MISMATCH,Anthocerotophyta,角苔门,hornworts | Anthocerotae,NO,生物：动植物,服饰与穿戴.csv
+Q44428,领带,Necktie,服饰与穿戴,鞋帽与配饰,MISMATCH,Ray Lewis,雷·刘易斯,Ray Anthony Lewis,NO,人类与身体,服饰与穿戴.csv
+Q152174,皮带/腰带,Belt,服饰与穿戴,鞋帽与配饰,INVALID,,,,UNKNOWN,未知,服饰与穿戴.csv
+Q173480,眼镜,Glasses,服饰与穿戴,鞋帽与配饰,MISMATCH,Ferrari 312T,,,UNKNOWN,未知,服饰与穿戴.csv
+Q177430,太阳镜/墨镜,Sunglasses,服饰与穿戴,鞋帽与配饰,MISMATCH,William Baker,,,UNKNOWN,未知,服饰与穿戴.csv
+Q198084,隐形眼镜,Contact lens,服饰与穿戴,鞋帽与配饰,MISMATCH,Zhořec,,,UNKNOWN,未知,服饰与穿戴.csv
+Q742250,手表,Watch,服饰与穿戴,鞋帽与配饰,MISMATCH,Gongylidioides kouqianensis,,,NO,生物：动植物,服饰与穿戴.csv
+Q125571,项链,Necklace,服饰与穿戴,鞋帽与配饰,INVALID,,,,UNKNOWN,未知,服饰与穿戴.csv
+Q161254,戒指,Ring,服饰与穿戴,鞋帽与配饰,MISMATCH,angular momentum,角动量,moment of momentum,UNKNOWN,未知,服饰与穿戴.csv
+Q165037,耳环,Earring,服饰与穿戴,鞋帽与配饰,MISMATCH,Three-finger salute,宣誓手势,"Schwurhand | Extended thumb, index and middle finger",UNKNOWN,未知,服饰与穿戴.csv
+Q136450,钱包,Wallet,服饰与穿戴,鞋帽与配饰,MISMATCH,ZSSK Class 425.95,,,UNKNOWN,未知,服饰与穿戴.csv
+Q177727,手提包,Handbag,服饰与穿戴,鞋帽与配饰,MISMATCH,morbier,莫爾比耶乾酪,,UNKNOWN,未知,服饰与穿戴.csv
+Q323351,口袋,Pocket,服饰与穿戴,服装细节,MISMATCH,Arado Ar 440,,,UNKNOWN,未知,服饰与穿戴.csv
+Q362093,纽扣,Button,服饰与穿戴,服装细节,MISMATCH,bobble hat,,,UNKNOWN,未知,服饰与穿戴.csv
+Q143306,拉链,Zipper,服饰与穿戴,服装细节,MISMATCH,Magnet Bay,馬格尼特灣,,UNKNOWN,未知,服饰与穿戴.csv
+Q336816,领子,Collar,服饰与穿戴,服装细节,MISMATCH,Tizoc,提佐克,Tizocic | Tizocic 7mo Tlatoani de Tenochtitlan | Tizocicatzin,NO,人类与身体,服饰与穿戴.csv
+Q1076921,袖子,Sleeve,服饰与穿戴,服装细节,MISMATCH,Onasilos,,HD 168746 b | HD 168746b | TIC 18097734b,UNKNOWN,未知,服饰与穿戴.csv
+Q236402,鞋带,Shoelaces,服饰与穿戴,服装细节,MISMATCH,Diane Sawyer,黛安·索耶,Lila Diane Sawyer,NO,人类与身体,服饰与穿戴.csv
+Q132514,背心/马甲,Vest / Waistcoat,服饰与穿戴,进阶衣物与款式,MISMATCH,Astrophytum asterias,星葉球,Star cactus,NO,生物：动植物,服饰与穿戴.csv
+Q759325,连帽衫/卫衣,Hoodie,服饰与穿戴,进阶衣物与款式,MISMATCH,Auf Nummer sicher?,,,UNKNOWN,未知,服饰与穿戴.csv
+Q134105,开衫,Cardigan,服饰与穿戴,进阶衣物与款式,MISMATCH,І/і,І,Ukrainian I | Belarusian I | dotted i | izhei,UNKNOWN,未知,服饰与穿戴.csv
+Q826453,紧身裤/打底裤,Leggings,服饰与穿戴,进阶衣物与款式,MISMATCH,Bernhardus Sasse,,,NO,人类与身体,服饰与穿戴.csv
+Q273822,连裤袜/裤袜,Tights,服饰与穿戴,进阶衣物与款式,MISMATCH,quadrivium,四术,,UNKNOWN,未知,服饰与穿戴.csv
+Q792224,浴袍,Bathrobe,服饰与穿戴,进阶衣物与款式,MISMATCH,Beočin Municipality,,Opština Beočin,UNKNOWN,未知,服饰与穿戴.csv
+Q1419736,运动服,Sportswear,服饰与穿戴,进阶衣物与款式,MISMATCH,Alan Stanley Collins,柯安龍,"Alan Collins | Alan S. Collins | Collins, Alan Stanley | Sir Alan S. Collins | Sir Alan Stanley Collins",NO,人类与身体,服饰与穿戴.csv
+Q1036067,工装裤,Cargo pants,服饰与穿戴,进阶衣物与款式,INVALID,,,,UNKNOWN,未知,服饰与穿戴.csv
+Q138243,围裙,Apron,服饰与穿戴,进阶衣物与款式,MISMATCH,Tobias S. Buckell,,,NO,人类与身体,服饰与穿戴.csv
+Q1530917,发带,Hairband,服饰与穿戴,美妆与进阶配饰,MISMATCH,2 of Amerikaz Most Wanted,,,UNKNOWN,未知,服饰与穿戴.csv
+Q1134293,发夹,Hairpin,服饰与穿戴,美妆与进阶配饰,MISMATCH,James C. Collins,吉姆·柯林斯,Jim Collins,NO,人类与身体,服饰与穿戴.csv
+Q404098,胸针,Brooch,服饰与穿戴,美妆与进阶配饰,MISMATCH,Aidan White,艾丹·韋治,,NO,人类与身体,服饰与穿戴.csv
+Q131553,化妆品,Cosmetics,服饰与穿戴,美妆与进阶配饰,MISMATCH,Monolophosaurus,單脊龍屬,,UNKNOWN,未知,服饰与穿戴.csv
+Q241584,口红/唇膏,Lipstick,服饰与穿戴,美妆与进阶配饰,MISMATCH,"Birgitte, Duchess of Gloucester",比吉特,Birgitte Eva Henriksen | Birgitte Eva van Deurs Henriksen,NO,人类与身体,服饰与穿戴.csv
+Q380362,人字拖,Flip-flops,服饰与穿戴,美妆与进阶配饰,MISMATCH,Adéla Kettnerová,,Adela Kettnerova,NO,人类与身体,服饰与穿戴.csv
+Q213320,面料/布料,Fabric / Cloth,服饰与穿戴,面料与材质,MISMATCH,Seaview Terrace,,,NO,日常生活与居住,服饰与穿戴.csv
+Q286,皮革/皮,Leather,服饰与穿戴,面料与材质,OK,leather,皮革,,NO,自然与地理,服饰与穿戴.csv
+Q142642,亚麻,Linen,服饰与穿戴,面料与材质,INVALID,,,,UNKNOWN,未知,服饰与穿戴.csv
+Q205128,蕾丝,Lace,服饰与穿戴,面料与材质,INVALID,,,,NO,自然与地理,服饰与穿戴.csv
+Q193340,牛仔布,Denim,服饰与穿戴,面料与材质,MISMATCH,spark plug,火花塞,sparking plug,UNKNOWN,未知,服饰与穿戴.csv
+Q203498,天鹅绒,Velvet,服饰与穿戴,面料与材质,MISMATCH,Simon Grover,,Simon Jonathan Grover,NO,人类与身体,服饰与穿戴.csv
+Q4475510,穿戴/穿着,Wear (state),服饰与穿戴,穿戴动作与状态,MISMATCH,Umlekan,乌姆列坎,,UNKNOWN,未知,服饰与穿戴.csv
+Q521020,尺寸/尺码,Clothing size,服饰与穿戴,穿戴动作与状态,MISMATCH,Huahine,胡阿希內島,,NO,自然与地理,服饰与穿戴.csv
+Q21111666,紧的,Tight,服饰与穿戴,穿戴动作与状态,MISMATCH,Brain expressed X-linked 5,,BEX5 | BEX family member 5 | brain-expressed X-linked protein 5 | nerve growth factor receptor-associated protein 2 | NGFRAP1-like 1 | NGFRAP1-like protein 1 | protein BEX5,UNKNOWN,未知,服饰与穿戴.csv
+Q104593837,宽松的/松的,Loose,服饰与穿戴,穿戴动作与状态,MISMATCH,Gobillard,,,UNKNOWN,未知,服饰与穿戴.csv
+Q1093198,试衣间,Fitting room,服饰与穿戴,穿戴动作与状态,MISMATCH,Nathan Baggaley,内森·巴格利,,NO,人类与身体,服饰与穿戴.csv
+Q161247,口音,Accent,沟通与信息媒体,语言与沟通细节,MISMATCH,Augusta Victoria of Schleswig-Holstein,奥古斯塔·维多莉亚,"Augusta Victoria | Augusta Victoria, Empress of Germany | Augusta Viktoria | Augusta Viktoria of Schleswig-Holstein | Auguste Viktoria of Schleswig-Holstein",NO,人类与身体,沟通、信息与媒体进阶.csv
+Q175156,词汇,Vocabulary,沟通与信息媒体,语言与沟通细节,MISMATCH,onomastics,專名學,onomatology | name research,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q41710,句子,Sentence,沟通与信息媒体,语言与沟通细节,MISMATCH,ethnic group,族群,ethnicity | ethnic groups | people group,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q17521,翻译,Translation,沟通与信息媒体,语言与沟通细节,MISMATCH,Bankstown Airport,班克斯鎮機場,"BWU | Bankstown Airport, New South Wales, Australia | YSBK",UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q170788,信号,Signal,沟通与信息媒体,语言与沟通细节,MISMATCH,Diloro,,,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q1400244,密码/暗号,Code / Cipher,沟通与信息媒体,语言与沟通细节,MISMATCH,1984 Federation Cup,,Federation Cup 1984,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q165154,谣言,Rumor,沟通与信息媒体,语言与沟通细节,MISMATCH,Kingdom of Sardinia,薩丁尼亞王國,Kingdom of Piedmont-Sardinia | Kingdom of Sardinia (1324–1861) | Kingdom of Sardinia-Piedmont | Piedmont-Sardinia,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q600010,秘密,Secret,沟通与信息媒体,语言与沟通细节,MISMATCH,Spiridon Gianniotis,斯皮里宗·揚尼奧蒂斯,Spyros Gianniotis,NO,人类与身体,沟通、信息与媒体进阶.csv
+Q7950,真相,Truth,沟通与信息媒体,语言与沟通细节,MISMATCH,plate tectonics,板塊構造論,,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q152163,谎言,Lie,沟通与信息媒体,语言与沟通细节,MISMATCH,Last Woman on Earth,,The Last Woman on Earth,NO,文化、艺术与娱乐,沟通、信息与媒体进阶.csv
+Q153284,讨论,Discussion,沟通与信息媒体,语言与沟通细节,MISMATCH,Ahmed bin Saeed Al Maktoum,艾哈迈德·本·赛义德·阿勒·马克图姆,Ahmed Al Maktoum | H.H. Sheikh Ahmed Bin Saeed Al Maktoum | His Highness Sheikh Ahmed bin Saeed Al Maktoum | Sheikh Ahmed Al Maktoum | Sheikh Ahmed bin Saeed Al Maktoum,NO,人类与身体,沟通、信息与媒体进阶.csv
+Q52951,演讲,Speech,沟通与信息媒体,语言与沟通细节,MISMATCH,Arvid Posse,阿尔维德·波瑟,,NO,人类与身体,沟通、信息与媒体进阶.csv
+Q201710,新闻发布会,Press conference,沟通与信息媒体,语言与沟通细节,MISMATCH,Avram Iancu,,,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q281084,社交网络,Social network service,沟通与信息媒体,现代媒体与网络交互,MISMATCH,Pfeifer,,,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q20899,播客,Podcast,沟通与信息媒体,现代媒体与网络交互,OK,podcast,播客,podcasting | creation of a podcast | netcast | Oggcast | podcast medium,NO,基础抽象概念,沟通、信息与媒体进阶.csv
+Q170,博客,Blog,沟通与信息媒体,现代媒体与网络交互,MISMATCH,Pirate Parties International,海盜黨國際,PPI,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q6655610,直播,Live streaming,沟通与信息媒体,现代媒体与网络交互,NO_ZH_LABEL,Live the Life Tour,,,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q839626,评论,Comment / Review,沟通与信息媒体,现代媒体与网络交互,MISMATCH,Things to Make and Do,,,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q15631023,点赞,Like (Social media),沟通与信息媒体,现代媒体与网络交互,MISMATCH,Rema,,,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q12076041,分享,Sharing,沟通与信息媒体,现代媒体与网络交互,INVALID,,,,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q193237,关注者/粉丝,Follower / Fan,沟通与信息媒体,现代媒体与网络交互,MISMATCH,fungicide,杀真菌剂,fungicides,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q195679,用户账号,User account,沟通与信息媒体,现代媒体与网络交互,MISMATCH,Sisante,西桑特,,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q1130612,个人主页/简介,User profile,沟通与信息媒体,现代媒体与网络交互,MISMATCH,Gran Canaria Airport,大加那利机场,LPA | GCLP | Gando Airport | GRAN CANARIA | Las Palmas Airport,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q188863,隐私,Privacy,沟通与信息媒体,现代媒体与网络交互,MISMATCH,exile,流亡,,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q131805,黑客,Hacker,沟通与信息媒体,现代媒体与网络交互,MISMATCH,John Dewey,约翰·杜威,Dewey,NO,人类与身体,沟通、信息与媒体进阶.csv
+Q322471,网络欺凌,Cyberbullying,沟通与信息媒体,现代媒体与网络交互,MISMATCH,Hans Hoffmann,,Hans Hoffman | hans hoffmann,NO,人类与身体,沟通、信息与媒体进阶.csv
+Q104921,表情符号/Emoji,Emoji,沟通与信息媒体,现代媒体与网络交互,MISMATCH,Johann von Konstanz,,,NO,人类与身体,沟通、信息与媒体进阶.csv
+Q825006,下载,Download,沟通与信息媒体,现代媒体与网络交互,MISMATCH,Hinzelmann,,,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q1053412,上传,Upload,沟通与信息媒体,现代媒体与网络交互,MISMATCH,Yultimirovka,,,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q19541609,通知,Notification,沟通与信息媒体,现代媒体与网络交互,INVALID,,,,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q1120288,云存储/云端,Cloud storage,沟通与信息媒体,现代媒体与网络交互,MISMATCH,Lajos Kovács,,Lajos Kovacs | Kovács Lajos,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q1055807,在线/联网,Online,沟通与信息媒体,现代媒体与网络交互,MISMATCH,group representation,群表示論,representation of a group | representations of a group | representations of groups,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q3150570,离线/断网,Offline,沟通与信息媒体,现代媒体与网络交互,MISMATCH,mutual induction,,,UNKNOWN,未知,沟通、信息与媒体进阶.csv
+Q254183,增强现实/AR,Augmented reality,沟通与信息媒体,现代媒体与网络交互,OK,augmented reality,擴增實境,AR,NO,科学、技术与工具,沟通、信息与媒体进阶.csv
+Q788,猪,Pig,生物：动植物,常见哺乳动物,MISMATCH,Arctic Ocean,北冰洋,Northern Ocean | Glacial Sea | Ice Sea | Icy Sea | Arctic Sea | Ice Ocean | Icy Ocean | Ocean of Tartary | Sea of Tartary | Tartar Ocean | Tartar Sea | Tartaric Sea | the Northern Ocean | Yce Sea,NO,自然与地理,生物：动植物.csv
+Q12784,熊,Bear,生物：动植物,常见哺乳动物,MISMATCH,Val-d'Oise,瓦兹河谷省,95 | FR-95,UNKNOWN,未知,生物：动植物.csv
+Q184,狼,Wolf,生物：动植物,常见哺乳动物,MISMATCH,Belarus,白俄羅斯,by | White Russia | BLR | Belorussia | Bielaruś | Bielorussia | Byeloruss | Byelorussia | Republic of Belarus | Respublika Belarus' | Respublika Bielaruś | White Ruthenia,NO,自然与地理,生物：动植物.csv
+Q83310,狐狸,Fox,生物：动植物,常见哺乳动物,MISMATCH,house mouse,小家鼠,mouse | mice | Mus musculus,YES,生物：动植物,生物：动植物.csv
+Q23050,鹿,Deer,生物：动植物,常见哺乳动物,MISMATCH,Take Over Control,,,UNKNOWN,未知,生物：动植物.csv
+Q28683,蝙蝠,Bat,生物：动植物,常见哺乳动物,MISMATCH,Samburupithecus,桑布卢猿属,,UNKNOWN,未知,生物：动植物.csv
+Q150837,长颈鹿,Giraffe,生物：动植物,常见哺乳动物,MISMATCH,(30945) 1994 GW9,小行星30945,(30945) 1994 GW₉,UNKNOWN,未知,生物：动植物.csv
+Q12262,斑马,Zebra,生物：动植物,常见哺乳动物,MISMATCH,Template:Location map Portugal,Template:Location map Portugal,,UNKNOWN,未知,生物：动植物.csv
+Q37861,河马,Hippopotamus,生物：动植物,常见哺乳动物,MISMATCH,.us,.us,,UNKNOWN,未知,生物：动植物.csv
+Q37446,犀牛,Rhinoceros,生物：动植物,常见哺乳动物,MISMATCH,La Fortuna Waterfall,拉福图纳瀑布,Catarata Fortuna,UNKNOWN,未知,生物：动植物.csv
+Q507119,袋鼠,Kangaroo,生物：动植物,常见哺乳动物,MISMATCH,Foreston,福雷斯頓,"Foreston, Minnesota | Foreston, MN",UNKNOWN,未知,生物：动植物.csv
+Q36966,大熊猫,Giant panda,生物：动植物,常见哺乳动物,MISMATCH,SCL Tigers,,,UNKNOWN,未知,生物：动植物.csv
+Q14409,豹,Leopard,生物：动植物,常见哺乳动物,MISMATCH,Palangka Raya,帕朗卡拉亚,Palangkaraya | Palangka Raya City | Palangkaraya City,UNKNOWN,未知,生物：动植物.csv
+Q2398,猎豹,Cheetah,生物：动植物,常见哺乳动物,MISMATCH,March 11,3月11日,11 March | 11th of March | Mar 11 | March 11th,UNKNOWN,未知,生物：动植物.csv
+Q19422,驴,Donkey,生物：动植物,常见哺乳动物,MISMATCH,Sergio Canales Madrazo,塞尔希奥·卡纳莱斯,,NO,人类与身体,生物：动植物.csv
+Q32504,猩猩,Ape,生物：动植物,常见哺乳动物,MISMATCH,London Borough of Merton,默頓區,"Merton | Merton (unparished area) | Merton, Surrey",UNKNOWN,未知,生物：动植物.csv
+Q6125,刺猬,Hedgehog,生物：动植物,常见哺乳动物,MISMATCH,Ostprignitz-Ruppin District,东普里格尼茨-鲁平县,Ostprignitz-Ruppin,UNKNOWN,未知,生物：动植物.csv
+Q33682,考拉,Koala,生物：动植物,常见哺乳动物,MISMATCH,Nam Định,南定市,"Nam Dinh | Nam Định city | Nam Định, Nam Định",UNKNOWN,未知,生物：动植物.csv
+Q35515,鹅,Goose,生物：动植物,鸟类与昆虫等,MISMATCH,257 BC,前257年,257 BCE,UNKNOWN,未知,生物：动植物.csv
+Q28972,麻雀,Sparrow,生物：动植物,鸟类与昆虫等,MISMATCH,silver-haired bat,,Lasionycteris noctivagans,YES,生物：动植物,生物：动植物.csv
+Q25350,猫头鹰,Owl,生物：动植物,鸟类与昆虫等,MISMATCH,Abies,冷杉属,fir,YES,生物：动植物,生物：动植物.csv
+Q9169,企鹅,Penguin,生物：动植物,鸟类与昆虫等,MISMATCH,Caravino,卡拉维诺,,UNKNOWN,未知,生物：动植物.csv
+Q22650,鸵鸟,Ostrich,生物：动植物,鸟类与昆虫等,MISMATCH,Vespolate,韦斯波拉泰,,UNKNOWN,未知,生物：动植物.csv
+Q11953,鹦鹉,Parrot,生物：动植物,鸟类与昆虫等,MISMATCH,Guadalajara,瓜达拉哈拉,,UNKNOWN,未知,生物：动植物.csv
+Q2941916,天鹅,Swan,生物：动植物,鸟类与昆虫等,MISMATCH,Catherine Ferri,,,NO,人类与身体,生物：动植物.csv
+Q1385,昆虫,Insect,生物：动植物,鸟类与昆虫等,MISMATCH,cerium,鈰,Ce | 58Ce | element 58,NO,自然与地理,生物：动植物.csv
+Q505291,蚂蚁,Ant,生物：动植物,鸟类与昆虫等,MISMATCH,Andrew Goodpaster,安德魯·古德帕斯特,Andrew Jackson Goodpaster,NO,人类与身体,生物：动植物.csv
+Q11896756,蝴蝶,Butterfly,生物：动植物,鸟类与昆虫等,MISMATCH,Teersalo,,,UNKNOWN,未知,生物：动植物.csv
+Q188440,苍蝇,Fly,生物：动植物,鸟类与昆虫等,MISMATCH,Irving Wallace,欧文·华莱士,,NO,人类与身体,生物：动植物.csv
+Q7362,蚊子,Mosquito,生物：动植物,鸟类与昆虫等,MISMATCH,ear,耳,ears,UNKNOWN,未知,生物：动植物.csv
+Q1358,蜘蛛,Spider,生物：动植物,鸟类与昆虫等,MISMATCH,Arachnida,蛛形纲,arachnid | arachnids | Arachnid,YES,生物：动植物,生物：动植物.csv
+Q25329,蟑螂,Cockroach,生物：动植物,鸟类与昆虫等,MISMATCH,Artiodactyla,偶蹄目,even-toed | Artiodactylamorpha | Artiodactylla | artiodactyls | even-toed ungulate | even-toed ungulates,YES,生物：动植物,生物：动植物.csv
+Q10815,蛇,Snake,生物：动植物,鸟类与昆虫等,MISMATCH,Bundesautobahn 46,德国46號高速公路,A 46 | Autobahn 46 | BAB 46,NO,社会、城市与交通,生物：动植物.csv
+Q3116010,青蛙,Frog,生物：动植物,鸟类与昆虫等,MISMATCH,Molophilus avidus,,Molophilus avidus,YES,生物：动植物,生物：动植物.csv
+Q219358,乌龟,Turtle,生物：动植物,鸟类与昆虫等,MISMATCH,Mierzyn,,,UNKNOWN,未知,生物：动植物.csv
+Q156999,蜥蜴,Lizard,生物：动植物,鸟类与昆虫等,MISMATCH,Lucien Febvre,呂西安·費夫爾,,NO,人类与身体,生物：动植物.csv
+Q51141,鳄鱼,Crocodile,生物：动植物,鸟类与昆虫等,MISMATCH,Nikolay Basin,,,NO,人类与身体,生物：动植物.csv
+Q111663,鲨鱼,Shark,生物：动植物,海洋与水生生物,MISMATCH,Garza County,加扎縣,"Garza County, Texas | Garza County, TX",UNKNOWN,未知,生物：动植物.csv
+Q134882,鲸鱼,Whale,生物：动植物,海洋与水生生物,MISMATCH,Myxozoa,黏體動物,rybomorky,YES,生物：动植物,生物：动植物.csv
+Q130455,章鱼,Octopus,生物：动植物,海洋与水生生物,MISMATCH,Trachelipus sarmaticus,,,YES,生物：动植物,生物：动植物.csv
+Q140081,乌贼,Squid,生物：动植物,海洋与水生生物,MISMATCH,,小行星14995,Archytas,UNKNOWN,未知,生物：动植物.csv
+Q1321016,虾,Shrimp,生物：动植物,海洋与水生生物,MISMATCH,Eiszeit,,,UNKNOWN,未知,生物：动植物.csv
+Q2535804,水母,Jellyfish,生物：动植物,海洋与水生生物,MISMATCH,Aphos,無光蟾魚屬,,UNKNOWN,未知,生物：动植物.csv
+Q25401,海星,Starfish,生物：动植物,海洋与水生生物,MISMATCH,Lagomorpha,兔形目,lagomorph | lagomorphs,YES,生物：动植物,生物：动植物.csv
+Q131908,海马,Seahorse,生物：动植物,海洋与水生生物,MISMATCH,Hanover,汉诺威,"Hanover, N.H. | Hanover, New Hampshire | Hanover, NH",UNKNOWN,未知,生物：动植物.csv
+Q41470,海豹,Seal,生物：动植物,海洋与水生生物,MISMATCH,Kurdistan,庫爾德斯坦,Curdistan | Great Kurdistan | Greater Kurdistan | Kūrdistān,NO,自然与地理,生物：动植物.csv
+Q151329,珊瑚,Coral,生物：动植物,海洋与水生生物,MISMATCH,Jean-Paul Boëtius,讓·保羅·保爾迪斯,Jean-Paul Patrick Boëtius,NO,人类与身体,生物：动植物.csv
+Q1022802,贝壳,Shell,生物：动植物,海洋与水生生物,MISMATCH,St. Johns,聖約翰斯,"Saint Johns | Saint Johns, Michigan | St. Johns, MI | St. Johns, Michigan",UNKNOWN,未知,生物：动植物.csv
+Q10930,葡萄,Grape,生物：动植物,常见水果与蔬菜,MISMATCH,Ripollès,里波列斯,,UNKNOWN,未知,生物：动植物.csv
+Q132104,西瓜,Watermelon,生物：动植物,常见水果与蔬菜,MISMATCH,Dumalinao,,Municipality of Dumalinao,UNKNOWN,未知,生物：动植物.csv
+Q75023,草莓,Strawberry,生物：动植物,常见水果与蔬菜,MISMATCH,Benno Erdmann,本诺·埃德曼,,NO,人类与身体,生物：动植物.csv
+Q1093,柠檬,Lemon,生物：动植物,常见水果与蔬菜,MISMATCH,Limburg,林堡省,"Dutch Limburg | Limburg, Netherlands | Limburg, NL | Province of Limburg",UNKNOWN,未知,生物：动植物.csv
+Q13083315,梨,Pear,生物：动植物,常见水果与蔬菜,INVALID,,,,UNKNOWN,未知,生物：动植物.csv
+Q1277348,芒果,Mango,生物：动植物,常见水果与蔬菜,MISMATCH,Romance studies,罗曼学,Romance philology,UNKNOWN,未知,生物：动植物.csv
+Q14588,菠萝,Pineapple,生物：动植物,常见水果与蔬菜,MISMATCH,Ebersecken,埃伯塞肯,Ebersecken LU,UNKNOWN,未知,生物：动植物.csv
+Q34833,木瓜,Papaya,生物：动植物,常见水果与蔬菜,MISMATCH,Abé,,Abbey (Ivory Coast) | Abè (Ivory Coast) | Abbay (Ivory Coast),NO,沟通、信息与媒体进阶,生物：动植物.csv
+Q14022,椰子,Coconut,生物：动植物,常见水果与蔬菜,MISMATCH,Gamma Boötis,招摇,27 Boötis | HD 127762 | Seginus,NO,自然与地理,生物：动植物.csv
+Q28097,大蒜,Garlic,生物：动植物,常见水果与蔬菜,MISMATCH,1970-71 Cypriot Cup,1970年至1971年塞浦路斯杯,,UNKNOWN,未知,生物：动植物.csv
+Q35061,卷心菜/包心菜,Cabbage,生物：动植物,常见水果与蔬菜,MISMATCH,Bullom So,,Bullom So language | Mandingi | Mmani,NO,沟通、信息与媒体进阶,生物：动植物.csv
+Q53513,南瓜,Pumpkin,生物：动植物,常见水果与蔬菜,MISMATCH,Cropani,克罗帕尼,,UNKNOWN,未知,生物：动植物.csv
+Q81009,菠菜,Spinach,生物：动植物,常见水果与蔬菜,MISMATCH,rhetoric,修辞学,,UNKNOWN,未知,生物：动植物.csv
+Q47740,西兰花,Broccoli,生物：动植物,常见水果与蔬菜,MISMATCH,Muslim,穆斯林,Muslim people | Muslims,UNKNOWN,未知,生物：动植物.csv
+Q1542861,辣椒,Pepper,生物：动植物,常见水果与蔬菜,MISMATCH,indoor rower,划船器,rowing machine,UNKNOWN,未知,生物：动植物.csv
+Q25052,芹菜,Celery,生物：动植物,常见水果与蔬菜,MISMATCH,863,863年,,UNKNOWN,未知,生物：动植物.csv
+Q37873,红薯/地瓜,Sweet potato,生物：动植物,常见水果与蔬菜,MISMATCH,Asbestos Creek Falls,,,UNKNOWN,未知,生物：动植物.csv
+Q12128,花生,Peanut,生物：动植物,常见水果与蔬菜,MISMATCH,dentistry,牙醫學,oral medicine | dental medicine | Dental Medicine | dentista,UNKNOWN,未知,生物：动植物.csv
+Q46114,核桃,Walnut,生物：动植物,常见水果与蔬菜,MISMATCH,II. Eftim,,Turgut Erenerol,NO,人类与身体,生物：动植物.csv
+Q13220392,橄榄,Olive,生物：动植物,常见水果与蔬菜,INVALID,,,,UNKNOWN,未知,生物：动植物.csv
+Q3046522,无花果,Fig,生物：动植物,常见水果与蔬菜,MISMATCH,Dictyolytta,,,YES,生物：动植物,生物：动植物.csv
+Q10816,草,Grass,生物：动植物,常见植物与花卉,MISMATCH,sex toy,性玩具,adult novelty | sex tool | toy for adults | sextoy,UNKNOWN,未知,生物：动植物.csv
+Q33962,叶子,Leaf,生物：动植物,常见植物与花卉,MISMATCH,Sanremo,聖雷莫,San Remo,NO,社会、城市与交通,生物：动植物.csv
+Q4120365,根,Root,生物：动植物,常见植物与花卉,MISMATCH,fossil word,,,UNKNOWN,未知,生物：动植物.csv
+Q40808,种子,Seed,生物：动植物,常见植物与花卉,MISMATCH,Cuasso al Monte,夸索阿尔蒙泰,,UNKNOWN,未知,生物：动植物.csv
+Q185121,树干/茎,Stem,生物：动植物,常见植物与花卉,MISMATCH,Revolver,Revolver,,UNKNOWN,未知,生物：动植物.csv
+Q245155,树枝,Branch,生物：动植物,常见植物与花卉,MISMATCH,Zwölf-Apostel-Kirche,,,UNKNOWN,未知,生物：动植物.csv
+Q184080,树皮,Bark,生物：动植物,常见植物与花卉,MISMATCH,Zeche Vereinigte Rheinelbe & Alma,,,UNKNOWN,未知,生物：动植物.csv
+Q35922,竹子,Bamboo,生物：动植物,常见植物与花卉,MISMATCH,Bambuseae,簕竹族,,NO,自然与地理,生物：动植物.csv
+Q143004,松树,Pine,生物：动植物,常见植物与花卉,MISMATCH,Sierra Leone at the 2004 Summer Olympics,2004年夏季奥林匹克运动会塞拉利昂代表团,,UNKNOWN,未知,生物：动植物.csv
+Q101898,百合,Lily,生物：动植物,常见植物与花卉,MISMATCH,Norbert Kückelmann,,,NO,人类与身体,生物：动植物.csv
+Q17076211,向日葵,Sunflower,生物：动植物,常见植物与花卉,MISMATCH,Philip David Warren,,,NO,人类与身体,生物：动植物.csv
+Q101867,郁金香,Tulip,生物：动植物,常见植物与花卉,MISMATCH,Danja Müsch,,,NO,人类与身体,生物：动植物.csv
+Q324083,雏菊,Daisy,生物：动植物,常见植物与花卉,MISMATCH,Sergei Godunov,謝爾蓋·康斯坦丁諾維奇·戈杜諾夫,Sergei Konstantinovich Godunov | Sergey Konstantinovich Godunov,NO,人类与身体,生物：动植物.csv
+Q169600,茉莉花,Jasmine,生物：动植物,常见植物与花卉,MISMATCH,Cichlasoma amazonarum,亞馬遜麗體魚,,YES,生物：动植物,生物：动植物.csv
+Q25672,青苔/苔藓,Moss,生物：动植物,常见植物与花卉,MISMATCH,Alexander von Benckendorff,本肯多夫伯爵,Count Alexander Khristoforovich Benckendorff | Konstantin Alexander Karl Wilhelm von Benckendorff,NO,人类与身体,生物：动植物.csv
+Q170066,海藻,Seaweed,生物：动植物,常见植物与花卉,INVALID,,,,UNKNOWN,未知,生物：动植物.csv
+Q85086,灌木,Shrub,生物：动植物,常见植物与花卉,MISMATCH,Ferdinand Bader,,,NO,人类与身体,生物：动植物.csv
+Q1434969,藤蔓,Vine,生物：动植物,常见植物与花卉,MISMATCH,Fn key,Fn鍵,,UNKNOWN,未知,生物：动植物.csv
+Q134015,杂草,Weed,生物：动植物,常见植物与花卉,MISMATCH,meerkat,狐獴,mierkat | Suricata suricatta | suricate,YES,生物：动植物,生物：动植物.csv
+Q1224209,芦苇,Reed,生物：动植物,常见植物与花卉,MISMATCH,Dietrich von Werthern,,,NO,人类与身体,生物：动植物.csv
+Q185244,荆棘/刺,Thorn,生物：动植物,常见植物与花卉,MISMATCH,Billy,比利,,UNKNOWN,未知,生物：动植物.csv
+Q76101,仓鼠,Hamster,生物：动植物,常见哺乳动物,MISMATCH,Jürgen Warnke,,Jürgen Franz Karl Walter Warnke,NO,人类与身体,生物：动植物.csv
+Q12134,浣熊,Raccoon,生物：动植物,常见哺乳动物,MISMATCH,celestial sphere,天球,,UNKNOWN,未知,生物：动植物.csv
+Q193165,水獭,Otter,生物：动植物,常见哺乳动物,MISMATCH,kraken,挪威海怪,,UNKNOWN,未知,生物：动植物.csv
+Q430269,火鸡,Turkey,生物：动植物,鸟类与昆虫等,MISMATCH,Mainz Anonymous,,,UNKNOWN,未知,生物：动植物.csv
+Q131553,孔雀,Peacock,生物：动植物,鸟类与昆虫等,MISMATCH,Monolophosaurus,單脊龍屬,,UNKNOWN,未知,生物：动植物.csv
+Q26490,海鸥,Seagull,生物：动植物,鸟类与昆虫等,MISMATCH,Common Kestrel,红隼,Eurasian Kestrel | European Kestrel | Falco tinnunculus | Old World Kestrel | Windhover,YES,生物：动植物,生物：动植物.csv
+Q185366,啄木鸟,Woodpecker,生物：动植物,鸟类与昆虫等,MISMATCH,Robert Voisey,,,NO,人类与身体,生物：动植物.csv
+Q211956,蜗牛,Snail,生物：动植物,鸟类与昆虫等,MISMATCH,2011 Città di Como Challenger,,,UNKNOWN,未知,生物：动植物.csv
+Q47273,蠕虫/虫子,Worm,生物：动植物,鸟类与昆虫等,MISMATCH,central nervous system,中樞神經系統,CNS,UNKNOWN,未知,生物：动植物.csv
+Q83955,蚱蜢/蝗虫,Grasshopper,生物：动植物,鸟类与昆虫等,INVALID,,,,UNKNOWN,未知,生物：动植物.csv
+Q80508,蜻蜓,Dragonfly,生物：动植物,鸟类与昆虫等,MISMATCH,Ölbronn-Dürrn,厄尔布龙-迪尔恩,,UNKNOWN,未知,生物：动植物.csv
+Q25828,瓢虫,Ladybug,生物：动植物,鸟类与昆虫等,MISMATCH,Europaeum,Europaeum,,UNKNOWN,未知,生物：动植物.csv
+Q241258,毛毛虫,Caterpillar,生物：动植物,鸟类与昆虫等,MISMATCH,Anna Muzychuk,安娜·穆兹丘克,Anna Olehivna Muzychuk,NO,人类与身体,生物：动植物.csv
+Q25039,龙虾,Lobster,生物：动植物,海洋与水生生物,MISMATCH,God Bless the Child,,,UNKNOWN,未知,生物：动植物.csv
+Q107386,牡蛎/生蚝,Oyster,生物：动植物,海洋与水生生物,INVALID,,,,UNKNOWN,未知,生物：动植物.csv
+Q206338,鳗鱼,Eel,生物：动植物,海洋与水生生物,MISMATCH,Isopoda,等足目,the isopods,YES,生物：动植物,生物：动植物.csv
+Q125868,李子,Plum,生物：动植物,常见水果与蔬菜,MISMATCH,Viktor Kühne,維克特‧屈內,,NO,人类与身体,生物：动植物.csv
+Q13182103,蓝莓,Blueberry,生物：动植物,常见水果与蔬菜,INVALID,,,,UNKNOWN,未知,生物：动植物.csv
+Q500057,牛油果,Avocado,生物：动植物,常见水果与蔬菜,MISMATCH,Andreas Pihl,,,NO,人类与身体,生物：动植物.csv
+Q13180424,猕猴桃/奇异果,Kiwifruit,生物：动植物,常见水果与蔬菜,INVALID,,,,UNKNOWN,未知,生物：动植物.csv
+Q104112,葡萄柚,Grapefruit,生物：动植物,常见水果与蔬菜,MISMATCH,"George, Archbishop of Bremen",布倫瑞克-沃爾芬比特爾的格奧爾格,,NO,人类与身体,生物：动植物.csv
+Q291244,生姜,Ginger,生物：动植物,常见水果与蔬菜,MISMATCH,Bellenglise,贝朗格利斯,,UNKNOWN,未知,生物：动植物.csv
+Q7224734,萝卜,Radish,生物：动植物,常见水果与蔬菜,MISMATCH,Template:Cleveland Cavaliers roster,Template:克里夫兰骑士球员名单,,UNKNOWN,未知,生物：动植物.csv
+Q10651,小麦,Wheat,生物：动植物,常见植物与花卉,MISMATCH,Category:Scorpius,Category:天蠍座,,UNKNOWN,未知,生物：动植物.csv
+Q35671,燕麦,Oat,生物：动植物,常见植物与花卉,MISMATCH,Kriol,澳大利亚克里奥尔语,Australian Kriol | Australian Kriol language,NO,沟通、信息与媒体进阶,生物：动植物.csv
+Q101037,棕榈树,Palm tree,生物：动植物,常见植物与花卉,MISMATCH,Hans Siemsen,,,NO,人类与身体,生物：动植物.csv
+Q162545,枫树,Maple,生物：动植物,常见植物与花卉,MISMATCH,1st Guards Infantry Division,德意志帝國第一近衛步兵師,,UNKNOWN,未知,生物：动植物.csv
+Q131335,柳树,Willow,生物：动植物,常见植物与花卉,MISMATCH,Sioux Falls,蘇瀑,"Sioux Falls, SD | SFSD | Sioux Falls, S.D. | Sioux Falls, South Dakota",UNKNOWN,未知,生物：动植物.csv
+Q7378,大象,Elephant,自然与地理,进阶动物,OK,elephant,象,,NO,生物：动植物,生物：动植物.csv
+Q140,狮子,Lion,自然与地理,进阶动物,OK,lion,獅,African lion | Asiatic lion | Panthera leo | the lion,NO,生物：动植物,生物：动植物.csv
+Q19939,老虎,Tiger,自然与地理,进阶动物,OK,tiger,虎,tigers | tigress | P. tigris | Panthera tigris,NO,生物：动植物,生物：动植物.csv
+Q12134,熊,Bear,自然与地理,进阶动物,MISMATCH,celestial sphere,天球,,UNKNOWN,未知,生物：动植物.csv
+Q184,狼,Wolf,自然与地理,进阶动物,MISMATCH,Belarus,白俄羅斯,by | White Russia | BLR | Belorussia | Bielaruś | Bielorussia | Byeloruss | Byelorussia | Republic of Belarus | Respublika Belarus' | Respublika Bielaruś | White Ruthenia,YES,自然与地理,生物：动植物.csv
+Q9394,兔子,Rabbit,自然与地理,进阶动物,OK,rabbit,穴兔類,bun | bunny | bunnies | rabbits | bunny rabbit | coney,NO,生物：动植物,生物：动植物.csv
+Q23390,鹿,Deer,自然与地理,进阶动物,OK,Cervidae,鹿科,deer family | raghorn | true deer | deer | cervids,NO,生物：动植物,生物：动植物.csv
+Q39275,老鼠,Mouse,自然与地理,进阶动物,OK,Mus,小鼠属,mouse | mice,NO,生物：动植物,生物：动植物.csv
+Q3116060,青蛙,Frog,自然与地理,进阶动物,INVALID,,,,UNKNOWN,未知,生物：动植物.csv
+Q108164,蛇,Snake,自然与地理,进阶动物,MISMATCH,Helmut Krauss,,,NO,人类与身体,生物：动植物.csv
+Q22055,乌龟,Turtle,自然与地理,进阶动物,MISMATCH,Mittelbronn,米泰尔布龙,,UNKNOWN,未知,生物：动植物.csv
+Q155092,蜥蜴,Lizard,自然与地理,进阶动物,MISMATCH,,小行星519,Sylvania | (519) Sylvania,UNKNOWN,未知,生物：动植物.csv
+Q430,恐龙,Dinosaur,自然与地理,进阶动物,OK,dinosaur,恐龙,dinosaurs | dino | Dinosauria,NO,生物：动植物,生物：动植物.csv
+Q7372,鲨鱼,Shark,自然与地理,进阶动物,OK,shark,鲨总目,sharks | Selachii | Selachimorpha | Selachian | Selachians,NO,生物：动植物,生物：动植物.csv
+Q134783,鲸鱼,Whale,自然与地理,进阶动物,MISMATCH,stratigraphy,地层学,stratigraphic geology,UNKNOWN,未知,生物：动植物.csv
+Q104152,企鹅,Penguin,自然与地理,进阶动物,MISMATCH,Karl Rottmanner,,,NO,人类与身体,生物：动植物.csv
+Q1390,昆虫,Insect,自然与地理,进阶动物,OK,insect,昆蟲綱,bug | Insecta | insects | bugs,NO,生物：动植物,生物：动植物.csv
+Q1359,蜘蛛,Spider,自然与地理,进阶动物,MISMATCH,Chelicerata,螯肢亞門,,NO,生物：动植物,生物：动植物.csv
+Q7366,蚂蚁,Ant,自然与地理,进阶动物,MISMATCH,song,歌曲,songs | vocal piece | piece of vocal music | pieces of vocal music | vocal pieces,UNKNOWN,未知,生物：动植物.csv
+Q7333,蜜蜂,Bee,自然与地理,进阶动物,MISMATCH,Zheng He,鄭和,Sanbao | Cheng Ho | Ma He | Sanbao Taijian,NO,人类与身体,生物：动植物.csv
+Q1194244,蝴蝶,Butterfly,自然与地理,进阶动物,MISMATCH,Shōgen,正元,,UNKNOWN,未知,生物：动植物.csv
+Q214044,苍蝇,Fly,自然与地理,进阶动物,MISMATCH,"Alexander, Margrave of Brandenburg-Ansbach",克里斯蒂安·腓特烈·卡爾· 亞歷山大,Christian Friedrich Carl Alexander | Christian Friedrich Carl Alexander of Brandenburg-Ansbach,NO,人类与身体,生物：动植物.csv
+Q7375,蚊子,Mosquito,自然与地理,进阶动物,MISMATCH,Camelus,骆驼属,camel | the camel genus,NO,生物：动植物,生物：动植物.csv
+Q127021,树根,Root,自然与地理,进阶植物,MISMATCH,M,M就是凶手,Murderers Are Among Us | The Murderers Are Among Us,NO,文化、艺术与娱乐,生物：动植物.csv
+Q1413155,树枝,Branch,自然与地理,进阶植物,INVALID,,,,UNKNOWN,未知,生物：动植物.csv
+Q33931,树叶,Leaf,自然与地理,进阶植物,INVALID,,,,UNKNOWN,未知,生物：动植物.csv
+Q43010,种子,Seed,自然与地理,进阶植物,MISMATCH,quartz,石英,SiO2 | α-aQuarz,UNKNOWN,未知,生物：动植物.csv
+Q1053120,草/草地,Grass,自然与地理,进阶植物,MISMATCH,Gitelman syndrome,吉特曼氏綜合症,"Familial hypokalemia-hypomagnesemia | GITELMAN SYNDROME | Gitelman's syndrome | HYPOMAGNESEMIA-HYPOKALEMIA, PRIMARY RENOTUBULAR, WITH HYPOCALCIURIA | Potassium and Magnesium Depletion | Primary renal tubular hypokalemic hypomagnesemia with hypocalciuria",UNKNOWN,未知,生物：动植物.csv
+Q108994,松树,Pine,自然与地理,进阶植物,MISMATCH,Hugo Kaulen,,,NO,人类与身体,生物：动植物.csv
+Q35922,竹子,Bamboo,自然与地理,进阶植物,MISMATCH,Bambuseae,簕竹族,,YES,自然与地理,生物：动植物.csv
+Q5740,玫瑰,Rose,自然与地理,进阶植物,MISMATCH,1314,1314年,,UNKNOWN,未知,生物：动植物.csv
+Q171497,向日葵,Sunflower,自然与地理,进阶植物,OK,common sunflower,向日葵,sunflower | Helianthus annuus,NO,生物：动植物,生物：动植物.csv
+Q14560,仙人掌,Cactus,自然与地理,进阶植物,OK,Cactaceae,仙人掌科,cactus | cacti | cactuses | cactus family,NO,生物：动植物,生物：动植物.csv
+Q34442,街道,Street,社会、城市与交通,城市设施与公共场所,MISMATCH,road,道路,route | track | roadway,UNKNOWN,未知,社会、城市与交通.csv
+Q7075,图书馆,Library,社会、城市与交通,城市设施与公共场所,OK,library,圖書館,libraries | library organization,NO,自然与地理,社会、城市与交通.csv
+Q132510,市场,Market,社会、城市与交通,城市设施与公共场所,OK,market,街市,marketplace | street market,NO,自然与地理,社会、城市与交通.csv
+Q165058,邮局,Post office,社会、城市与交通,城市设施与公共场所,MISMATCH,Holodomor,乌克兰大饥荒,Great Famine | Famine-Genocide in Ukraine | Terror-Famine | The Holodomor | The Ukrainian Genocide of 1932–33,UNKNOWN,未知,社会、城市与交通.csv
+Q844103,警察局,Police station,社会、城市与交通,城市设施与公共场所,MISMATCH,British Rail Class 321,321型,,UNKNOWN,未知,社会、城市与交通.csv
+Q1148209,消防局,Fire station,社会、城市与交通,城市设施与公共场所,MISMATCH,Louis Gallet,,,NO,人类与身体,社会、城市与交通.csv
+Q41253,电影院,Cinema / Movie theater,社会、城市与交通,城市设施与公共场所,OK,movie theater,電影院,cinema | cinema hall | film theater | film house | film theatre | movie house | movie theatre | picture house | picture theatre,NO,商业、经济与职业进阶,社会、城市与交通.csv
+Q180205,酒吧,Bar,社会、城市与交通,城市设施与公共场所,MISMATCH,Bennett's fracture,,Bennett fracture,UNKNOWN,未知,社会、城市与交通.csv
+Q35926,办公室,Office,社会、城市与交通,城市设施与公共场所,MISMATCH,HMS Beagle,小獵犬號,Beagle,UNKNOWN,未知,社会、城市与交通.csv
+Q1065985,健身房,Gym,社会、城市与交通,城市设施与公共场所,MISMATCH,Ordovician–Silurian extinction event,奧陶紀-志留紀滅絕事件,end-Ordovician mass extinction | Late Ordovician mass extinction | LOME,UNKNOWN,未知,社会、城市与交通.csv
+Q43183,卡车/货车,Truck,社会、城市与交通,交通工具,MISMATCH,insurance,保險,,UNKNOWN,未知,社会、城市与交通.csv
+Q15089,地铁,Subway / Metro,社会、城市与交通,交通工具,MISMATCH,province of Italy,意大利省份,provincia,UNKNOWN,未知,社会、城市与交通.csv
+Q34076,有轨电车,Tram,社会、城市与交通,交通工具,MISMATCH,Nathalia Dill,纳塞利亚·迪尔,Nathalia Goyannes Dill Orrico,NO,人类与身体,社会、城市与交通.csv
+Q128859,高铁/高速铁路,High-speed rail,社会、城市与交通,交通工具,MISMATCH,Tobias Sana,,Tobias Tigjani Sana,NO,人类与身体,社会、城市与交通.csv
+Q134503,直升机,Helicopter,社会、城市与交通,交通工具,MISMATCH,Verrey-sous-Drée,韦雷苏德雷,Verrey,UNKNOWN,未知,社会、城市与交通.csv
+Q252084,渡轮,Ferry,社会、城市与交通,交通工具,MISMATCH,Korkoro,,Freedom | Liberté | Liberte,NO,文化、艺术与娱乐,社会、城市与交通.csv
+Q1452441,警车,Police car,社会、城市与交通,交通工具,MISMATCH,Fred Marriott,,,NO,人类与身体,社会、城市与交通.csv
+Q493698,公交车站,Bus stop,社会、城市与交通,交通基建与方向,MISMATCH,Andrew Corsini,安德魯·科西尼,Andrea Corsini,NO,人类与身体,社会、城市与交通.csv
+Q5113,港口/码头,Port,社会、城市与交通,交通基建与方向,MISMATCH,bird,鳥綱,birds | avian species,NO,生物：动植物,社会、城市与交通.csv
+Q12280,桥/桥梁,Bridge,社会、城市与交通,交通基建与方向,OK,bridge,桥,bridges | bridge (engineering) | bridge (structure),NO,自然与地理,社会、城市与交通.csv
+Q34624,高速公路,Highway,社会、城市与交通,交通基建与方向,MISMATCH,Giovanni Gabrieli,乔万尼·加布里埃利,,NO,人类与身体,社会、城市与交通.csv
+Q241113,十字路口,Intersection,社会、城市与交通,交通基建与方向,MISMATCH,Corylopsis sinensis,蜡瓣花,,NO,生物：动植物,社会、城市与交通.csv
+Q2054,东,East,社会、城市与交通,交通基建与方向,MISMATCH,Seneca,塞內卡,Annaeus Seneca | L. Annæus Seneca | Lucio Anneo Seneca | Lucius Annaeus Seneca | Lucius Annaeus Seneca Iunior | Lucius Annaeus Seneca minor | Lucius Annaeus Seneca the Younger | Seneca the Younger | the Younger Seneca,NO,人类与身体,社会、城市与交通.csv
+Q2058,南,South,社会、城市与交通,交通基建与方向,INVALID,,,,UNKNOWN,未知,社会、城市与交通.csv
+Q2056,西,West,社会、城市与交通,交通基建与方向,MISMATCH,1908,1908年,,UNKNOWN,未知,社会、城市与交通.csv
+Q2050,北,North,社会、城市与交通,交通基建与方向,MISMATCH,Gare des Brotteaux,里昂布罗托站,,UNKNOWN,未知,社会、城市与交通.csv
+Q13196758,左,Left,社会、城市与交通,交通基建与方向,MISMATCH,Mara Eli,,,NO,人类与身体,社会、城市与交通.csv
+Q13196773,右,Right,社会、城市与交通,交通基建与方向,INVALID,,,,UNKNOWN,未知,社会、城市与交通.csv
+Q1093158,警察,Police officer,社会、城市与交通,职业与身份,MISMATCH,Badya,,Bad'ya,NO,自然与地理,社会、城市与交通.csv
+Q1049836,司机,Driver,社会、城市与交通,职业与身份,MISMATCH,Castra Praetoria,禁衛軍兵營,,UNKNOWN,未知,社会、城市与交通.csv
+Q156942,厨师,Chef / Cook,社会、城市与交通,职业与身份,MISMATCH,Charles Wheatstone,查爾斯·惠斯登,Sir Charles Wheatstone,NO,人类与身体,社会、城市与交通.csv
+Q1164998,建筑工人,Construction worker,社会、城市与交通,职业与身份,MISMATCH,In Our Time,我们的时代,,UNKNOWN,未知,社会、城市与交通.csv
+Q1352119,秘书,Secretary,社会、城市与交通,职业与身份,MISMATCH,Convention on the Conservation of Antarctic Marine Living Resources,南极海洋生物资源养护公约,CCAMLR Convention | Convention for the Conservation of Antarctic Marine Living Resources,UNKNOWN,未知,社会、城市与交通.csv
+Q650051,销售员,Salesperson,社会、城市与交通,职业与身份,MISMATCH,nuclear bomb,原子弹,nuclear bomb | atom bomb | A-bomb | atomic bomb | nuclear fission bomb,UNKNOWN,未知,社会、城市与交通.csv
+Q1056588,理发师,Hairdresser,社会、城市与交通,职业与身份,MISMATCH,István Huszák,,Istvan Huszak,NO,人类与身体,社会、城市与交通.csv
+Q958190,保安,Security guard,社会、城市与交通,职业与身份,MISMATCH,Risk II,,,UNKNOWN,未知,社会、城市与交通.csv
+Q848259,邮递员,Postman,社会、城市与交通,职业与身份,MISMATCH,Mashū Station,摩周車站,,UNKNOWN,未知,社会、城市与交通.csv
+Q205686,飞行员,Pilot,社会、城市与交通,职业与身份,MISMATCH,Sheep letter,,,UNKNOWN,未知,社会、城市与交通.csv
+Q166099,导游,Tour guide,社会、城市与交通,职业与身份,MISMATCH,Jezeří,,,UNKNOWN,未知,社会、城市与交通.csv
+Q192536,行李,Luggage / Baggage,社会、城市与交通,票务与航空旅行,MISMATCH,Zlín Region,兹林州,Zlin Region,UNKNOWN,未知,社会、城市与交通.csv
+Q1153120,行李箱/旅行箱,Suitcase,社会、城市与交通,票务与航空旅行,INVALID,,,,UNKNOWN,未知,社会、城市与交通.csv
+Q527202,票/车票/门票,Ticket,社会、城市与交通,票务与航空旅行,MISMATCH,Maria Eleonora of Oettingen-Spielberg,,Eleonore of Oettingen-Oettingen and Oettingen-Spielberg | Eleonore of Oettingen-Spielberg | Maria Eleonore of Liechtenstein | Maria Eleonore of Oettingen-Oettingen and Oettingen-Spielberg | Maria Eleonore of Oettingen-Spielberg | Marie Eleonore of Liechtenstein | Princess Eleonore of Oettingen-Oettingen and Oettingen-Spielberg | Princess Eleonore of Oettingen-Spielberg | Princess Karl Borromäus of Liechtenstein | Princess Maria Eleonore of Oettingen-Oettingen and Oettingen-Spielberg | Princess Maria Eleonore of Oettingen-Spielberg | Princess Marie Eleonore of Oettingen-Spielberg,NO,人类与身体,社会、城市与交通.csv
+Q1748881,单程票,One-way ticket,社会、城市与交通,票务与航空旅行,MISMATCH,Samuel Brodbeck,,,NO,人类与身体,社会、城市与交通.csv
+Q4086968,往返票,Round-trip / Return ticket,社会、城市与交通,票务与航空旅行,INVALID,,,,UNKNOWN,未知,社会、城市与交通.csv
+Q2051605,航班,Flight,社会、城市与交通,票务与航空旅行,INVALID,,,,UNKNOWN,未知,社会、城市与交通.csv
+Q833215,登机牌,Boarding pass,社会、城市与交通,票务与航空旅行,MISMATCH,U.S. Route 410,,,YES,社会、城市与交通,社会、城市与交通.csv
+Q1210214,登机口,Airport gate,社会、城市与交通,票务与航空旅行,MISMATCH,sadaqah,薩達卡,alms (Islam) | alms in Islam | almsgiving (Islam) | almsgiving in Islam | charity (Islam) | charity in Islam | sadaka | ṣadaḳa,UNKNOWN,未知,社会、城市与交通.csv
+Q845802,经济舱,Economy class,社会、城市与交通,票务与航空旅行,MISMATCH,The Open University of Japan Foundation,放送大學學園,,UNKNOWN,未知,社会、城市与交通.csv
+Q1017595,商务舱,Business class,社会、城市与交通,票务与航空旅行,MISMATCH,Sajóvelezd,绍约韦莱兹德,Sajovelezd,UNKNOWN,未知,社会、城市与交通.csv
+Q1631527,头等舱,First class,社会、城市与交通,票务与航空旅行,MISMATCH,Houzeau,,,UNKNOWN,未知,社会、城市与交通.csv
+Q177983,海关,Customs,社会、城市与交通,票务与航空旅行,MISMATCH,Julián Rodas,,Julian Rodas,NO,人类与身体,社会、城市与交通.csv
+Q908868,免税店,Duty-free shop,社会、城市与交通,票务与航空旅行,MISMATCH,Volavérunt,赤裸貴婦,Volaverunt,NO,文化、艺术与娱乐,社会、城市与交通.csv
+Q319153,乘客/旅客,Passenger,社会、城市与交通,票务与航空旅行,MISMATCH,Hassan Sheikh Mohamud,哈桑·谢赫·马哈茂德,Xasan Sheekh Maxamuud,NO,人类与身体,社会、城市与交通.csv
+Q831412,预订,Reservation / Booking,社会、城市与交通,票务与航空旅行,MISMATCH,Bethsaida,,,UNKNOWN,未知,社会、城市与交通.csv
+Q175111,堵车/交通拥堵,Traffic jam,社会、城市与交通,道路交通与驾驶,MISMATCH,hanging to death,吊死,hanging | hanging by the neck until dead | accidental hanging | death by hanging,UNKNOWN,未知,社会、城市与交通.csv
+Q170068,交通事故,Traffic accident,社会、城市与交通,道路交通与驾驶,MISMATCH,Akseli Gallen-Kallela,阿克塞利·加伦-卡莱拉,Akseli Valdemar Gallen-Kallela | A. Gallén | A. Gallen-Kallela | A. W. Gallén | A. W. Gallen-Kallela | Aksel' Gallén | Akseli Gallén | Akseli Gallen- Kallela | Akseli Gallén- Kallela | Akseli Gallèn-Kallela | Akseli Kallela | Akseli Valdemar Gallen- Kallela | Akseli Valdemar Gallén-Kallela | Axel Gallen | Axel Gallén | Axel Gallen-Kallela | Axel Gallén-Kallela | Axel Waldemar Gallen | Axel Waldemar Gallén | Axel Waldemar Gallen-Kallela | Axeli Gallen-Kallela,NO,人类与身体,社会、城市与交通.csv
+Q193159,驾驶执照/驾照,Driver's license,社会、城市与交通,道路交通与驾驶,MISMATCH,Russian Armed Forces,俄罗斯联邦武装力量,Russian military | armed forces of Russia | Armed Forces of the Russian Federation | military of Russia,UNKNOWN,未知,社会、城市与交通.csv
+Q104193,停车场,Parking lot,社会、城市与交通,道路交通与驾驶,MISMATCH,Gert Haller,,,NO,人类与身体,社会、城市与交通.csv
+Q203822,加油站,Gas station,社会、城市与交通,道路交通与驾驶,MISMATCH,Zimmerseifen,,,UNKNOWN,未知,社会、城市与交通.csv
+Q220606,安全带,Seat belt,社会、城市与交通,道路交通与驾驶,INVALID,,,,UNKNOWN,未知,社会、城市与交通.csv
+Q173603,头盔,Helmet,社会、城市与交通,道路交通与驾驶,OK,helmet,盔,helm,NO,服饰与穿戴,社会、城市与交通.csv
+Q1057790,速度限制/限速,Speed limit,社会、城市与交通,道路交通与驾驶,INVALID,,,,UNKNOWN,未知,社会、城市与交通.csv
+Q4231019,罚单,Traffic ticket,社会、城市与交通,道路交通与驾驶,INVALID,,,,UNKNOWN,未知,社会、城市与交通.csv
+Q15975232,收费站,Toll booth,社会、城市与交通,道路交通与驾驶,MISMATCH,Cleisostomopsis,拟隔距兰属,,NO,生物：动植物,社会、城市与交通.csv
+Q301323,站台,Railway platform,社会、城市与交通,道路交通与驾驶,MISMATCH,Hinkle,,,UNKNOWN,未知,社会、城市与交通.csv
+Q255462,铁轨/轨道,Railway track,社会、城市与交通,道路交通与驾驶,MISMATCH,Taurinius,,Taurinus | Turinus | Verconius Turinus,NO,人类与身体,社会、城市与交通.csv
+Q463442,时刻表,Timetable,社会、城市与交通,道路交通与驾驶,MISMATCH,Imanol Erviti,,,NO,人类与身体,社会、城市与交通.csv
+Q218206,路线,Route,社会、城市与交通,旅行住宿与观光,MISMATCH,Curie,居里,,UNKNOWN,未知,社会、城市与交通.csv
+Q103606,导航,Navigation,社会、城市与交通,旅行住宿与观光,MISMATCH,Aurora,奧羅拉 (消歧義),,UNKNOWN,未知,社会、城市与交通.csv
+Q1852528,游客/观光客,Tourist,社会、城市与交通,旅行住宿与观光,MISMATCH,Třebechovice pod Orebem,特熱貝霍維採波德奧雷本,,UNKNOWN,未知,社会、城市与交通.csv
+Q216503,旅行社,Travel agency,社会、城市与交通,旅行住宿与观光,MISMATCH,C.S. Marítimo,馬里迪莫足球會,Maritimo | C.S. Maritimo | CS Maritimo | CS Marítimo | Marítimo,UNKNOWN,未知,社会、城市与交通.csv
+Q1053075,纪念品,Souvenir,社会、城市与交通,旅行住宿与观光,MISMATCH,Cello Sonata No. 1,,"Sonata for Cello and Piano No. 1 in F Major, Op. 5, No. 1",UNKNOWN,未知,社会、城市与交通.csv
+Q1112999,前台/接待处,Reception desk,社会、城市与交通,旅行住宿与观光,MISMATCH,kkStB 11 (2nd),,ATE Ic | BEB VIII | CSD Class 344.5 | ČSD Class 344.5 | CSD Class 354.4 | ČSD Class 354.4 | DRB 38.43 | ONWB XIVa | ÖNWB XIVa | ONWB XIVb | ÖNWB XIVb,UNKNOWN,未知,社会、城市与交通.csv
+Q1068748,入住/登记,Check-in,社会、城市与交通,旅行住宿与观光,MISMATCH,Novomusino,,,UNKNOWN,未知,社会、城市与交通.csv
+Q5089053,退房,Check-out,社会、城市与交通,旅行住宿与观光,MISMATCH,Chechnya Film Festival,,,UNKNOWN,未知,社会、城市与交通.csv
+Q7188,政府,Government,社会、政治与法律概念,国家与政府,OK,government,政府,gov | govt. | gvmnt,NO,社会、城市与交通,社会、政治与法律概念.csv
+Q5119,首都,Capital city,社会、政治与法律概念,国家与政府,OK,capital city,首都,capital,NO,社会、城市与交通,社会、政治与法律概念.csv
+Q186065,国旗,National flag,社会、政治与法律概念,国家与政府,MISMATCH,Studies in Contemporary History,,Zeithistorische Forschungen,UNKNOWN,未知,社会、政治与法律概念.csv
+Q131290,签证,Visa,社会、政治与法律概念,国家与政府,MISMATCH,Ganja,占贾,Ganca | Kirovabad | Elisabethpol,UNKNOWN,未知,社会、政治与法律概念.csv
+Q7163,政治,Politics,社会、政治与法律概念,国家与政府,OK,politics,政治,,NO,基础抽象概念,社会、政治与法律概念.csv
+Q12097,国王,King,社会、政治与法律概念,国家与政府,OK,king,王,,NO,社会、城市与交通,社会、政治与法律概念.csv
+Q16512,女王,Queen,社会、政治与法律概念,国家与政府,MISMATCH,Manzanares,曼薩納雷斯河,,NO,自然与地理,社会、政治与法律概念.csv
+Q195619,投票,Voting,社会、政治与法律概念,国家与政府,MISMATCH,Jasionka,,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q811430,政策,Policy,社会、政治与法律概念,国家与政府,MISMATCH,fixed construction,建设,construction,UNKNOWN,未知,社会、政治与法律概念.csv
+Q41503,法院/法庭,Court,社会、政治与法律概念,法律与司法,MISMATCH,Ribes uva-crispa,鵝莓,gooseberry | Ribes vulgare | Ribes grossularia,NO,生物：动植物,社会、政治与法律概念.csv
+Q10967,盗窃/偷窃,Theft,社会、政治与法律概念,法律与司法,MISMATCH,Oonopidae,卵蛛科,goblin spiders,NO,生物：动植物,社会、政治与法律概念.csv
+Q186350,惩罚/处罚,Punishment,社会、政治与法律概念,法律与司法,MISMATCH,God the Father,聖父,Father | Eternal Father | The Father,UNKNOWN,未知,社会、政治与法律概念.csv
+Q198813,罚款,Fine,社会、政治与法律概念,法律与司法,INVALID,,,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q18514,权利,Right,社会、政治与法律概念,法律与司法,MISMATCH,lemma,詞元,headword | canonical form | citation form | dictionary form | head word,UNKNOWN,未知,社会、政治与法律概念.csv
+Q8488,人权,Human rights,社会、政治与法律概念,法律与司法,MISMATCH,1992 Summer Olympics,1992年夏季奥林匹克运动会,Barcelona 1992 | Barcelona '92 | 1992 Olympics | 1992 Summer Olympic Games | Games of the XXV Olympiad,UNKNOWN,未知,社会、政治与法律概念.csv
+Q25464,正义/公平,Justice,社会、政治与法律概念,法律与司法,MISMATCH,Larry Allen,拉里·艾伦,Larry Christopher Allen Jr.,NO,人类与身体,社会、政治与法律概念.csv
+Q83091,证据,Evidence,社会、政治与法律概念,法律与司法,MISMATCH,Pfalzgrafenweiler,普法尔茨格拉芬魏莱尔,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q1982635,证人,Witness,社会、政治与法律概念,法律与司法,MISMATCH,Colastes curtifemur,,,NO,生物：动植物,社会、政治与法律概念.csv
+Q2367175,嫌疑人,Suspect,社会、政治与法律概念,法律与司法,MISMATCH,Washington metropolitan area,華盛頓都會區,"DMV | National Capital Region | D.C. area | D.C. metro area | D.C. metropolitan area | D.C., Maryland, Virginia | DC area | DC metro area | DC metropolitan area | DC, Maryland, Virginia | District of Columbia, Maryland, Virginia | Greater Washington | Greater Washington D.C. | Greater Washington DC | Greater Washington, D.C. | Washington area | Washington D.C. area | Washington D.C. metro area | Washington D.C. metropolitan area | Washington DC area | Washington DC metro area | Washington DC metropolitan area | Washington metro area | Washington-Arlington-Alexandria metropolitan statistical area | Washington-Arlington-Alexandria MSA | Washington-Arlington-Alexandria, DC–VA–MD–WV metropolitan statistical area | Washington–Arlington–Alexandria metropolitan area | Washington–Arlington–Alexandria metropolitan statistical area | Washington, D.C. area | Washington, D.C. metro area | Washington, D.C. metropolitan area",UNKNOWN,未知,社会、政治与法律概念.csv
+Q8425,社会,Society,社会、政治与法律概念,社会结构与关系,OK,society,社会,societies | human society,NO,科学、技术与工具,社会、政治与法律概念.csv
+Q183244,公民,Citizen,社会、政治与法律概念,社会结构与关系,MISMATCH,physiocracy,重农主义,physiocratic school,UNKNOWN,未知,社会、政治与法律概念.csv
+Q864508,邻居,Neighbor,社会、政治与法律概念,社会结构与关系,MISMATCH,Mercedes-Benz W111,,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q862361,敌人,Enemy,社会、政治与法律概念,社会结构与关系,MISMATCH,Bill Pearson,,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q1616766,单身,Single,社会、政治与法律概念,社会结构与关系,MISMATCH,Meols,,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q454,和平,Peace,社会、政治与法律概念,社会结构与关系,OK,peace,和平,,NO,基础抽象概念,社会、政治与法律概念.csv
+Q37726,军队/军事,Military,社会、政治与法律概念,社会结构与关系,MISMATCH,army,陆军,ground forces | land army | land force | land forces,UNKNOWN,未知,社会、政治与法律概念.csv
+Q728,武器,Weapon,社会、政治与法律概念,社会结构与关系,OK,weapon,武器,armament | arm | arms | weapons,NO,科学、技术与工具,社会、政治与法律概念.csv
+Q19515,枪/枪支,Gun / Firearm,社会、政治与法律概念,社会结构与关系,MISMATCH,1109,1109年,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q131669,炸弹,Bomb,社会、政治与法律概念,社会结构与关系,MISMATCH,Linux distribution,Linux发行版,distro | Linux distro | GNU/Linux distribution | GNU/Linux distro,UNKNOWN,未知,社会、政治与法律概念.csv
+Q126201,暴力,Violence,社会、政治与法律概念,社会结构与关系,MISMATCH,Maxim Rybin,,,NO,人类与身体,社会、政治与法律概念.csv
+Q230052,抗议,Protest,社会、政治与法律概念,社会结构与关系,MISMATCH,tongue-twister,绕口令,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q193083,幼儿园,Kindergarten,教育与学术体系,教育机构与阶段,MISMATCH,Nomenclature of Territorial Units for Statistics,地域統計單位命名法,NUTS | Nomenclature of Units for Territorial Statistics,UNKNOWN,未知,社会、政治与法律概念.csv
+Q159325,中学,Secondary school,教育与学术体系,教育机构与阶段,MISMATCH,Lüderitz,吕德里茨,Angra Pequena,NO,社会、城市与交通,社会、政治与法律概念.csv
+Q209800,高中,High school,教育与学术体系,教育机构与阶段,MISMATCH,Vacherauville,瓦什罗维尔,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q161042,学院,Academy / College,教育与学术体系,教育机构与阶段,MISMATCH,Elaeagnus,胡颓子属,,NO,生物：动植物,社会、政治与法律概念.csv
+Q443653,研究生院,Graduate school,教育与学术体系,教育机构与阶段,MISMATCH,Richenthal,,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q2285707,校长,Principal / Headmaster,教育与学术体系,学术角色与人员,MISMATCH,categorical variable,分类变量,categorical measurement scale | categorical scale of measurement | qualitative variable,UNKNOWN,未知,社会、政治与法律概念.csv
+Q185347,学者,Scholar,教育与学术体系,学术角色与人员,INVALID,,,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q444007,同学,Classmate,教育与学术体系,学术角色与人员,INVALID,,,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q1150031,室友,Roommate,教育与学术体系,学术角色与人员,MISMATCH,Cäsar von Arx,,Caesar von Arx,NO,人类与身体,社会、政治与法律概念.csv
+Q391081,校友/毕业生,Alumnus / Graduate,教育与学术体系,学术角色与人员,MISMATCH,Maxime Poundjé,,Maxime Aurélien Poundjé | Maxime Poundje,NO,人类与身体,社会、政治与法律概念.csv
+Q1348107,本科生,Undergraduate student,教育与学术体系,学术角色与人员,MISMATCH,Erasmus Chapel,,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q1427500,研究生,Postgraduate student,教育与学术体系,学术角色与人员,MISMATCH,Flavio De Luna,,,NO,人类与身体,社会、政治与法律概念.csv
+Q1071294,导师,Tutor / Academic advisor,教育与学术体系,学术角色与人员,MISMATCH,Aribash,,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q655186,教室,Classroom,教育与学术体系,教学设施与用品,INVALID,,,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q339097,宿舍,Dormitory,教育与学术体系,教学设施与用品,MISMATCH,Gori Fortress,,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q180979,黑板粉笔,Chalk (writing),教育与学术体系,教学设施与用品,MISMATCH,Daidō-Toyosato Station,大桐豐里站,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q263445,白板,Whiteboard,教育与学术体系,教学设施与用品,MISMATCH,Akademiks,,Akademiks Clothing | Akademiks NY,UNKNOWN,未知,社会、政治与法律概念.csv
+Q83536,教科书/课本,Textbook,教育与学术体系,教学设施与用品,MISMATCH,Anglo-Corsican Kingdom,盎格魯-科西嘉王國,Kingdom of Corsica,UNKNOWN,未知,社会、政治与法律概念.csv
+Q23622,字典/词典,Dictionary,教育与学术体系,教学设施与用品,OK,dictionary,詞典,,NO,沟通、信息与媒体进阶,社会、政治与法律概念.csv
+Q677246,课程,Course / Class,教育与学术体系,学术活动与概念,MISMATCH,Michael Reusch,米夏埃尔·罗伊施,,NO,人类与身体,社会、政治与法律概念.csv
+Q3155160,学期,Semester / Term,教育与学术体系,学术活动与概念,INVALID,,,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q276274,考试,Exam / Test,教育与学术体系,学术活动与概念,MISMATCH,Wolverton,沃佛頓,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q732009,作业,Homework,教育与学术体系,学术活动与概念,MISMATCH,Hoplomorpha camelaea,,,NO,生物：动植物,社会、政治与法律概念.csv
+Q1041113,分数/成绩,Grade / Score,教育与学术体系,学术活动与概念,MISMATCH,David Bell,大衛·貝爾,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q3135933,研讨会,Seminar,教育与学术体系,学术活动与概念,MISMATCH,Victoria Park,,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q42240,研究,Research,教育与学术体系,学术活动与概念,OK,research,研究,systematic inquiry,NO,基础抽象概念,社会、政治与法律概念.csv
+Q1099153,毕业,Graduation,教育与学术体系,学术活动与概念,MISMATCH,clavinet,電翼琴,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q190035,文凭/毕业证,Diploma,教育与学术体系,学术活动与概念,MISMATCH,gravitational wave,引力波,gravitational radiation | gravitational wave communication | gravitational waves,UNKNOWN,未知,社会、政治与法律概念.csv
+Q21271,经济学,Economics,教育与学术体系,学科与专业拓展,MISMATCH,Breitenbach,布雷唐巴克,,UNKNOWN,未知,社会、政治与法律概念.csv
+Q2524,锤子,Hammer,科学、技术与工具,手工与五金工具,MISMATCH,April 20,4月20日,20th of April | 20 April | Apr 20 | April 20th,UNKNOWN,未知,科学、技术与工具.csv
+Q154378,扳手,Wrench,科学、技术与工具,手工与五金工具,MISMATCH,,小行星4521,Akimov,UNKNOWN,未知,科学、技术与工具.csv
+Q130836,钳子,Pliers,科学、技术与工具,手工与五金工具,INVALID,,,,UNKNOWN,未知,科学、技术与工具.csv
+Q131168,锯子,Saw,科学、技术与工具,手工与五金工具,MISMATCH,tuba,大号,bombarda | cuerno bajo | tuba baja | tuba CC | tuba contrabajo | tuba doble do | tuba en do | tuba en si bemol doble | tuba en Si bemol♭ | tuba en si♭ | Tuba in FA | Tuba in MIb,UNKNOWN,未知,科学、技术与工具.csv
+Q171123,钉子,Nail,科学、技术与工具,手工与五金工具,MISMATCH,Mmakgori,,,UNKNOWN,未知,科学、技术与工具.csv
+Q163731,螺丝,Screw,科学、技术与工具,手工与五金工具,MISMATCH,"Cultural heritage monuments in Žiar, Liptovský Mikuláš District",,,UNKNOWN,未知,科学、技术与工具.csv
+Q132223,铲子/铁锹,Shovel,科学、技术与工具,手工与五金工具,MISMATCH,Mammillaria kraehenbuehlii,,,NO,生物：动植物,科学、技术与工具.csv
+Q498964,电钻,Drill,科学、技术与工具,手工与五金工具,MISMATCH,Bent,半路情缘,,UNKNOWN,未知,科学、技术与工具.csv
+Q120531,卷尺,Tape measure,科学、技术与工具,手工与五金工具,MISMATCH,Erich Jahn,,,NO,人类与身体,科学、技术与工具.csv
+Q155006,平板电脑,Tablet computer,科学、技术与工具,数码与电子产品,MISMATCH,Love the Way You Lie,愛如謊言,,UNKNOWN,未知,科学、技术与工具.csv
+Q11033,电话,Telephone,科学、技术与工具,数码与电子产品,MISMATCH,mass media,大眾媒體,the press | media | mass medium | media agencies | media outlets | the media,NO,社会、城市与交通,科学、技术与工具.csv
+Q144211,键盘,Keyboard,科学、技术与工具,数码与电子产品,MISMATCH,Aphanius almiriensis,阿爾米祕鱂,Almiri toothcarp,NO,生物：动植物,科学、技术与工具.csv
+Q7982,鼠标,Computer mouse,科学、技术与工具,数码与电子产品,MISMATCH,CD-ROM,唯讀記憶光碟,CD | Compact Disc Read-only memory | Compact Disc Read-Only Memory,UNKNOWN,未知,科学、技术与工具.csv
+Q82064,打印机,Printer,科学、技术与工具,数码与电子产品,MISMATCH,Eppeville,埃珀维尔,,UNKNOWN,未知,科学、技术与工具.csv
+Q215350,耳机,Headphones,科学、技术与工具,数码与电子产品,MISMATCH,Forza Italia,意大利力量黨,,UNKNOWN,未知,科学、技术与工具.csv
+Q73448,麦克风/话筒,Microphone,科学、技术与工具,数码与电子产品,MISMATCH,Eduard Profittlich,,Eduard Gottlieb Profittlich,NO,人类与身体,科学、技术与工具.csv
+Q11011,扬声器/音箱,Speaker,科学、技术与工具,数码与电子产品,MISMATCH,Treaty of Lyon,里昂條約,,UNKNOWN,未知,科学、技术与工具.csv
+Q74,互联网/网络,Internet,科学、技术与工具,数码与电子产品,MISMATCH,Brеighton,布瑞顿,,UNKNOWN,未知,科学、技术与工具.csv
+Q42848,数据,Data,科学、技术与工具,数码与电子产品,OK,data,数据,datum | scientific data | statistical data | data (information),NO,商业、经济与职业进阶,科学、技术与工具.csv
+Q186986,密码,Password,科学、技术与工具,数码与电子产品,MISMATCH,etching,蚀刻技法,etching technique,NO,自然与地理,科学、技术与工具.csv
+Q102022,电子邮件/Email,Email,科学、技术与工具,数码与电子产品,MISMATCH,Alwin Schultz,,,NO,人类与身体,科学、技术与工具.csv
+Q336822,消息/信息,Message,科学、技术与工具,数码与电子产品,MISMATCH,counting-out game,,counting-out rhyme | counting rhyme | number rhyme,UNKNOWN,未知,科学、技术与工具.csv
+Q63079,服务器,Server,科学、技术与工具,数码与电子产品,MISMATCH,La Chapelle-aux-Brocs,拉沙佩勒欧布罗,Chapela aus Bròsts | Chapelle-aux-Brocs | La Chapela aus Bròsts,UNKNOWN,未知,科学、技术与工具.csv
+Q132014,路由器,Router,科学、技术与工具,数码与电子产品,MISMATCH,Aspergillus niger,黑曲霉,,NO,生物：动植物,科学、技术与工具.csv
+Q200232,U盘/闪存盘,USB flash drive,科学、技术与工具,数码与电子产品,INVALID,,,,UNKNOWN,未知,科学、技术与工具.csv
+Q40276,减法,Subtraction,科学、技术与工具,数学与度量衡,MISMATCH,multiplication,乘法,times | multiply | product | ×,UNKNOWN,未知,科学、技术与工具.csv
+Q40274,乘法,Multiplication,科学、技术与工具,数学与度量衡,MISMATCH,Castiglione Olona,奥洛纳堡,,UNKNOWN,未知,科学、技术与工具.csv
+Q24654,除法,Division,科学、技术与工具,数学与度量衡,MISMATCH,301,301年,,UNKNOWN,未知,科学、技术与工具.csv
+Q409516,等于,Equality,科学、技术与工具,数学与度量衡,MISMATCH,tricine,三(羟甲基)甲基甘氨酸,,UNKNOWN,未知,科学、技术与工具.csv
+Q11439,重量,Weight,科学、技术与工具,数学与度量衡,MISMATCH,home page,首页,homepage | front page | frontpage | index page | main page,UNKNOWN,未知,科学、技术与工具.csv
+Q11423,体积/容积,Volume,科学、技术与工具,数学与度量衡,MISMATCH,mass,質量,weight,UNKNOWN,未知,科学、技术与工具.csv
+Q20857317,一半/半,Half,科学、技术与工具,数学与度量衡,MISMATCH,Lies Uijterwaal-Cox,,E.L.M. Uijterwaal-Cox,NO,人类与身体,科学、技术与工具.csv
+Q3143,绿色,Green,科学、技术与工具,几何形状与颜色,MISMATCH,Europa,木衛二,Jupiter II | Europa (moon),UNKNOWN,未知,科学、技术与工具.csv
+Q23446,白色,White,科学、技术与工具,几何形状与颜色,MISMATCH,Quentin Smith,,Quentin Persifor Smith,NO,人类与身体,科学、技术与工具.csv
+Q9251,灰色,Grey,科学、技术与工具,几何形状与颜色,MISMATCH,Puppis,船尾座,the Poop Deck | the Stern | Pup,UNKNOWN,未知,科学、技术与工具.csv
+Q31311,紫色,Purple,科学、技术与工具,几何形状与颜色,MISMATCH,59,59年,,UNKNOWN,未知,科学、技术与工具.csv
+Q31315,橙色,Orange,科学、技术与工具,几何形状与颜色,INVALID,,,,UNKNOWN,未知,科学、技术与工具.csv
+Q8066,形状,Shape,科学、技术与工具,几何形状与颜色,MISMATCH,amino acid,氨基酸,amino acids,UNKNOWN,未知,科学、技术与工具.csv
+Q14130,正方形,Square,科学、技术与工具,几何形状与颜色,MISMATCH,waist-length hair,长发,long hair | chest-length hair,UNKNOWN,未知,科学、技术与工具.csv
+Q193301,椭圆形,Oval,科学、技术与工具,几何形状与颜色,INVALID,,,,UNKNOWN,未知,科学、技术与工具.csv
+Q125868,立方体,Cube,科学、技术与工具,几何形状与颜色,MISMATCH,Viktor Kühne,維克特‧屈內,,NO,人类与身体,科学、技术与工具.csv
+Q40333,点,Point,科学、技术与工具,几何形状与颜色,MISMATCH,.ci,.ci,,UNKNOWN,未知,科学、技术与工具.csv
+Q28444,线/直线,Line,科学、技术与工具,几何形状与颜色,MISMATCH,Hettinger,黑廷格,"Hettinger, ND | Hettinger, North Dakota",UNKNOWN,未知,科学、技术与工具.csv
+Q28024,角/角度,Angle,科学、技术与工具,几何形状与颜色,MISMATCH,1999–2000 Cypriot Cup,1999年至2000年塞浦路斯杯,1999-2000 Cypriot Cup,UNKNOWN,未知,科学、技术与工具.csv
+Q148206,实验,Experiment,科学、技术与工具,基础科学概念,MISMATCH,,小行星2213,Meeus,UNKNOWN,未知,科学、技术与工具.csv
+Q11421,磁铁,Magnet,科学、技术与工具,基础科学概念,OK,magnet,磁鐵,magnets,NO,自然与地理,科学、技术与工具.csv
+Q4289,望远镜,Telescope,科学、技术与工具,基础科学概念,MISMATCH,Guibert of Nogent,吉贝尔·德·诺让,,NO,人类与身体,科学、技术与工具.csv
+Q181767,搜索引擎,Search engine,科学、技术与工具,进阶数码与网络,MISMATCH,stress,轻重音,accent | emphasis,UNKNOWN,未知,科学、技术与工具.csv
+Q233671,社交媒体,Social media,科学、技术与工具,进阶数码与网络,MISMATCH,Mandate,,,UNKNOWN,未知,科学、技术与工具.csv
+Q163901,链接/网址,Hyperlink,科学、技术与工具,进阶数码与网络,MISMATCH,cefixime,头孢克肟,cefixime anhydrous | (−)-cefixime | CL-284635 | FK-027 | FR-17027 | suprax,UNKNOWN,未知,科学、技术与工具.csv
+Q352917,充电器,Battery charger,科学、技术与工具,进阶数码与网络,OK,battery charger,充電器,charger | battery charging circuit | charging circuit,NO,日常生活与居住,科学、技术与工具.csv
+Q180902,电缆/数据线,Cable,科学、技术与工具,进阶数码与网络,MISMATCH,socialist realism,社会主义的现实主义,,UNKNOWN,未知,科学、技术与工具.csv
+Q181786,马达/电动机,Electric motor,科学、技术与工具,机械与工业基础,MISMATCH,Ronald Colman,羅納·考爾門,Ronald Charles Colman,NO,人类与身体,科学、技术与工具.csv
+Q143564,齿轮,Gear,科学、技术与工具,机械与工业基础,MISMATCH,Lee Jung-sik,,,NO,人类与身体,科学、技术与工具.csv
+Q853503,泵/水泵,Pump,科学、技术与工具,机械与工业基础,MISMATCH,Attila Bárány,,Attila Barany,NO,人类与身体,科学、技术与工具.csv
+Q87,印度洋,Indian Ocean,自然与地理,大洲和大洋,MISMATCH,Alexandria,亚历山大,"Al Iskandariya | Alexandria, Egypt | Iskandariyya | Mediterranean's Bride | Pearl of the Mediterranean",NO,社会、城市与交通,自然与地理.csv
+Q5897,北冰洋,Arctic Ocean,自然与地理,大洲和大洋,MISMATCH,Cuxhaven district,库克斯港县,Cuxhaven (district) | Landkreis Cuxhaven,UNKNOWN,未知,自然与地理.csv
+Q865,泰国,Thailand,自然与地理,主要国家与地区,MISMATCH,Taiwan,中華民國,"TPE | ROC | Chinese Taipei | TWN | Formosa | Republic of China (Taiwan) | TW | Republic of China | Nationalist China | Blue China | Ilaod | Nanasian | Free China | Taiwan ROC | China, Republic | Chunghwa Minkuo | Chunghwa Minkwo | The ROC",YES,自然与地理,自然与地理.csv
+Q165,海洋,Ocean,自然与地理,地形与水文,MISMATCH,sea,海,seas,UNKNOWN,未知,自然与地理.csv
+Q8087,森林,Forest,自然与地理,地形与水文,MISMATCH,geometry,幾何學,,NO,科学、技术与工具,自然与地理.csv
+Q83296,山谷,Valley,自然与地理,地形与水文,MISMATCH,lithosphere,岩石圈,,UNKNOWN,未知,自然与地理.csv
+Q160169,平原,Plain,自然与地理,地形与水文,MISMATCH,dacha,達恰,,UNKNOWN,未知,自然与地理.csv
+Q173438,高原,Plateau,自然与地理,地形与水文,MISMATCH,Kalamansig,,,UNKNOWN,未知,自然与地理.csv
+Q1508249,峡谷,Canyon,自然与地理,地形与水文,MISMATCH,Kiss Unplugged,接吻不插電,,UNKNOWN,未知,自然与地理.csv
+Q133301,海峡,Strait,自然与地理,地形与水文,MISMATCH,Bedelliidae,拟潜蛾科,,UNKNOWN,未知,自然与地理.csv
+Q7373,绿洲,Oasis,自然与地理,地形与水文,MISMATCH,Bungo,,Bungo Regency,UNKNOWN,未知,自然与地理.csv
+Q128795,草原,Grassland,自然与地理,地形与水文,MISMATCH,Myōden Station,妙典站,,UNKNOWN,未知,自然与地理.csv
+Q81050,风暴,Storm,自然与地理,气候与天气现象,MISMATCH,eight,八人单桨有舵手,8+,UNKNOWN,未知,自然与地理.csv
+Q8092,台风/飓风,Typhoon/Hurricane,自然与地理,气候与天气现象,MISMATCH,tropical cyclone,熱帶氣旋,,UNKNOWN,未知,自然与地理.csv
+Q104860,霜,Frost,自然与地理,气候与天气现象,MISMATCH,Gerd Briese,,,NO,人类与身体,自然与地理.csv
+Q3184,星系,Galaxy,自然与地理,宇宙与天体,MISMATCH,Ariège,阿列日省,Ariege | Ariège (department) | Ariege department | Ariège department,UNKNOWN,未知,自然与地理.csv
+Q7391,空气,Air,自然与地理,基础物质与材料,MISMATCH,bee,花蜂類,bees | Anthophila | Apiformes,UNKNOWN,未知,自然与地理.csv
+Q1048039,土壤,Soil,自然与地理,基础物质与材料,MISMATCH,Buxières-sous-les-Côtes,比克西耶尔-苏莱科特,Buxieres-sous-les-Cotes | Buxières,UNKNOWN,未知,自然与地理.csv
+Q11451,塑料,Plastic,自然与地理,基础物质与材料,MISMATCH,agriculture,农业,plant agriculture,UNKNOWN,未知,自然与地理.csv
+Q11475,纸,Paper,自然与地理,基础物质与材料,MISMATCH,vacuum,真空,,UNKNOWN,未知,自然与地理.csv
+Q166106,橡胶,Rubber,自然与地理,基础物质与材料,MISMATCH,Mike Eruzione,迈克·埃鲁齐翁,Michael Anthony Eruzione,NO,人类与身体,自然与地理.csv
+Q165598,灰尘,Dust,自然与地理,基础物质与材料,MISMATCH,Potlatch,Potlatch,,UNKNOWN,未知,自然与地理.csv
+Q12748,石油,Petroleum,自然与地理,基础物质与材料,MISMATCH,fossil fuel,化石燃料,fossil fuels,UNKNOWN,未知,自然与地理.csv
+Q8366,天然气,Natural gas,自然与地理,基础物质与材料,MISMATCH,algorithm,算法,algorithms | mathematical algorithm,UNKNOWN,未知,自然与地理.csv
+Q2557,蒸汽,Steam,自然与地理,基础物质与材料,MISMATCH,May 10,5月10日,10 May | 10th of May | May 10th,UNKNOWN,未知,自然与地理.csv
+Q956,北京,Beijing,自然与地理,主要城市,OK,Beijing,北京市,Peking | BJ | Chi | Khanbalik | Khanbaliq | Ji | Pekin | Shun-t'ien | Zhongdu | Beiping | Yanjing | Jicheng | Shuntian | Beijing Shi | Pei-p'ing | Peip'ing | Peiping | Chungtu | Shuntian Fu | Bākgīng | Beeijing | Chung-tu | Pak-kiann | Pe-king | Pei-ching | Pei-ping | Poh-cin | Shun-tien | Shuntianfu | Yan-ching | Yanking | Chi-ch'eng | Chi-ch’êng | Chi-cheng | Bei Jing Shi | Peking Shi,NO,社会、城市与交通,自然与地理.csv
+Q60,纽约,New York,自然与地理,主要城市,OK,New York City,纽约,"New York (city) | New York, N.Y. | New York City, New York | Capital of the World | Caput Mundi | city of New York | N. Y., N. Y. | New York (NY) | New York City (NYC) | New York City, New York, United States | New York City, NY | New York City, United States | New York City, United States of America | New York City, USA | New York, New York, USA | NY, NY | The City So Nice They Named It Twice | the five boroughs | New York, New York | Big Apple | City of New York | Empire City | Center of the Universe | New York, NY | NY City",NO,社会、城市与交通,自然与地理.csv
+Q84,伦敦,London,自然与地理,主要城市,OK,London,倫敦,"Augusta | Lunden | LDN | Londinium | Trinovantum | Big Smoke | London, England | Lond. | Londinio | London, United Kingdom | Kaerlud | Karelundein | Llan Dian | Llyn Dain | Loñ | Lon. | Loñ. | Londini | Londiniensium | Londinion | London U.K. | London UK | London, UK | Loniniensi | Lundenburgh | Lundenburh | Lundenwic | the Big Smoke",NO,社会、城市与交通,自然与地理.csv
+Q65,洛杉矶,Los Angeles,自然与地理,主要城市,OK,Los Angeles,洛杉矶,"Los Angeles, CA | Tinsel Town | City of Los Angeles | Double Dubuque | LA, California | The town of Our Lady the Queen of the Angels of the Little Portion | La La Land | City of Angels | LA | L.A. | Pink City",NO,社会、城市与交通,自然与地理.csv
+Q3130,悉尼,Sydney,自然与地理,主要城市,OK,Sydney,悉尼,"Warrane | Port Jackson | Eora | Sydney, New South Wales | Gadi | Greater Sydney | Emerald City | Sydney, New South Wales, Australia | Gadigal | Harbour City | Sydney, Australia | Sydney, N. S. W. | Sydney, N.S.W. | Sydney, NSW | Sydney, NSW, Australia",NO,社会、城市与交通,自然与地理.csv
+Q8684,首尔,Seoul,自然与地理,主要城市,OK,Seoul,首爾,Hanyang | Gyeongseong | Keijō | Wiryeseong | Hanseong | Keijou | Namgyeong | Seoul Special City | Sŏul T'ŭkpyŏlsi,NO,社会、城市与交通,自然与地理.csv
+Q8646,香港,Hong Kong,自然与地理,主要城市,OK,Hong Kong,香港,"Hong Kong, China | Hongkong | HKG | HK | hk | China Hong Kong | HKSAR | Hong Kong SAR | Hong Kong SAR, China | Hong Kong Special Administrative Region | Hong Kong Special Administrative Region of the People's Republic of China",NO,社会、城市与交通,自然与地理.csv
+Q1861,曼谷,Bangkok,自然与地理,主要城市,OK,Bangkok,曼谷,"Bangkok, Thailand | Krung Thep | Krung Thep Maha Nakhon | Krungthepmahanakhon Amonrattanakosin Mahintharayutthaya Mahadilokphop Noppharatratchathaniburirom Udomratchaniwetmahasathan Amonphimanawatansathit Sakkathattiyawitsanukamprasit | Sia-Yut'hia",NO,社会、城市与交通,自然与地理.csv
+Q612,迪拜,Dubai,自然与地理,主要城市,OK,Dubai,杜拜,"Dubai, United Arab Emirates | Dubai (city) | Dubai city | Dubai, Emirate of Dubai | Dubai, UAE",NO,社会、城市与交通,自然与地理.csv
+Q12535,开普敦,Cape Town,自然与地理,主要城市,MISMATCH,Big Brother 2012,,,UNKNOWN,未知,自然与地理.csv
+Q1355,孟买,Mumbai,自然与地理,主要城市,MISMATCH,Bengaluru,班加羅爾,Bendakaaluru | Silicon Valley of India | Banglore | Bangalore,UNKNOWN,未知,自然与地理.csv
+Q172,多伦多,Toronto,自然与地理,主要城市,OK,Toronto,多伦多,"The Six | Hogtown | City of Toronto | T-O | The 416 | Toronto, Canada | Toronto, ON | Toronto, Ontario",NO,社会、城市与交通,自然与地理.csv
+Q3141,墨尔本,Melbourne,自然与地理,主要城市,OK,Melbourne,墨尔本,"Naarm | Greater Melbourne | Melbourne, AUS | Melbourne, Australia | Melbourne, VIC | Melbourne, VIC, Australia | Melbourne, Victoria | Melbourne, Victoria, Australia | Melbs | Narrm",NO,社会、城市与交通,自然与地理.csv
+Q1865,吉隆坡,Kuala Lumpur,自然与地理,主要城市,OK,Kuala Lumpur,吉隆坡,KL | Federal Territory of Kuala Lumpur | K.L.,NO,社会、城市与交通,自然与地理.csv
+Q174,圣保罗,São Paulo,自然与地理,主要城市,OK,São Paulo,聖保羅,Sao Paulo | São Paulo city,NO,社会、城市与交通,自然与地理.csv
+Q163708,沼泽,Swamp,自然与地理,地形与水文,MISMATCH,Defender of the Fatherland Day,祖国保卫者日,,UNKNOWN,未知,自然与地理.csv
+Q150426,池塘,Pond,自然与地理,地形与水文,MISMATCH,Ornithocarpa,,,NO,生物：动植物,自然与地理.csv
+Q150965,丛林,Jungle,自然与地理,地形与水文,MISMATCH,,小行星3174,Alcock,UNKNOWN,未知,自然与地理.csv
+Q170582,泥,Mud,自然与地理,地形与水文,MISMATCH,Lofsöngur,赞美歌,Matthías Jochumsson,UNKNOWN,未知,自然与地理.csv
+Q42274,黏土,Clay,自然与地理,地形与水文,MISMATCH,Google Earth,谷歌地球,GE | GoogleEarth,UNKNOWN,未知,自然与地理.csv
+Q193158,阳光,Sunlight,自然与地理,气候与天气现象,MISMATCH,chernozem,黑鈣土,black soil | black cotton soil | black earth | black lands | regur soil,UNKNOWN,未知,自然与地理.csv
+Q2090483,阴天,Overcast,自然与地理,气候与天气现象,MISMATCH,Morris White,,,NO,人类与身体,自然与地理.csv
+Q3829061,阵雨,Shower,自然与地理,气候与天气现象,INVALID,,,,NO,文化、艺术与娱乐,自然与地理.csv
+Q153748,雪崩,Avalanche,自然与地理,气候与天气现象,MISMATCH,Samara state university botanic garden,,,UNKNOWN,未知,自然与地理.csv
+Q213149,流星,Meteor,自然与地理,宇宙与天体,MISMATCH,viking metal,維京金屬,,UNKNOWN,未知,自然与地理.csv
+Q11464,重力,Gravity,自然与地理,宇宙与天体,MISMATCH,plough,犁,plow,NO,科学、技术与工具,自然与地理.csv
+Q45065,水泥,Cement,自然与地理,基础物质与材料,MISMATCH,Benjamin I. Schwartz,史华慈,Benjamin Isadore Schwartz,NO,人类与身体,自然与地理.csv
+Q37666,丝绸,Silk,自然与地理,基础物质与材料,MISMATCH,Cesky Fousek,,,UNKNOWN,未知,自然与地理.csv
+Q42056,羊毛,Wool,自然与地理,基础物质与材料,MISMATCH,Gangneung,江陵市,Kangnŭng,UNKNOWN,未知,自然与地理.csv
+Q894,氮气,Nitrogen,自然与地理,基础物质与材料,MISMATCH,Samara,薩馬拉,"Kuybyshev | Samara, Russia",UNKNOWN,未知,自然与地理.csv
+Q81050,暴风雨,Storm,自然与地理,进阶气象与天气,MISMATCH,eight,八人单桨有舵手,8+,UNKNOWN,未知,自然与地理.csv
+Q2843,雷暴,Thunderstorm,自然与地理,进阶气象与天气,MISMATCH,Lübeck,吕贝克,Lubeck | Lybeck | Hanseatic City of Lübeck | Kreisfreie Stadt Lübeck,UNKNOWN,未知,自然与地理.csv
+Q169978,雾霾,Smog,自然与地理,进阶气象与天气,INVALID,,,,UNKNOWN,未知,自然与地理.csv
+Q109935,霜,Frost,自然与地理,进阶气象与天气,MISMATCH,Julius Pohlig,,,NO,人类与身体,自然与地理.csv
+Q187549,台风/飓风,Typhoon / Hurricane,自然与地理,进阶气象与天气,MISMATCH,Knights Hospitaller,医院骑士团,Knights of Saint John | Knights of St. John | order of Hospitallers of Saint John of Jerusalem | order of Saint John | order of Saint John of Jerusalem | order of the Hospital of St. John of Jerusalem | O.S.Io.Hieros. | Order of the Hospital of St John | Ordinis S. Ioannis Hierosolymitani | Sovereign Military Hospitaller Order of St John of Jerusalem | Hospitallers,UNKNOWN,未知,自然与地理.csv
+Q140929,微风,Breeze,自然与地理,进阶气象与天气,MISMATCH,Australia at the 1900 Summer Olympics,1900年夏季奥林匹克运动会澳大利亚代表团,,UNKNOWN,未知,自然与地理.csv
+Q107693,悬崖,Cliff,自然与地理,地理地貌与灾害,MISMATCH,Beatrice of Baden,巴登的碧亞特麗絲,Beatrix of Baden,NO,人类与身体,自然与地理.csv
+Q93301,山谷,Valley,自然与地理,地理地貌与灾害,MISMATCH,locomotive,鐵路機車,engine,UNKNOWN,未知,自然与地理.csv
+Q34016,半岛,Peninsula,自然与地理,地理地貌与灾害,MISMATCH,Sandawe,桑达韦语,Sandawe language,NO,沟通、信息与媒体进阶,自然与地理.csv
+Q114757,珊瑚礁,Coral reef,自然与地理,地理地貌与灾害,MISMATCH,Aljoša Rezar,,,NO,人类与身体,自然与地理.csv
+Q163772,沼泽,Swamp,自然与地理,地理地貌与灾害,MISMATCH,Grefrath,格雷夫拉特,,UNKNOWN,未知,自然与地理.csv
+Q134052,干旱,Drought,自然与地理,地理地貌与灾害,MISMATCH,deluge myth,大洪水,deluge | flood myth | universal deluge,UNKNOWN,未知,自然与地理.csv
+Q21805,雪崩,Avalanche,自然与地理,地理地貌与灾害,MISMATCH,Sandy Carter,,,NO,人类与身体,自然与地理.csv
+Q8124021,环境,Environment,自然与地理,环保与生态概念,MISMATCH,Category:1901–02 FA Cup,,,UNKNOWN,未知,自然与地理.csv
+Q176219,生态系统,Ecosystem,自然与地理,环保与生态概念,MISMATCH,Eschenlohe,埃申洛黑,,UNKNOWN,未知,自然与地理.csv
+Q167434,温室气体,Greenhouse gas,自然与地理,环保与生态概念,MISMATCH,Majki Małe,,,UNKNOWN,未知,自然与地理.csv
+Q306660,碳足迹/碳排放,Carbon footprint,自然与地理,环保与生态概念,MISMATCH,Macmillan's Thicket Rat,麦氏灌丛鼠,Grammomys macmillani,NO,生物：动植物,自然与地理.csv
+Q181406,回收利用,Recycling,自然与地理,环保与生态概念,MISMATCH,The Italian Job,,,UNKNOWN,未知,自然与地理.csv
+Q12748,可再生能源,Renewable energy,自然与地理,环保与生态概念,MISMATCH,fossil fuel,化石燃料,fossil fuels,UNKNOWN,未知,自然与地理.csv
+Q40232,太阳能,Solar energy,自然与地理,环保与生态概念,MISMATCH,ㅡ,ㅡ,,UNKNOWN,未知,自然与地理.csv
+Q168018,风能,Wind power,自然与地理,环保与生态概念,MISMATCH,Kuwaiti Premier League,科威特超級足球聯賽,K.P.L,UNKNOWN,未知,自然与地理.csv
+Q46152,国家公园/保护区,National park,自然与地理,环保与生态概念,MISMATCH,HNLMS Abraham Crijnssen,,,UNKNOWN,未知,自然与地理.csv
+Q202685,自然资源,Natural resource,自然与地理,环保与生态概念,MISMATCH,Terrence Prendergast,狄迪斯·普倫德格斯特,Terrence Thomas Prendergast,NO,人类与身体,自然与地理.csv
+Q193259,粉末,Powder,基础物质与材料,基础物理形态,MISMATCH,UK Singles Chart,英國單曲排行榜,,UNKNOWN,未知,自然与地理.csv
+Q214256,泡沫,Foam,基础物质与材料,基础物理形态,MISMATCH,Gabriele Wülker,,,NO,人类与身体,自然与地理.csv
+Q161674,晶体/水晶,Crystal,基础物质与材料,基础物理形态,MISMATCH,Hordeum murinum,,Mentira | Planta | Nada | Mouse barley | Wild barley,NO,生物：动植物,自然与地理.csv
+Q22731,石头/岩石,Stone / Rock,基础物质与材料,常见生活材质,OK,stone,石頭,rock,NO,自然与地理,自然与地理.csv
+Q11469,玻璃,Glass,基础物质与材料,常见生活材质,OK,glass,玻璃,,NO,自然与地理,自然与地理.csv
+Q11474,塑料,Plastic,基础物质与材料,常见生活材质,OK,plastic,塑料,plastics,NO,自然与地理,自然与地理.csv
+Q11486,纸,Paper,基础物质与材料,常见生活材质,MISMATCH,Suw Charman-Anderson,,Susan Margaret Charman-Anderson,NO,人类与身体,自然与地理.csv
+Q188200,橡胶,Rubber,基础物质与材料,常见生活材质,MISMATCH,1898 ICA Track Cycling World Championships,,,UNKNOWN,未知,自然与地理.csv
+Q42284,黏土,Clay,基础物质与材料,常见生活材质,MISMATCH,Esfarayen,埃斯法拉延,Esfarāyen | Isfarāīn | Isfarāyīn | Meyanābād | Mīānābād | Mīyānābād,UNKNOWN,未知,自然与地理.csv
+Q175044,泥/泥巴,Mud,基础物质与材料,常见生活材质,MISMATCH,12 Stones,,,UNKNOWN,未知,自然与地理.csv
+Q165181,灰尘,Dust,基础物质与材料,常见生活材质,MISMATCH,100 Tabus,,,UNKNOWN,未知,自然与地理.csv
+Q152066,灰烬,Ash,基础物质与材料,常见生活材质,MISMATCH,Take That,接招,,UNKNOWN,未知,自然与地理.csv
+Q11426,金属,Metal,基础物质与材料,工业与化学物质,OK,metal,金屬,kin | metals | kine | jin,NO,自然与地理,自然与地理.csv
+Q677,铁,Iron,基础物质与材料,工业与化学物质,OK,iron,鐵,element 26,NO,自然与地理,自然与地理.csv
+Q897,金/黄金,Gold,基础物质与材料,工业与化学物质,OK,gold,金,element 79,NO,自然与地理,自然与地理.csv
+Q1090,银,Silver,基础物质与材料,工业与化学物质,OK,silver,銀,Ag | element 47,NO,自然与地理,自然与地理.csv
+Q753,铜,Copper,基础物质与材料,工业与化学物质,OK,copper,銅,29Cu | CU-7 | element 29 | Paragard T 380A | Tatum-T | Cu,NO,自然与地理,自然与地理.csv
+Q663,铝,Aluminium,基础物质与材料,工业与化学物质,OK,aluminium,鋁,aluminum | 13Al | element 13,NO,自然与地理,自然与地理.csv
+Q943,石油,Petroleum,基础物质与材料,工业与化学物质,MISMATCH,yellow,黃色,color yellow | ffff00 | FFFF00 | Y | yellow color,NO,科学、技术与工具,自然与地理.csv
+Q37206,汽油,Gasoline / Petrol,基础物质与材料,工业与化学物质,MISMATCH,Sérgio da Rocha,塞爾吉奧·達·羅恰,Sergio da Rocha,NO,人类与身体,自然与地理.csv
+Q44456,砖/砖块,Brick,基础物质与材料,工业与化学物质,MISMATCH,Eloy Gutiérrez Menoyo,埃洛伊·古铁雷斯·梅诺约,Eloy Gutierrez Menoyo,NO,人类与身体,自然与地理.csv
+Q174219,油漆,Paint,基础物质与材料,工业与化学物质,OK,paint,涂料,,NO,自然与地理,自然与地理.csv
+Q21714344,我,I / Me (First-person pronoun),语法骨架与交际用语,人称代词,MISMATCH,first person,第一人稱,deictic reference to the speaker and optionally referents grouped with the speaker | first-person,UNKNOWN,未知,语法骨架与交际用语.csv
+Q21714345,你,You (Second-person pronoun),语法骨架与交际用语,人称代词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q19808381,他,He (Third-person male),语法骨架与交际用语,人称代词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q11029199,她,She (Third-person female),语法骨架与交际用语,人称代词,MISMATCH,Template:Infobox Paralympics Greece,Template:Infobox Paralympics Greece,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q3142718,它,It (Third-person inanimate),语法骨架与交际用语,人称代词,MISMATCH,Hugh de Grandmesnil,,,NO,人类与身体,语法骨架与交际用语.csv
+Q13149957,我们,We (First-person plural),语法骨架与交际用语,人称代词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q20025752,他们/她们/它们,They (Third-person plural),语法骨架与交际用语,人称代词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q175211,自己,Self,语法骨架与交际用语,人称代词,MISMATCH,Kingdom of Germany,德意志王國,Königreich Deutschland | Regnum Teutonicum,UNKNOWN,未知,语法骨架与交际用语.csv
+Q836567,全部/所有,All / Everyone,语法骨架与交际用语,数量代词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q3739771,某些/一些,Some,语法骨架与交际用语,数量代词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q1384020,没有人/无,Nobody / Nothing,语法骨架与交际用语,数量代词,MISMATCH,Exobasidium cylindrosporum,,,NO,生物：动植物,语法骨架与交际用语.csv
+Q141459,这个/那个,This / That (Demonstrative),语法骨架与交际用语,指示与疑问代词,MISMATCH,conscious hip-hop,意識嘻哈,conscious rap,UNKNOWN,未知,语法骨架与交际用语.csv
+Q1982238,谁/什么/哪里,Who / What / Where (Interrogative),语法骨架与交际用语,指示与疑问代词,MISMATCH,Macedonian Footballer of the Year,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q36473489,和/与,And (Logical AND),语法骨架与交际用语,连词与逻辑,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q1651705,或者/或,Or (Logical OR),语法骨架与交际用语,连词与逻辑,MISMATCH,Fuensaldaña,丰萨尔达尼亚,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q14406256,但是/可是,But (Adversative),语法骨架与交际用语,连词与逻辑,MISMATCH,Conostigmus nuchalis,,,NO,生物：动植物,语法骨架与交际用语.csv
+Q3431055,因为,Because (Causality),语法骨架与交际用语,连词与逻辑,MISMATCH,Richard Muller,,,NO,人类与身体,语法骨架与交际用语.csv
+Q179289,所以,So / Therefore (Logical consequence),语法骨架与交际用语,连词与逻辑,MISMATCH,causality,因果關係,causation | causal mechanism | cause and effect,UNKNOWN,未知,语法骨架与交际用语.csv
+Q3042145,如果/假如,If (Conditional),语法骨架与交际用语,连词与逻辑,MISMATCH,Oesva,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q11023795,虽然/即使,Although (Concessive),语法骨架与交际用语,连词与逻辑,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q11046180,不/没有,Not (Negation),语法骨架与交际用语,连词与逻辑,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q21990494,非常/很,Very (Degree),语法骨架与交际用语,高频副词,MISMATCH,"Protein tyrosine phosphatase, non-receptor type 2",,MPTP | Ptpn2 | tyrosine-protein phosphatase non-receptor type 2 | protein-tyrosine phosphatase PTP-2 | T cell protein-tyrosine phosphatase,UNKNOWN,未知,语法骨架与交际用语.csv
+Q58074697,也/同样,Also / Too (Additive),语法骨架与交际用语,高频副词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q4484160,也许/可能,Maybe / Perhaps (Possibility),语法骨架与交际用语,高频副词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q19932145,必须/一定,Must (Deontic modality),语法骨架与交际用语,高频副词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q1444007,和...一起,With (Comitative case),语法骨架与交际用语,高频介词,MISMATCH,Frank Reisner,,Ferenc Alfred Reisner,NO,人类与身体,语法骨架与交际用语.csv
+Q4414002,没有...,Without (Abessive case),语法骨架与交际用语,高频介词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q1655920,为了/给,For (Benefactive case),语法骨架与交际用语,高频介词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q1462000,从...,From (Ablative case),语法骨架与交际用语,高频介词,MISMATCH,makisu,卷帘,sushi mat,UNKNOWN,未知,语法骨架与交际用语.csv
+Q1336186,到...,To (Allative case),语法骨架与交际用语,高频介词,MISMATCH,Mansquito,蚊人,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q3155705,关于,About (Topic),语法骨架与交际用语,高频介词,MISMATCH,Issey Ogata,イッセー尾形,Issei Ogata,NO,人类与身体,语法骨架与交际用语.csv
+Q21081541,是/对,Yes,语法骨架与交际用语,基础交际用语,MISMATCH,Abu Yusuf Yakub ibn al-Baridi,,,NO,人类与身体,语法骨架与交际用语.csv
+Q21081559,不是/错,No,语法骨架与交际用语,基础交际用语,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q422204,你好,Hello / Greeting,语法骨架与交际用语,基础交际用语,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q20021204,再见,Goodbye / Farewell,语法骨架与交际用语,基础交际用语,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q111221703,谢谢,Thank you,语法骨架与交际用语,基础交际用语,MISMATCH,Grave of Odier-Puerari,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q1864070,对不起/抱歉,Sorry / Apology,语法骨架与交际用语,基础交际用语,MISMATCH,Microplitis sordidus,,,NO,生物：动植物,语法骨架与交际用语.csv
+Q30883398,请,Please,语法骨架与交际用语,基础交际用语,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q829984,欢迎,Welcome,语法骨架与交际用语,基础交际用语,MISMATCH,Mathematics Genealogy Project,數學譜系計畫,MGP,NO,科学、技术与工具,语法骨架与交际用语.csv
+Q19363198,祝贺/恭喜,Congratulations,语法骨架与交际用语,基础交际用语,MISMATCH,Raury,劳里,Raury Deshawn Tullis,NO,人类与身体,语法骨架与交际用语.csv
+Q1244033,救命/帮忙,Help (Cry for help),语法骨架与交际用语,基础交际用语,MISMATCH,Dorfkapelle Starkenhofen,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q1067340,干杯,Cheers / Toast,语法骨架与交际用语,基础交际用语,MISMATCH,Charlotte Sembdner,,,NO,人类与身体,语法骨架与交际用语.csv
+Q61877420,晚安,Good night,语法骨架与交际用语,基础交际用语,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q4184693,早上好,Good morning,语法骨架与交际用语,基础交际用语,MISMATCH,Klapasawit,,Desa Klapasawit,UNKNOWN,未知,语法骨架与交际用语.csv
+Q109848574,下午好,Good afternoon,语法骨架与交际用语,基础交际用语,MISMATCH,𦽃,𦽃,CJK UNIFIED IDEOGRAPH-26F43 | U+26F43,UNKNOWN,未知,语法骨架与交际用语.csv
+Q4276707,什么时候/何时,When,语法骨架与交际用语,疑问代词与副词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q3795155,为什么,Why,语法骨架与交际用语,疑问代词与副词,MISMATCH,Haunted Lady,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q14897293,怎么/如何,How,语法骨架与交际用语,疑问代词与副词,MISMATCH,fictional entity,虚构实体,fictional concept | fictional element,UNKNOWN,未知,语法骨架与交际用语.csv
+Q17424699,哪一个,Which,语法骨架与交际用语,疑问代词与副词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q652934,多少,How much / How many,语法骨架与交际用语,疑问代词与副词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q80620138,总是/一直,Always,语法骨架与交际用语,高频时间与频率副词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q64619711,经常/常常,Often,语法骨架与交际用语,高频时间与频率副词,MISMATCH,Santo (Bulto),,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q1931388,有时/偶尔,Sometimes,语法骨架与交际用语,高频时间与频率副词,MISMATCH,cause of death,死因,death cause | cause-of-death,UNKNOWN,未知,语法骨架与交际用语.csv
+Q17482813,从不/绝不,Never,语法骨架与交际用语,高频时间与频率副词,MISMATCH,Portal:Mammals/Did you know/1,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q28065094,已经,Already,语法骨架与交际用语,高频时间与频率副词,MISMATCH,Gustavo Rivera Baeza,,,NO,人类与身体,语法骨架与交际用语.csv
+Q104868352,还/仍,Still / Yet,语法骨架与交际用语,高频时间与频率副词,MISMATCH,fencing at the 2015 European Games – women's sabre,,fencing at the 2015 European Games - women's sabre,UNKNOWN,未知,语法骨架与交际用语.csv
+Q104868310,再次/又,Again,语法骨架与交际用语,高频时间与频率副词,MISMATCH,list of The Carol Burnett Show characters and sketches,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q65005934,刚刚/刚才,Just (Time),语法骨架与交际用语,高频时间与频率副词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q19067537,几乎/差不多,Almost,语法骨架与交际用语,高频程度与方式副词,MISMATCH,Gunpowder Plot Sermon,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q1885918,一起,Together,语法骨架与交际用语,高频程度与方式副词,MISMATCH,corncob,玉米芯,cob of maize | cob of corn | corn cob | corn spindle | maize cob | maize spindle | maizecob,UNKNOWN,未知,语法骨架与交际用语.csv
+Q3282283,甚至,Even,语法骨架与交际用语,高频程度与方式副词,MISMATCH,Malo Kerfriden,,,NO,人类与身体,语法骨架与交际用语.csv
+Q104868019,特别/尤其,Especially,语法骨架与交际用语,高频程度与方式副词,MISMATCH,Halfway Creek,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q4523315,仅仅/只,Only,语法骨架与交际用语,高频程度与方式副词,MISMATCH,Ljudmila Sjestakova,,,NO,人类与身体,语法骨架与交际用语.csv
+Q12261622,大约/大概,Approximately / About,语法骨架与交际用语,高频程度与方式副词,INVALID,,,,NO,自然与地理,语法骨架与交际用语.csv
+Q104868114,真正地/确实,Really / Truly,语法骨架与交际用语,高频程度与方式副词,MISMATCH,"Palojori, Deoghar",,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q110651239,通过/经过,Through / By means of,语法骨架与交际用语,进阶连词与介词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q2141506,直到,Until,语法骨架与交际用语,进阶连词与介词,MISMATCH,Australothele nothofagi,,,NO,生物：动植物,语法骨架与交际用语.csv
+Q3506168,除了...之外,Except / Besides,语法骨架与交际用语,进阶连词与介词,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q230303,像...一样,Like / As,语法骨架与交际用语,进阶连词与介词,MISMATCH,Caroline Kennedy,卡羅琳·肯尼迪,Caroline Kennedy Schlossberg,NO,人类与身体,语法骨架与交际用语.csv
+Q104100511,没问题,No problem,语法骨架与交际用语,进阶交际用语,INVALID,,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q16604169,当然,Of course,语法骨架与交际用语,进阶交际用语,MISMATCH,Talan,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q1964144,打扰一下/劳驾,Excuse me,语法骨架与交际用语,进阶交际用语,MISMATCH,Polydora fulva,,,NO,生物：动植物,语法骨架与交际用语.csv
+Q104868471,没关系,It's OK / Never mind,语法骨架与交际用语,进阶交际用语,MISMATCH,Bear Cottage,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q21799295,小心/注意,Be careful / Watch out,语法骨架与交际用语,进阶交际用语,MISMATCH,Mina Molle Puncu,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q5582736,干得好,Good job / Well done,语法骨架与交际用语,进阶交际用语,NO_ZH_LABEL,Good Luck,,,UNKNOWN,未知,语法骨架与交际用语.csv
+Q61055811,好运,Good luck,语法骨架与交际用语,进阶交际用语,MISMATCH,R/V LEGEND,勵進研究船,Legend | IMO 9804100,UNKNOWN,未知,语法骨架与交际用语.csv
+Q28140,食物,Food,饮食与烹饪,主食与基础餐点,MISMATCH,Sergius VI of Naples,,,NO,人类与身体,饮食与烹饪.csv
+Q64602,饭/餐,Meal,饮食与烹饪,主食与基础餐点,MISMATCH,Halfdan E,,Halfdan E Nielsen,NO,人类与身体,饮食与烹饪.csv
+Q82363,早餐,Breakfast,饮食与烹饪,主食与基础餐点,MISMATCH,Costaconvexa polygrammata,,,NO,生物：动植物,饮食与烹饪.csv
+Q12896,午餐,Lunch,饮食与烹饪,主食与基础餐点,MISMATCH,Maldegem,马尔德海姆,,UNKNOWN,未知,饮食与烹饪.csv
+Q100877,晚餐,Dinner,饮食与烹饪,主食与基础餐点,MISMATCH,Siegfried Obermeier,,,NO,人类与身体,饮食与烹饪.csv
+Q1111306,零食/点心,Snack,饮食与烹饪,主食与基础餐点,MISMATCH,Helmut König,,,NO,人类与身体,饮食与烹饪.csv
+Q3041926,米饭,Cooked rice,饮食与烹饪,主食与基础餐点,MISMATCH,Dying for a Heart,,,UNKNOWN,未知,饮食与烹饪.csv
+Q1135400,包子,Baozi,饮食与烹饪,主食与基础餐点,MISMATCH,Corryocactus aureus,,,NO,生物：动植物,饮食与烹饪.csv
+Q768079,粥,Congee,饮食与烹饪,主食与基础餐点,MISMATCH,Le Vey,勒韦,,UNKNOWN,未知,饮食与烹饪.csv
+Q21074116,麦片/谷物,Cereal,饮食与烹饪,主食与基础餐点,MISMATCH,Thomas Ongena,,,NO,人类与身体,饮食与烹饪.csv
+Q11188,汉堡包,Hamburger,饮食与烹饪,主食与基础餐点,MISMATCH,world population,世界人口,number of humans living,UNKNOWN,未知,饮食与烹饪.csv
+Q210166,热狗,Hot dog,饮食与烹饪,主食与基础餐点,MISMATCH,active daylighting,,,UNKNOWN,未知,饮食与烹饪.csv
+Q109311,牛肉,Beef,饮食与烹饪,肉类与海鲜食材,MISMATCH,Wilhelm von Waldow,威廉·冯·瓦尔多,,NO,人类与身体,饮食与烹饪.csv
+Q168393,鸡肉,Chicken meat,饮食与烹饪,肉类与海鲜食材,MISMATCH,Melus of Bari,,,NO,人类与身体,饮食与烹饪.csv
+Q184144,羊肉,Mutton / Lamb,饮食与烹饪,肉类与海鲜食材,INVALID,,,,NO,社会、城市与交通,饮食与烹饪.csv
+Q56012,鸭肉,Duck meat,饮食与烹饪,肉类与海鲜食材,MISMATCH,German Army,德國陸軍,,UNKNOWN,未知,饮食与烹饪.csv
+Q1696225,火鸡肉,Turkey meat,饮食与烹饪,肉类与海鲜食材,MISMATCH,Johann Serlinger,,,NO,人类与身体,饮食与烹饪.csv
+Q131458,香肠,Sausage,饮食与烹饪,肉类与海鲜食材,MISMATCH,Isaiah,以賽亞書,The Prophecies of Isaiah | Book of Isaiah | Prophecies of Isaiah | Yeshayahu,UNKNOWN,未知,饮食与烹饪.csv
+Q11124,培根/熏肉,Bacon,饮食与烹饪,肉类与海鲜食材,MISMATCH,Stephen Breyer,史蒂芬·布雷耶,Stephen Gerald Breyer,NO,人类与身体,饮食与烹饪.csv
+Q156172,肉排/牛排,Steak,饮食与烹饪,肉类与海鲜食材,MISMATCH,,小行星6519,Giono,UNKNOWN,未知,饮食与烹饪.csv
+Q152914,海鲜,Seafood,饮食与烹饪,肉类与海鲜食材,MISMATCH,Lawrence Soule House,,,UNKNOWN,未知,饮食与烹饪.csv
+Q645474,鱼肉,Fish as food,饮食与烹饪,肉类与海鲜食材,MISMATCH,Belweder,美景宮,Belweder in Warsaw,UNKNOWN,未知,饮食与烹饪.csv
+Q1840803,虾肉,Shrimp as food,饮食与烹饪,肉类与海鲜食材,MISMATCH,GTI Mortsel,,,UNKNOWN,未知,饮食与烹饪.csv
+Q5180295,螃蟹肉,Crab meat,饮食与烹饪,肉类与海鲜食材,INVALID,,,,UNKNOWN,未知,饮食与烹饪.csv
+Q139588,鲑鱼/三文鱼,Salmon,饮食与烹饪,肉类与海鲜食材,MISMATCH,Côte Saint-Luc,科特圣吕克,Côte-Saint-Luc | Cote Saint-Luc | Cote-Saint-Luc,NO,社会、城市与交通,饮食与烹饪.csv
+Q1801732,金枪鱼/吞拿鱼,Tuna,饮食与烹饪,肉类与海鲜食材,MISMATCH,Lamsfuß,,Lamsfuß (Wipperfürth),UNKNOWN,未知,饮食与烹饪.csv
+Q18641908,鱿鱼,Squid as food,饮食与烹饪,肉类与海鲜食材,INVALID,,,,UNKNOWN,未知,饮食与烹饪.csv
+Q11210,盐,Salt,饮食与烹饪,调味品与香料,MISMATCH,coordinate system,坐標系,,UNKNOWN,未知,饮食与烹饪.csv
+Q2266854,冰糖,Rock candy,饮食与烹饪,调味品与香料,MISMATCH,Seimare Dam,,Seymareh Dam,UNKNOWN,未知,饮食与烹饪.csv
+Q10934,蜂蜜,Honey,饮食与烹饪,调味品与香料,MISMATCH,Crab Nebula,蟹狀星雲,Krab nebula | Taurus A,UNKNOWN,未知,饮食与烹饪.csv
+Q1747833,油/食用油,Cooking oil,饮食与烹饪,调味品与香料,MISMATCH,U. N. Dhebar,,Uchharangrai Navalshankar Dhebar,NO,人类与身体,饮食与烹饪.csv
+Q203207,酱油,Soy sauce,饮食与烹饪,调味品与香料,MISMATCH,Louis Diage,路易·帝亚吉欧,,NO,人类与身体,饮食与烹饪.csv
+Q41419,醋,Vinegar,饮食与烹饪,调味品与香料,MISMATCH,Hestia,赫斯提亞,"Histia, Vesta | ΕΣΤΙΑ | Εστία",UNKNOWN,未知,饮食与烹饪.csv
+Q1120092,辣椒酱,Hot sauce,饮食与烹饪,调味品与香料,MISMATCH,M6Bone,,,UNKNOWN,未知,饮食与烹饪.csv
+Q167389,蛋黄酱,Mayonnaise,饮食与烹饪,调味品与香料,MISMATCH,Liodesmus,,,UNKNOWN,未知,饮食与烹饪.csv
+Q161179,胡椒,Black pepper,饮食与烹饪,调味品与香料,MISMATCH,pigment,色料,,UNKNOWN,未知,饮食与烹饪.csv
+Q42614,香料,Spice,饮食与烹饪,调味品与香料,MISMATCH,Deuteronomy,申命記,Book of Deuteronomy,UNKNOWN,未知,饮食与烹饪.csv
+Q163435,咖喱,Curry,饮食与烹饪,调味品与香料,MISMATCH,Wartesaal zum kleinen Glück,,,UNKNOWN,未知,饮食与烹饪.csv
+Q1807353,花椒,Sichuan pepper,饮食与烹饪,调味品与香料,MISMATCH,Barroquismo (barroco),,Gongorism | Cultism | Gongorismo,UNKNOWN,未知,饮食与烹饪.csv
+Q2268425,八角,Star anise,饮食与烹饪,调味品与香料,MISMATCH,Sellentin,,,UNKNOWN,未知,饮食与烹饪.csv
+Q201083,肉桂,Cinnamon,饮食与烹饪,调味品与香料,MISMATCH,Ami Oreiller,,,NO,人类与身体,饮食与烹饪.csv
+Q2634374,大葱/葱,Scallion,饮食与烹饪,调味品与香料,INVALID,,,,UNKNOWN,未知,饮食与烹饪.csv
+Q28097,蒜/大蒜,Garlic,饮食与烹饪,调味品与香料,MISMATCH,1970-71 Cypriot Cup,1970年至1971年塞浦路斯杯,,UNKNOWN,未知,饮食与烹饪.csv
+Q291244,姜/生姜,Ginger,饮食与烹饪,调味品与香料,MISMATCH,Bellenglise,贝朗格利斯,,UNKNOWN,未知,饮食与烹饪.csv
+Q11468,饮用水,Drinking water,饮食与烹饪,常见饮料,MISMATCH,nanotechnology,纳米技术,nanotech | nanotechnology engineering,NO,科学、技术与工具,饮食与烹饪.csv
+Q60150,茶,Tea,饮食与烹饪,常见饮料,MISMATCH,Joseph Wirth,約瑟夫·魏爾斯,Karl Joseph Wirth,NO,人类与身体,饮食与烹饪.csv
+Q48301,绿茶,Green tea,饮食与烹饪,常见饮料,MISMATCH,Martin Heidegger,马丁·海德格尔,,NO,人类与身体,饮食与烹饪.csv
+Q208221,红茶,Black tea,饮食与烹饪,常见饮料,MISMATCH,sunbird,太阳鸟科,Nectariniidae | spiderhunter,NO,生物：动植物,饮食与烹饪.csv
+Q1363654,苹果汁,Apple juice,饮食与烹饪,常见饮料,MISMATCH,Erwin l'Ami,,,NO,人类与身体,饮食与烹饪.csv
+Q215707,橙汁,Orange juice,饮食与烹饪,常见饮料,MISMATCH,Toblerone,三角巧克力,,UNKNOWN,未知,饮食与烹饪.csv
+Q2804,葡萄酒/红酒,Wine,饮食与烹饪,常见饮料,MISMATCH,Ostbevern,东贝沃恩,,UNKNOWN,未知,饮食与烹饪.csv
+Q38988,香槟,Champagne,饮食与烹饪,常见饮料,MISMATCH,"Parish of the Holy Trinity, Repkach",,,UNKNOWN,未知,饮食与烹饪.csv
+Q147497,汽水/碳酸饮料,Soft drink,饮食与烹饪,常见饮料,MISMATCH,channel surfing,,,UNKNOWN,未知,饮食与烹饪.csv
+Q134061,可乐,Cola,饮食与烹饪,常见饮料,MISMATCH,Virgo,室女宮,♍,UNKNOWN,未知,饮食与烹饪.csv
+Q192305,矿泉水,Mineral water,饮食与烹饪,常见饮料,MISMATCH,Indo-Gangetic Plain,中央平原,Indo-Gangetic-Brahmaputra plain | Indus-Ganga-Brahmaputra Plain,UNKNOWN,未知,饮食与烹饪.csv
+Q46445,蛋糕,Cake,饮食与烹饪,甜品与烘焙,MISMATCH,Moriago della Battaglia,莫里亚戈-德拉巴塔利亚,,UNKNOWN,未知,饮食与烹饪.csv
+Q13276,冰淇淋,Ice cream,饮食与烹饪,甜品与烘焙,MISMATCH,cake,蛋糕,,UNKNOWN,未知,饮食与烹饪.csv
+Q55621,饼干,Cookie / Biscuit,饮食与烹饪,甜品与烘焙,MISMATCH,Géza Frid,,Geza Frid,NO,人类与身体,饮食与烹饪.csv
+Q180903,糖果,Candy,饮食与烹饪,甜品与烘焙,MISMATCH,Natsume Sōseki,夏目漱石,Sōseki | Kinnosuke Natsume | Natsume Kin'nosuke | Natsume Kinnosuke | Natsume Soseki | Natsume Souseki | Soseki Natsume | Souseki Natsume,NO,人类与身体,饮食与烹饪.csv
+Q2290469,果冻,Jelly,饮食与烹饪,甜品与烘焙,MISMATCH,sit and go,,sit & go | sit-and-go,UNKNOWN,未知,饮食与烹饪.csv
+Q106095,布丁,Pudding,饮食与烹饪,甜品与烘焙,MISMATCH,Walter Spannenkrebs,,,NO,人类与身体,饮食与烹饪.csv
+Q13317,馅饼/派,Pie,饮食与烹饪,甜品与烘焙,MISMATCH,yogurt,優格,yoghurt | zabadi | yaghurt,UNKNOWN,未知,饮食与烹饪.csv
+Q1334005,炒,Stir frying,饮食与烹饪,烹饪方式与餐具,MISMATCH,Elta,埃爾塔河,,NO,自然与地理,饮食与烹饪.csv
+Q193138,烤,Baking / Roasting,饮食与烹饪,烹饪方式与餐具,MISMATCH,Les Mars,莱马尔,,UNKNOWN,未知,饮食与烹饪.csv
+Q822521,炸,Deep frying,饮食与烹饪,烹饪方式与餐具,MISMATCH,Gornji Desinec,,,UNKNOWN,未知,饮食与烹饪.csv
+Q194858,煮,Boiling,饮食与烹饪,烹饪方式与餐具,MISMATCH,Jakub Florian Narzymski,,,NO,人类与身体,饮食与烹饪.csv
+Q417537,蒸,Steaming,饮食与烹饪,烹饪方式与餐具,INVALID,,,,UNKNOWN,未知,饮食与烹饪.csv
+Q1331006,煎,Pan frying,饮食与烹饪,烹饪方式与餐具,MISMATCH,Għajn Ħadid Tower,,Ghajn Hadid Tower,UNKNOWN,未知,饮食与烹饪.csv
+Q3977319,炖,Stewing,饮食与烹饪,烹饪方式与餐具,MISMATCH,Sisters Passionists of Saint Paul of the Cross,,C.P. | CP,UNKNOWN,未知,饮食与烹饪.csv
+Q5197022,切,Cutting,饮食与烹饪,烹饪方式与餐具,MISMATCH,Cutty-sark,,,UNKNOWN,未知,饮食与烹饪.csv
+Q863484,餐具,Tableware,饮食与烹饪,烹饪方式与餐具,MISMATCH,Am I Beautiful?,,,NO,文化、艺术与娱乐,饮食与烹饪.csv
+Q106510,碗,Bowl,饮食与烹饪,烹饪方式与餐具,MISMATCH,Klaus-Michael Kodalle,,,NO,人类与身体,饮食与烹饪.csv
+Q53629,盘子,Plate,饮食与烹饪,烹饪方式与餐具,MISMATCH,Kosmos 803,,,UNKNOWN,未知,饮食与烹饪.csv
+Q3417743,玻璃杯,Glass (drinkware),饮食与烹饪,烹饪方式与餐具,MISMATCH,Magpa,,,UNKNOWN,未知,饮食与烹饪.csv
+Q81683,叉子,Fork,饮食与烹饪,烹饪方式与餐具,MISMATCH,varnish,清漆,varnishes & finishes,UNKNOWN,未知,饮食与烹饪.csv
+Q20029,餐刀,Table knife,饮食与烹饪,烹饪方式与餐具,MISMATCH,capellini,Capellini,,UNKNOWN,未知,饮食与烹饪.csv
+Q1550170,平底锅,Frying pan,饮食与烹饪,烹饪方式与餐具,MISMATCH,Eriobotrya,枇杷属,,NO,生物：动植物,饮食与烹饪.csv
+Q2412852,锅/炖锅,Pot,饮食与烹饪,烹饪方式与餐具,MISMATCH,Minarets,,The Minarets,UNKNOWN,未知,饮食与烹饪.csv
+Q211604,砧板/案板,Cutting board,饮食与烹饪,烹饪方式与餐具,MISMATCH,Montparnasse,蒙帕納斯,Quartier du Montparnasse,UNKNOWN,未知,饮食与烹饪.csv
+Q240165,水壶,Kettle,饮食与烹饪,烹饪方式与餐具,MISMATCH,Saint Joseph church in Wrocław,,,UNKNOWN,未知,饮食与烹饪.csv
+Q130918,花生,Peanut,饮食与烹饪,坚果与谷物,MISMATCH,Dahlia,大丽花属,,NO,生物：动植物,饮食与烹饪.csv
+Q504240,核桃,Walnut,饮食与烹饪,坚果与谷物,INVALID,,,,UNKNOWN,未知,饮食与烹饪.csv
+Q16027877,杏仁,Almond,饮食与烹饪,坚果与谷物,MISMATCH,Veroljub Arsić,,,NO,人类与身体,饮食与烹饪.csv
+Q34007,腰果,Cashew,饮食与烹饪,坚果与谷物,OK,Cashew,腰果,cashew tree,NO,生物：动植物,饮食与烹饪.csv
+Q1513214,葵花籽/瓜子,Sunflower seed,饮食与烹饪,坚果与谷物,MISMATCH,Jennersdorf Judicial District,,,UNKNOWN,未知,饮食与烹饪.csv
+Q2742918,芝麻,Sesame,饮食与烹饪,坚果与谷物,INVALID,,,,UNKNOWN,未知,饮食与烹饪.csv
+Q12104,燕麦,Oat,饮食与烹饪,坚果与谷物,OK,Avena sativa,燕麦,oats | common oat,NO,生物：动植物,饮食与烹饪.csv
+Q11150,小麦,Wheat,饮食与烹饪,坚果与谷物,MISMATCH,languages of the European Union,歐洲聯盟語言,EU languages,UNKNOWN,未知,饮食与烹饪.csv
+Q11575,玉米,Corn / Maize,饮食与烹饪,坚果与谷物,OK,maize,玉米,corn | corn plant | maize plant | Zea mays,NO,生物：动植物,饮食与烹饪.csv
+Q10998,土豆/马铃薯,Potato,饮食与烹饪,蔬果与食材拓展,OK,potato,马铃薯,spud | tater | tattie | potato plant | Solanum tuberosum,NO,生物：动植物,饮食与烹饪.csv
+Q10924,红薯/地瓜,Sweet potato,饮食与烹饪,蔬果与食材拓展,MISMATCH,Orvieto Cathedral,奥尔维耶托主教座堂,,UNKNOWN,未知,饮食与烹饪.csv
+Q2436814,洋葱,Onion,饮食与烹饪,蔬果与食材拓展,MISMATCH,Microdinodes zambesinus,,,NO,生物：动植物,饮食与烹饪.csv
+Q81464,菠菜,Spinach,饮食与烹饪,蔬果与食材拓展,OK,Spinacia oleracea,菠菜,spinach | spinach plant,NO,生物：动植物,饮食与烹饪.csv
+Q47722,西兰花,Broccoli,饮食与烹饪,蔬果与食材拓展,OK,broccoli,西蘭花,Broccoli | Brassica oleracea italica | Brassica oleracea var. italica,NO,生物：动植物,饮食与烹饪.csv
+Q263886,芹菜,Celery,饮食与烹饪,蔬果与食材拓展,MISMATCH,Natalie Cook,纳塔丽·库克,Natalie Louise Cook,NO,人类与身体,饮食与烹饪.csv
+Q81,胡萝卜,Carrot,饮食与烹饪,蔬果与食材拓展,OK,carrot,胡萝卜,carrot taproot | domesticated carrot,NO,生物：动植物,饮食与烹饪.csv
+Q2328228,黄瓜,Cucumber,饮食与烹饪,蔬果与食材拓展,MISMATCH,Nessa,妮莎,,UNKNOWN,未知,饮食与烹饪.csv
+Q1290356,草莓,Strawberry,饮食与烹饪,蔬果与食材拓展,MISMATCH,Mont Thabor,塔博爾山 (塞爾斯山),,NO,自然与地理,饮食与烹饪.csv
+Q4161730,芒果,Mango,饮食与烹饪,蔬果与食材拓展,MISMATCH,Novoihorivka,,Dimitrove,UNKNOWN,未知,饮食与烹饪.csv
+Q14594,菠萝,Pineapple,饮食与烹饪,蔬果与食材拓展,MISMATCH,Fischbach,菲施巴赫,Fischbach LU,UNKNOWN,未知,饮食与烹饪.csv
+Q131753,椰子,Coconut,饮食与烹饪,蔬果与食材拓展,MISMATCH,Nipponosaurus,日本龍屬,,UNKNOWN,未知,饮食与烹饪.csv
+Q500,柠檬,Lemon,饮食与烹饪,蔬果与食材拓展,OK,Citrus × limon,柠檬,lemon | Citrus ×limon | Citrus limon | Citrus x limon | Lemon tree,NO,生物：动植物,饮食与烹饪.csv
+Q175134,西瓜,Watermelon,饮食与烹饪,蔬果与食材拓展,MISMATCH,Piast Canal,,Piastowski Kanał,UNKNOWN,未知,饮食与烹饪.csv
+Q9482,沙拉,Salad,饮食与烹饪,特色餐点与零食,MISMATCH,squirrel,松鼠科,sciurids | squirrels | Sciuridae | squirrel family,NO,生物：动植物,饮食与烹饪.csv
+Q3266205,煎饼/薄饼,Pancake,饮食与烹饪,特色餐点与零食,MISMATCH,Ludovicus Timon de Kempenaer,,,NO,人类与身体,饮食与烹饪.csv
+Q284988,烧烤/烤肉,Barbecue,饮食与烹饪,特色餐点与零食,MISMATCH,Vaulx,沃村,,UNKNOWN,未知,饮食与烹饪.csv
+Q1195618,火锅,Hot pot,饮食与烹饪,特色餐点与零食,INVALID,,,,UNKNOWN,未知,饮食与烹饪.csv
+Q13337,酸奶,Yogurt,饮食与烹饪,特色餐点与零食,MISMATCH,Beta Herculis,天市右垣一,27 Herculis | HD 148856 | Kornephoros | The Consists of : Hezhong region in the Heavenly Market | 27 Her | HIC 80816 | HIP 80816 | HR 6148 | NSV 7778 | ROT 2353 | β Her | β Herculis,NO,自然与地理,饮食与烹饪.csv
+Q134763,口香糖,Chewing gum,饮食与烹饪,特色餐点与零食,MISMATCH,Caenagnathasia,亞洲近頜龍屬,,UNKNOWN,未知,饮食与烹饪.csv
+Q165111,爆米花,Popcorn,饮食与烹饪,特色餐点与零食,INVALID,,,,UNKNOWN,未知,饮食与烹饪.csv
+Q11554556,吐司/烤面包,Toast,饮食与烹饪,特色餐点与零食,MISMATCH,Numata interchange,沼田交流道,,UNKNOWN,未知,饮食与烹饪.csv
+Q330104,果酱,Jam,饮食与烹饪,特色餐点与零食,MISMATCH,procrastination,延宕,putting off | procrastinate,UNKNOWN,未知,饮食与烹饪.csv
+Q147570,花生酱,Peanut butter,饮食与烹饪,特色餐点与零食,MISMATCH,Opuntia megasperma,,,NO,生物：动植物,饮食与烹饪.csv
+Q165192,辣椒,Chili pepper,饮食与烹饪,调味料与香草,MISMATCH,Swedes,瑞典人,Swedish people | Swedish,UNKNOWN,未知,饮食与烹饪.csv
+Q45983,香菜,Coriander / Cilantro,饮食与烹饪,调味料与香草,INVALID,,,,UNKNOWN,未知,饮食与烹饪.csv
+Q468812,薄荷,Mint,饮食与烹饪,调味料与香草,MISMATCH,Giuliana De Sio,朱莉娅娜·德·西约,,NO,人类与身体,饮食与烹饪.csv
+Q132204,香草,Vanilla,饮食与烹饪,调味料与香草,MISMATCH,Ilona Mitrecey,,,NO,人类与身体,饮食与烹饪.csv
+Q132624,孜然,Cumin,饮食与烹饪,调味料与香草,OK,Cuminum cyminum,孜然,cumin | cheese cumin | cumin plant | Roman caraway | Roman cumin | spice caraway | spice cumin,NO,生物：动植物,饮食与烹饪.csv
+Q2050964,食谱/菜谱,Recipe,饮食与烹饪,餐饮与厨房用品,MISMATCH,Coloncus,,,NO,生物：动植物,饮食与烹饪.csv
+Q200249,菜单,Menu,饮食与烹饪,餐饮与厨房用品,INVALID,,,,UNKNOWN,未知,饮食与烹饪.csv
+Q584144,开胃菜/前菜,Appetizer,饮食与烹饪,餐饮与厨房用品,MISMATCH,antituberculous drug,,antitubercular agent | Antitubercular Agents | antitubercular drug | Antitubercular Drugs | antituberculosis drug | antituberculous agent | Tuberculostatic Agents,UNKNOWN,未知,饮食与烹饪.csv
+Q3233860,主菜,Main course,饮食与烹饪,餐饮与厨房用品,MISMATCH,Les Mines,,,UNKNOWN,未知,饮食与烹饪.csv
+Q82627,小费,Tip / Gratuity,饮食与烹饪,餐饮与厨房用品,MISMATCH,IAR-93 Vultur,,Vultur | Avioane Craiova IAR-93 Vultur,UNKNOWN,未知,饮食与烹饪.csv
+Q104116,吸管,Drinking straw,饮食与烹饪,餐饮与厨房用品,MISMATCH,hydroxyl,羟基,-OH | HO- | hydroxy group | hydroxyl group | ROH,UNKNOWN,未知,饮食与烹饪.csv
+Q1060935,餐巾纸/餐巾,Napkin,饮食与烹饪,餐饮与厨房用品,MISMATCH,The Eight Strokes of the Clock,八大奇案,,UNKNOWN,未知,饮食与烹饪.csv

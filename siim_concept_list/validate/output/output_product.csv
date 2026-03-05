@@ -1,0 +1,764 @@
+﻿Wikidata_ID,中文概念,英文概念,分类,子分类,wikidata_zh_label,wikidata_en_label
+Q37017,脸/面部,Face,人类与身体,身体外部部位,臉,face
+Q7363,鼻子,Nose,人类与身体,身体外部部位,鼻,nose
+Q43748,眉毛,Eyebrow,人类与身体,身体外部部位,眉毛,eyebrow
+Q16363,肩膀,Shoulder,人类与身体,身体外部部位,肩,shoulder
+Q33767,手,Hand,人类与身体,身体外部部位,手,hand
+Q15807,脚,Foot,人类与身体,身体外部部位,脚,foot
+Q7365,肌肉,Muscle,人类与身体,身体外部部位,肌肉,muscle
+Q1073,大脑,Brain,人类与身体,内部器官与骨骼,脑,brain
+Q9368,肝脏,Liver,人类与身体,内部器官与骨骼,肝臟,liver
+Q9377,肾脏,Kidney,人类与身体,内部器官与骨骼,腎,kidney
+Q9639,肠,Intestine,人类与身体,内部器官与骨骼,腸臟,intestine
+Q265868,骨头/骨骼,Bone,人类与身体,内部器官与骨骼,骨骼,bone
+Q9644,关节,Joint,人类与身体,内部器官与骨骼,关节,joint
+Q7873,血液,Blood,人类与身体,内部器官与骨骼,血液,blood
+Q7868,细胞,Cell,人类与身体,内部器官与骨骼,细胞,cell
+Q9530,呼吸,Breathing,人类与身体,生理现象与状态,呼吸,breathing
+Q11978,消化,Digestion,人类与身体,生理现象与状态,消化作用,digestion
+Q11995,怀孕,Pregnancy,人类与身体,生理现象与状态,妊娠,human pregnancy
+Q4,死亡,Death,人类与身体,生理现象与状态,死亡,death
+Q12136,疾病/生病,Disease,人类与身体,生理现象与状态,疾病,disease
+Q81938,疼痛,Pain,人类与身体,生理现象与状态,疼痛,pain
+Q12125,感冒,Common cold,人类与身体,生理现象与状态,普通感冒,common cold
+Q16917,医院,Hospital,人类与身体,医疗与健康,醫院,hospital
+Q27349,牙医,Dentist,人类与身体,医疗与健康,牙醫,dentist
+Q181600,病人/患者,Patient,人类与身体,医疗与健康,患者,patient
+Q12140,药/药物,Medicine / Drug,人类与身体,医疗与健康,医疗药物,medication
+Q40821,手术,Surgery,人类与身体,医疗与健康,外科學,surgery
+Q134808,疫苗,Vaccine,人类与身体,医疗与健康,疫苗,vaccine
+Q12187,抗生素,Antibiotic,人类与身体,医疗与健康,抗菌药,antibiotic
+Q808,病毒,Virus,人类与身体,医疗与健康,病毒,virus
+Q10876,细菌,Bacteria,人类与身体,医疗与健康,细菌域,bacteria
+Q265868,骨骼/骨头,Bone,人类与身体,细分人体器官与组织,骨骼,bone
+Q7365,肌肉,Muscle,人类与身体,细分人体器官与组织,肌肉,muscle
+Q9620,神经,Nerve,人类与身体,细分人体器官与组织,神经,nerve
+Q9368,肝脏,Liver,人类与身体,细分人体器官与组织,肝臟,liver
+Q9639,肠道/肠,Intestine,人类与身体,细分人体器官与组织,腸臟,intestine
+Q9644,关节,Joint,人类与身体,细分人体器官与组织,关节,joint
+Q7868,细胞,Cell,人类与身体,细分人体器官与组织,细胞,cell
+Q7430,基因/DNA,DNA,人类与身体,细分人体器官与组织,脱氧核糖核酸,deoxyribonucleic acid
+Q35805,咳嗽,Cough,人类与身体,常见症状与疾病,咳嗽,cough
+Q81938,疼痛,Pain,人类与身体,常见症状与疾病,疼痛,pain
+Q12125,感冒/伤风,Common cold,人类与身体,常见症状与疾病,普通感冒,common cold
+Q2840,流感,Influenza,人类与身体,常见症状与疾病,流行性感冒,influenza
+Q12078,癌症,Cancer,人类与身体,常见症状与疾病,癌症,cancer
+Q808,病毒,Virus,人类与身体,医疗用品与治疗,病毒,virus
+Q10876,细菌,Bacteria,人类与身体,医疗用品与治疗,细菌域,bacteria
+Q134808,疫苗,Vaccine,人类与身体,医疗用品与治疗,疫苗,vaccine
+Q273318,注射器/针筒,Syringe,人类与身体,医疗用品与治疗,注射器,syringe
+Q191931,轮椅,Wheelchair,人类与身体,医疗用品与治疗,轮椅,wheelchair
+Q82642,血压,Blood pressure,人类与身体,医疗用品与治疗,血壓,blood pressure
+Q1368,钱/金钱,Money,商业、经济与工作,货币与金融,貨幣,money
+Q41207,硬币,Coin,商业、经济与工作,货币与金融,硬幣,coin
+Q160151,价格,Price,商业、经济与工作,货币与金融,价格,price
+Q161380,信用卡,Credit card,商业、经济与工作,货币与金融,信用卡,credit card
+Q783794,公司/企业,Company,商业、经济与工作,公司与工作环境,公司,company
+Q852835,顾客/客户,Customer,商业、经济与工作,公司与工作环境,顧客,customer
+Q2761147,会议,Meeting,商业、经济与工作,公司与工作环境,會議,meeting
+Q28640,职业/工作,Profession / Job,商业、经济与工作,公司与工作环境,專業,profession
+Q4830453,商业/生意,Business,商业、经济与工作,产业与商业活动,企業,business
+Q8148,工业,Industry,商业、经济与工作,产业与商业活动,工业,industrial sector
+Q11451,农业,Agriculture,商业、经济与工作,产业与商业活动,农业,agriculture
+Q2424752,产品,Product,商业、经济与工作,产业与商业活动,產品,product
+Q7406919,服务,Service,商业、经济与工作,产业与商业活动,服務,service
+Q431289,品牌,Brand,商业、经济与工作,产业与商业活动,品牌,brand
+Q39809,市场营销,Marketing,商业、经济与工作,产业与商业活动,市场营销,marketing
+Q37038,广告,Advertising,商业、经济与工作,产业与商业活动,廣告,advertising
+Q8137,资本,Capital,商业、经济与工作,进阶金融与经济,资本,capital
+Q41263,预算,Budget,商业、经济与工作,进阶金融与经济,預算,budget
+Q484876,首席执行官/CEO,Chief executive officer,商业、经济与工作,工作发展与职场,首席执行官,chief executive officer
+Q131524,创业/企业家精神,Entrepreneurship,商业、经济与工作,工作发展与职场,企业家,entrepreneur
+Q11471,时间,Time,基础动作与抽象概念,时间与日期,时间,time
+Q11574,秒,Second,基础动作与抽象概念,时间与日期,秒,second
+Q7727,分钟,Minute,基础动作与抽象概念,时间与日期,分钟,minute
+Q25235,小时,Hour,基础动作与抽象概念,时间与日期,小时,hour
+Q573,天/日,Day,基础动作与抽象概念,时间与日期,日,day
+Q5151,月/月份,Month,基础动作与抽象概念,时间与日期,月,month
+Q577,年,Year,基础动作与抽象概念,时间与日期,年,year
+Q39911,十年/年代,Decade,基础动作与抽象概念,时间与日期,年代,decade
+Q578,世纪,Century,基础动作与抽象概念,时间与日期,世纪,century
+Q575,夜晚/晚上,Night,基础动作与抽象概念,时间与日期,夜,night
+Q36402,午夜/半夜,Midnight,基础动作与抽象概念,时间与日期,子夜,midnight
+Q105,星期一,Monday,基础动作与抽象概念,时间与日期,星期一,Monday
+Q127,星期二,Tuesday,基础动作与抽象概念,时间与日期,星期二,Tuesday
+Q128,星期三,Wednesday,基础动作与抽象概念,时间与日期,星期三,Wednesday
+Q129,星期四,Thursday,基础动作与抽象概念,时间与日期,星期四,Thursday
+Q130,星期五,Friday,基础动作与抽象概念,时间与日期,星期五,Friday
+Q131,星期六,Saturday,基础动作与抽象概念,时间与日期,星期六,Saturday
+Q132,星期日,Sunday,基础动作与抽象概念,时间与日期,星期日,Sunday
+Q108,一月,January,基础动作与抽象概念,时间与日期,1月,January
+Q109,二月,February,基础动作与抽象概念,时间与日期,2月,February
+Q110,三月,March,基础动作与抽象概念,时间与日期,3月,March
+Q118,四月,April,基础动作与抽象概念,时间与日期,4月,April
+Q119,五月,May,基础动作与抽象概念,时间与日期,5月,May
+Q120,六月,June,基础动作与抽象概念,时间与日期,6月,June
+Q121,七月,July,基础动作与抽象概念,时间与日期,7月,July
+Q122,八月,August,基础动作与抽象概念,时间与日期,8月,August
+Q123,九月,September,基础动作与抽象概念,时间与日期,9月,September
+Q124,十月,October,基础动作与抽象概念,时间与日期,10月,October
+Q125,十一月,November,基础动作与抽象概念,时间与日期,11月,November
+Q126,十二月,December,基础动作与抽象概念,时间与日期,12月,December
+Q1312,春天,Spring,基础动作与抽象概念,时间与日期,春季,spring
+Q1313,夏天,Summer,基础动作与抽象概念,时间与日期,夏季,summer
+Q1314,秋天,Autumn,基础动作与抽象概念,时间与日期,秋季,autumn
+Q205892,日期,Date,基础动作与抽象概念,时间与日期,日期,calendar date
+Q2221906,位置,Location,基础动作与抽象概念,空间与位置,地理位置,geographic location
+Q126017,距离,Distance,基础动作与抽象概念,空间与位置,距离,distance
+Q160289,听/听觉,Hearing / Listening,基础动作与抽象概念,高频物理动作,听觉,hearing
+Q1541064,闻/嗅觉,Olfaction / Smelling,基础动作与抽象概念,高频物理动作,嗅觉,sense of smell
+Q1150958,玩耍/玩,Playing,基础动作与抽象概念,高频物理动作,玩耍,playing
+Q199657,阅读/读,Reading,基础动作与抽象概念,高频物理动作,閱讀,reading
+Q1148747,支付/付款,Payment / Paying,基础动作与抽象概念,高频物理动作,支付,payment
+Q3,生活/生存,Living / Life,基础动作与抽象概念,高频物理动作,生命,life
+Q316,爱/喜爱,Love / Loving,基础动作与抽象概念,高频认知与心理状态,愛,love
+Q160232,恨/憎恨,Hate / Hating,基础动作与抽象概念,高频认知与心理状态,仇恨,hatred
+Q9081,知识/知道,Knowledge / Knowing,基础动作与抽象概念,高频认知与心理状态,知識,knowledge
+Q492,记忆/记得,Memory / Remembering,基础动作与抽象概念,高频认知与心理状态,記憶,memory
+Q10294,穷/贫穷,Poor,基础动作与抽象概念,高频属性与状态,貧窮,poverty
+Q12174,胖/肥胖,Fat,基础动作与抽象概念,高频属性与状态,肥胖症,obesity
+Q488085,善良/好心,Kind / Kindness,基础动作与抽象概念,性格与心理特征,仁慈,kindness
+Q188739,羡慕,Envious / Envy,基础动作与抽象概念,进阶情绪与感受,羨慕,envy
+Q349,运动/体育,Sport,文化、艺术与娱乐,常见运动项目,体育,sport
+Q2736,足球,Association football / Soccer,文化、艺术与娱乐,常见运动项目,足球,association football
+Q5372,篮球,Basketball,文化、艺术与娱乐,常见运动项目,篮球,basketball
+Q1734,排球,Volleyball,文化、艺术与娱乐,常见运动项目,排球,volleyball
+Q847,网球,Tennis,文化、艺术与娱乐,常见运动项目,网球,tennis
+Q7291,羽毛球,Badminton,文化、艺术与娱乐,常见运动项目,羽毛球,badminton
+Q3930,乒乓球,Table tennis,文化、艺术与娱乐,常见运动项目,乒乓球,table tennis
+Q5369,棒球,Baseball,文化、艺术与娱乐,常见运动项目,棒球,baseball
+Q5377,高尔夫球,Golf,文化、艺术与娱乐,常见运动项目,高爾夫球,golf
+Q105674,跑步,Running,文化、艺术与娱乐,常见运动项目,跑步,running
+Q11417,武术,Martial arts,文化、艺术与娱乐,常见运动项目,武術,martial art
+Q9350,瑜伽,Yoga,文化、艺术与娱乐,常见运动项目,瑜伽,yoga
+Q542,田径,Athletics,文化、艺术与娱乐,常见运动项目,田径,athletics
+Q735,艺术,Art,文化、艺术与娱乐,乐器与艺术形式,藝術,art
+Q638,音乐,Music,文化、艺术与娱乐,乐器与艺术形式,音樂,music
+Q11629,绘画,Painting,文化、艺术与娱乐,乐器与艺术形式,绘画,art of painting
+Q11639,舞蹈,Dance,文化、艺术与娱乐,乐器与艺术形式,舞蹈,dance
+Q11634,雕塑,Sculpture,文化、艺术与娱乐,乐器与艺术形式,雕塑藝術,art of sculpture
+Q12271,建筑艺术,Architecture,文化、艺术与娱乐,乐器与艺术形式,建筑学,architecture
+Q8242,文学,Literature,文化、艺术与娱乐,乐器与艺术形式,文學,literature
+Q482,诗歌,Poetry,文化、艺术与娱乐,乐器与艺术形式,詩歌,poetry
+Q34379,乐器,Musical instrument,文化、艺术与娱乐,乐器与艺术形式,乐器,musical instrument
+Q5994,钢琴,Piano,文化、艺术与娱乐,乐器与艺术形式,钢琴,piano
+Q6607,吉他,Guitar,文化、艺术与娱乐,乐器与艺术形式,吉他,guitar
+Q8355,小提琴,Violin,文化、艺术与娱乐,乐器与艺术形式,小提琴,violin
+Q11404,鼓,Drum,文化、艺术与娱乐,乐器与艺术形式,鼓,drum
+Q11405,长笛,Flute,文化、艺术与娱乐,乐器与艺术形式,笛,flute
+Q8338,小号,Trumpet,文化、艺术与娱乐,乐器与艺术形式,小號,trumpet
+Q27939,唱歌/声乐,Singing,文化、艺术与娱乐,乐器与艺术形式,歌唱,singing
+Q2088357,乐队,Musical band,文化、艺术与娱乐,乐器与艺术形式,音樂團體,musical ensemble
+Q11635,戏剧,Theatre,文化、艺术与娱乐,乐器与艺术形式,劇場藝術,theatre art
+Q11633,摄影,Photography,文化、艺术与娱乐,乐器与艺术形式,攝影,photography
+Q11424,电影,Movie / Film,文化、艺术与娱乐,娱乐与休闲活动,電影,film
+Q15416,电视节目,Television program,文化、艺术与娱乐,娱乐与休闲活动,電視節目,television program
+Q872,广播,Radio,文化、艺术与娱乐,娱乐与休闲活动,無線電,radio
+Q1193236,新闻,News,文化、艺术与娱乐,娱乐与休闲活动,新聞媒體,news media
+Q11032,报纸,Newspaper,文化、艺术与娱乐,娱乐与休闲活动,報紙,newspaper
+Q41298,杂志,Magazine,文化、艺术与娱乐,娱乐与休闲活动,杂志,magazine
+Q571,书/书籍,Book,文化、艺术与娱乐,娱乐与休闲活动,图书,book
+Q8261,小说,Novel,文化、艺术与娱乐,娱乐与休闲活动,長篇小說,novel
+Q699,童话,Fairy tale,文化、艺术与娱乐,娱乐与休闲活动,童話,fairy tale
+Q9134,神话,Mythology,文化、艺术与娱乐,娱乐与休闲活动,神話學,mythology
+Q1004,漫画,Comic,文化、艺术与娱乐,娱乐与休闲活动,漫画,comics
+Q11425,动画,Animation,文化、艺术与娱乐,娱乐与休闲活动,動畫,animation
+Q131138,笑话,Joke,文化、艺术与娱乐,娱乐与休闲活动,joke,joke
+Q61509,旅游/旅行,Travel,文化、艺术与娱乐,娱乐与休闲活动,旅行,travel
+Q14373,钓鱼,Fishing,文化、艺术与娱乐,娱乐与休闲活动,捕鱼,fishing
+Q124946,园艺,Gardening,文化、艺术与娱乐,娱乐与休闲活动,园艺,gardening
+Q11642,陶艺,Pottery,文化、艺术与娱乐,娱乐与休闲活动,陶器製作,pottery
+Q208165,收藏,Collecting,文化、艺术与娱乐,娱乐与休闲活动,收藏,collecting
+Q464980,展览,Exhibition,文化、艺术与娱乐,娱乐与休闲活动,展覽,exhibition
+Q194195,游乐园,Amusement park,文化、艺术与娱乐,娱乐与休闲活动,游乐园,amusement park
+Q204832,过山车,Roller coaster,文化、艺术与娱乐,娱乐与休闲活动,雲霄飛車,roller coaster
+Q132241,节日,Festival,文化、艺术与娱乐,日常社交与节日,节日,festival
+Q47223,生日,Birthday,文化、艺术与娱乐,日常社交与节日,生日,birthday
+Q49836,婚礼,Wedding,文化、艺术与娱乐,日常社交与节日,婚禮,wedding
+Q19809,圣诞节,Christmas,文化、艺术与娱乐,日常社交与节日,聖誕節,Christmas
+Q21196,复活节,Easter,文化、艺术与娱乐,日常社交与节日,復活節,Easter
+Q11410,游戏,Game,文化、艺术与娱乐,游戏与玩具,遊戲,game
+Q7889,电子游戏,Video game,文化、艺术与娱乐,游戏与玩具,電子遊戲,video game
+Q131436,桌游/棋盘游戏,Board game,文化、艺术与娱乐,游戏与玩具,圖版遊戲,board game
+Q718,国际象棋,Chess,文化、艺术与娱乐,游戏与玩具,國際象棋,chess
+Q11422,玩具,Toy,文化、艺术与娱乐,游戏与玩具,玩具,toy
+Q168658,洋娃娃/布娃娃,Doll,文化、艺术与娱乐,游戏与玩具,玩偶,doll
+Q42861,风筝,Kite,文化、艺术与娱乐,游戏与玩具,风筝,kite
+Q11416,赌博,Gambling,文化、艺术与娱乐,游戏与玩具,赌博,gambling
+Q189409,彩票,Lottery,文化、艺术与娱乐,游戏与玩具,彩票,lottery
+Q131186,合唱团,Choir,文化、艺术与娱乐,音乐艺术拓展,合唱團,choir
+Q187947,乐谱,Sheet music,文化、艺术与娱乐,音乐艺术拓展,樂譜,sheet music
+Q3947,房屋/房子,House,日常生活与居住,房屋结构与房间,住宅,house
+Q475018,客厅,Living room,日常生活与居住,房屋结构与房间,客廳,living room
+Q193837,卧室,Bedroom,日常生活与居住,房屋结构与房间,卧室,bedroom
+Q43164,厨房,Kitchen,日常生活与居住,房屋结构与房间,廚房,kitchen
+Q170552,阳台,Balcony,日常生活与居住,房屋结构与房间,露臺,balcony
+Q36794,门,Door,日常生活与居住,房屋结构与房间,門,door
+Q35473,窗户,Window,日常生活与居住,房屋结构与房间,窗,window
+Q12511,楼梯,Stairs,日常生活与居住,房屋结构与房间,楼梯,stairs
+Q1107656,花园/院子,Garden,日常生活与居住,房屋结构与房间,园林,garden
+Q228039,锁,Lock,日常生活与居住,房屋结构与房间,锁,lock
+Q14745,家具,Furniture,日常生活与居住,常见家具,家具,furniture
+Q14748,桌子,Table,日常生活与居住,常见家具,桌子,table
+Q15026,椅子,Chair,日常生活与居住,常见家具,椅,chair
+Q106106,衣柜,Wardrobe / Closet,日常生活与居住,常见家具,橱柜,wardrobe
+Q1138737,灯,Lamp / Lighting,日常生活与居住,常见家具,灯,lamp
+Q212920,家用电器,Home appliance,日常生活与居住,家用电器,家用电器,home appliance
+Q8075,电视机,Television,日常生活与居住,家用电器,電視機,television set
+Q124441,洗衣机,Washing machine,日常生活与居住,家用电器,洗衣機,washing machine
+Q101674,吸尘器,Vacuum cleaner,日常生活与居住,家用电器,吸塵機,vacuum cleaner
+Q134205,牙刷,Toothbrush,日常生活与居住,洗漱与清洁用品,牙刷,toothbrush
+Q131696,毛巾,Towel,日常生活与居住,洗漱与清洁用品,毛巾,towel
+Q34396,肥皂/香皂,Soap,日常生活与居住,洗漱与清洁用品,肥皂,soap
+Q14674,铅笔,Pencil,日常生活与居住,办公与文具用品,鉛筆,pencil
+Q171888,橡皮擦,Eraser,日常生活与居住,办公与文具用品,橡皮擦,eraser
+Q43013,笔记本,Notebook,日常生活与居住,办公与文具用品,筆記本,notebook
+Q133492,信,Letter,日常生活与居住,办公与文具用品,書信,letter
+Q37930,邮票,Postage stamp,日常生活与居住,办公与文具用品,邮票,postage stamp
+Q12132,日历,Calendar,日常生活与居住,办公与文具用品,历法,calendar system
+Q244490,阁楼,Attic,日常生活与居住,房屋结构与房间,阁楼,attic
+Q191851,花瓶,Vase,日常生活与居住,常见家具,花瓶,vase
+Q185091,遥控器,Remote control,日常生活与居住,家用电器,遙控,remote control
+Q5320,开关,Switch,日常生活与居住,家用电器,開關,electrical switch
+Q14890,烤面包机,Toaster,日常生活与居住,家用电器,烤面包机,toaster
+Q168639,梯子,Ladder,日常生活与居住,家居与五金日用品,梯子,ladder
+Q127418,墨水,Ink,日常生活与居住,办公与文具用品,墨水,ink
+Q11460,衣服/服装,Clothing,服饰与穿戴,基础衣物,服装,clothing
+Q131151,T恤,T-shirt,服饰与穿戴,基础衣物,丁恤,t-shirt
+Q39908,裤子,Trousers / Pants,服饰与穿戴,基础衣物,褲,trousers
+Q83363,牛仔裤,Jeans,服饰与穿戴,基础衣物,牛仔裤,jeans
+Q223269,短裤,Shorts,服饰与穿戴,基础衣物,短裤,shorts
+Q200539,连衣裙,Dress,服饰与穿戴,基础衣物,连衣裙,dress
+Q849964,夹克,Jacket,服饰与穿戴,基础衣物,夾克,jacket
+Q13716,胸罩,Bra,服饰与穿戴,基础衣物,胸罩,bra
+Q190868,靴子,Boot,服饰与穿戴,鞋帽与配饰,靴,boot
+Q43663,袜子,Sock,服饰与穿戴,鞋帽与配饰,短襪,sock
+Q80151,帽子,Hat,服饰与穿戴,鞋帽与配饰,帽子,hat
+Q169031,手套,Glove,服饰与穿戴,鞋帽与配饰,手套,glove
+Q201664,手镯/手链,Bracelet,服饰与穿戴,鞋帽与配饰,手镯,bracelet
+Q131746,香水,Perfume,服饰与穿戴,美妆与进阶配饰,香水,perfume
+Q11457,棉/棉花,Cotton,服饰与穿戴,面料与材质,棉花,cotton
+Q37681,丝绸/真丝,Silk,服饰与穿戴,面料与材质,丝绸,silk
+Q286,皮革/皮,Leather,服饰与穿戴,面料与材质,皮革,leather
+Q42329,羊毛,Wool,服饰与穿戴,面料与材质,羊毛,wool
+Q12684,时尚/流行,Fashion,服饰与穿戴,穿戴动作与状态,時尚,fashion
+Q315,语言,Language,沟通与信息媒体,语言与沟通细节,语言,language
+Q33384,方言,Dialect,沟通与信息媒体,语言与沟通细节,方言,dialect
+Q8091,语法,Grammar,沟通与信息媒体,语言与沟通细节,语法,grammar
+Q80071,符号,Symbol,沟通与信息媒体,语言与沟通细节,符號,symbol
+Q179875,辩论,Debate,沟通与信息媒体,语言与沟通细节,辯論,debate
+Q20899,播客,Podcast,沟通与信息媒体,现代媒体与网络交互,播客,podcast
+Q34508,视频/录像,Video,沟通与信息媒体,现代媒体与网络交互,视频,video recording
+Q170519,虚拟现实/VR,Virtual reality,沟通与信息媒体,现代媒体与网络交互,虚拟现实,virtual reality
+Q254183,增强现实/AR,Augmented reality,沟通与信息媒体,现代媒体与网络交互,擴增實境,augmented reality
+Q144,狗,Dog,生物：动植物,常见哺乳动物,犬,dog
+Q146,猫,Cat,生物：动植物,常见哺乳动物,猫,cat
+Q830,牛,Cattle/Cow,生物：动植物,常见哺乳动物,牛,cattle
+Q7368,羊,Sheep,生物：动植物,常见哺乳动物,羊,sheep
+Q726,马,Horse,生物：动植物,常见哺乳动物,马,horse
+Q39275,老鼠,Mouse,生物：动植物,常见哺乳动物,小鼠属,Mus
+Q7378,大象,Elephant,生物：动植物,常见哺乳动物,象,elephant
+Q140,狮子,Lion,生物：动植物,常见哺乳动物,獅,lion
+Q19939,老虎,Tiger,生物：动植物,常见哺乳动物,虎,tiger
+Q1367,猴子,Monkey,生物：动植物,常见哺乳动物,猴,monkey
+Q9394,兔子,Rabbit,生物：动植物,常见哺乳动物,穴兔類,rabbit
+Q9482,松鼠,Squirrel,生物：动植物,常见哺乳动物,松鼠科,squirrel
+Q7375,骆驼,Camel,生物：动植物,常见哺乳动物,骆驼属,Camelus
+Q5113,鸟,Bird,生物：动植物,鸟类与昆虫等,鳥綱,bird
+Q780,鸡,Chicken,生物：动植物,鸟类与昆虫等,鸡,chicken
+Q3736439,鸭,Duck,生物：动植物,鸟类与昆虫等,鸭,duck
+Q10856,鸽子,Pigeon,生物：动植物,鸟类与昆虫等,鸠鸽科,Columbidae
+Q43365,乌鸦,Crow,生物：动植物,鸟类与昆虫等,鸦属,Corvus
+Q2092297,老鹰,Eagle,生物：动植物,鸟类与昆虫等,鵰,eagle
+Q244368,蜜蜂,Bee,生物：动植物,鸟类与昆虫等,小蜂虎,Little Bee-eater
+Q22671,甲虫,Beetle,生物：动植物,鸟类与昆虫等,鞘翅目,beetles
+Q10811,爬行动物,Reptile,生物：动植物,鸟类与昆虫等,爬行纲,Reptilia
+Q10908,两栖动物,Amphibian,生物：动植物,鸟类与昆虫等,两栖动物,Amphibia
+Q430,恐龙,Dinosaur,生物：动植物,鸟类与昆虫等,恐龙,dinosaur
+Q152,鱼,Fish,生物：动植物,海洋与水生生物,魚,fish
+Q7369,海豚,Dolphin,生物：动植物,海洋与水生生物,海豚,dolphin
+Q40802,螃蟹,Crab,生物：动植物,海洋与水生生物,短尾下目,Brachyura
+Q89,苹果,Apple,生物：动植物,常见水果与蔬菜,苹果,apple
+Q503,香蕉,Banana,生物：动植物,常见水果与蔬菜,香蕉,banana
+Q13191,橙子,Orange,生物：动植物,常见水果与蔬菜,橙,orange
+Q13189,桃子,Peach,生物：动植物,常见水果与蔬菜,桃,Prunus persica
+Q196,樱桃,Cherry,生物：动植物,常见水果与蔬菜,樱,cherry
+Q23501,西红柿/番茄,Tomato,生物：动植物,常见水果与蔬菜,番茄,tomato
+Q10998,土豆/马铃薯,Potato,生物：动植物,常见水果与蔬菜,马铃薯,potato
+Q23485,洋葱,Onion,生物：动植物,常见水果与蔬菜,洋蔥,Onion
+Q81,胡萝卜,Carrot,生物：动植物,常见水果与蔬菜,胡萝卜,carrot
+Q11575,玉米,Corn,生物：动植物,常见水果与蔬菜,玉米,maize
+Q23425,黄瓜,Cucumber,生物：动植物,常见水果与蔬菜,黄瓜,Cucumis sativus
+Q7540,茄子,Eggplant,生物：动植物,常见水果与蔬菜,茄,
+Q83093,蘑菇,Mushroom,生物：动植物,常见水果与蔬菜,蕈類,mushroom
+Q83193,生菜,Lettuce,生物：动植物,常见水果与蔬菜,萵苣,Lactuca sativa
+Q11006,大豆/黄豆,Soybean,生物：动植物,常见水果与蔬菜,大豆,soybean
+Q25237,豌豆,Pea,生物：动植物,常见水果与蔬菜,豌豆,Pisum sativum
+Q10884,树,Tree,生物：动植物,常见植物与花卉,树,tree
+Q506,花,Flower,生物：动植物,常见植物与花卉,花,flower
+Q12004,橡树,Oak,生物：动植物,常见植物与花卉,栎属,
+Q34687,玫瑰,Rose,生物：动植物,常见植物与花卉,蔷薇属,Rosa
+Q16528,荷花/莲花,Lotus,生物：动植物,常见植物与花卉,莲,Nelumbo nucifera
+Q25308,兰花,Orchid,生物：动植物,常见植物与花卉,兰科,Orchidaceae
+Q14560,仙人掌,Cactus,生物：动植物,常见植物与花卉,仙人掌科,Cactaceae
+Q79932,花粉,Pollen,生物：动植物,常见植物与花卉,花粉,pollen
+Q764,真菌,Fungus,生物：动植物,常见植物与花卉,真菌界,fungi
+Q184224,老鼠/大鼠,Rat,生物：动植物,常见哺乳动物,褐家鼠,brown rat
+Q18099,野牛,Bison,生物：动植物,常见哺乳动物,美洲野牛属,Bison
+Q81564,羊驼,Alpaca,生物：动植物,常见哺乳动物,羊驼,alpaca
+Q5090,水稻/稻米,Rice,生物：动植物,常见植物与花卉,稻,rice
+Q80005,蕨类植物,Fern,生物：动植物,常见植物与花卉,真蕨類,fern
+Q1367,猴子,Monkey,自然与地理,进阶动物,猴,monkey
+Q7378,大象,Elephant,自然与地理,进阶动物,象,elephant
+Q140,狮子,Lion,自然与地理,进阶动物,獅,lion
+Q19939,老虎,Tiger,自然与地理,进阶动物,虎,tiger
+Q8331,狐狸,Fox,自然与地理,进阶动物,狐,fox
+Q9394,兔子,Rabbit,自然与地理,进阶动物,穴兔類,rabbit
+Q23390,鹿,Deer,自然与地理,进阶动物,鹿科,Cervidae
+Q39275,老鼠,Mouse,自然与地理,进阶动物,小鼠属,Mus
+Q430,恐龙,Dinosaur,自然与地理,进阶动物,恐龙,dinosaur
+Q7372,鲨鱼,Shark,自然与地理,进阶动物,鲨总目,shark
+Q7369,海豚,Dolphin,自然与地理,进阶动物,海豚,dolphin
+Q1390,昆虫,Insect,自然与地理,进阶动物,昆蟲綱,insect
+Q193472,树干,Tree trunk,自然与地理,进阶植物,樹幹,trunk
+Q171497,向日葵,Sunflower,自然与地理,进阶植物,向日葵,common sunflower
+Q14560,仙人掌,Cactus,自然与地理,进阶植物,仙人掌科,Cactaceae
+Q515,城市,City,社会、城市与交通,城市设施与公共场所,城市,city
+Q3957,城镇,Town,社会、城市与交通,城市设施与公共场所,镇,town
+Q532,村庄,Village,社会、城市与交通,城市设施与公共场所,村,village
+Q3914,学校,School,社会、城市与交通,城市设施与公共场所,学校,school
+Q3918,大学,University,社会、城市与交通,城市设施与公共场所,大學,university
+Q7075,图书馆,Library,社会、城市与交通,城市设施与公共场所,圖書館,library
+Q33506,博物馆,Museum,社会、城市与交通,城市设施与公共场所,博物館,museum
+Q22687,银行,Bank,社会、城市与交通,城市设施与公共场所,銀行,bank
+Q180846,超市,Supermarket,社会、城市与交通,城市设施与公共场所,超級市場,supermarket
+Q132510,市场,Market,社会、城市与交通,城市设施与公共场所,街市,market
+Q213441,商店/店铺,Store / Shop,社会、城市与交通,城市设施与公共场所,商店,shop
+Q22698,公园,Park,社会、城市与交通,城市设施与公共场所,公園,park
+Q43501,动物园,Zoo,社会、城市与交通,城市设施与公共场所,動物園,zoo
+Q41253,电影院,Cinema / Movie theater,社会、城市与交通,城市设施与公共场所,電影院,movie theater
+Q24354,剧院,Theater,社会、城市与交通,城市设施与公共场所,劇場,theatre building
+Q11707,餐厅/饭店,Restaurant,社会、城市与交通,城市设施与公共场所,餐馆,restaurant
+Q30022,咖啡馆,Cafe,社会、城市与交通,城市设施与公共场所,咖啡店,café
+Q27686,酒店/旅馆,Hotel,社会、城市与交通,城市设施与公共场所,飯店,hotel
+Q16970,教堂,Church,社会、城市与交通,城市设施与公共场所,教堂,church building
+Q44539,寺庙,Temple,社会、城市与交通,城市设施与公共场所,寺庙,temple
+Q32815,清真寺,Mosque,社会、城市与交通,城市设施与公共场所,清真寺,mosque
+Q83405,工厂,Factory,社会、城市与交通,城市设施与公共场所,工廠,factory
+Q40357,监狱,Prison,社会、城市与交通,城市设施与公共场所,監獄,prison
+Q42889,交通工具/车辆,Vehicle,社会、城市与交通,交通工具,載具,vehicle
+Q1420,汽车/小轿车,Car / Automobile,社会、城市与交通,交通工具,汽车,car
+Q5638,公共汽车/公交车,Bus,社会、城市与交通,交通工具,巴士,bus
+Q82650,出租车/的士,Taxi,社会、城市与交通,交通工具,出租車,taxi
+Q11442,自行车,Bicycle,社会、城市与交通,交通工具,自行車,bicycle
+Q34493,摩托车,Motorcycle,社会、城市与交通,交通工具,摩托車,motorcycle
+Q870,火车,Train,社会、城市与交通,交通工具,铁路列车,train
+Q197,飞机,Airplane,社会、城市与交通,交通工具,飛機,airplane
+Q35872,船,Boat,社会、城市与交通,交通工具,艇,boat
+Q11446,轮船,Ship,社会、城市与交通,交通工具,船,ship
+Q2811,潜水艇,Submarine,社会、城市与交通,交通工具,潛艇,submarine
+Q208281,消防车,Fire engine,社会、城市与交通,交通工具,消防車,fire engine
+Q41291,火箭,Rocket,社会、城市与交通,交通工具,火箭,rocket
+Q55488,火车站,Train station,社会、城市与交通,交通基建与方向,鐵路車站,railway station
+Q1248784,机场,Airport,社会、城市与交通,交通基建与方向,機場,airport
+Q928830,地铁站,Subway station,社会、城市与交通,交通基建与方向,地铁站,metro station
+Q12280,桥/桥梁,Bridge,社会、城市与交通,交通基建与方向,桥,bridge
+Q44377,隧道,Tunnel,社会、城市与交通,交通基建与方向,隧道,tunnel
+Q8004,红绿灯,Traffic light,社会、城市与交通,交通基建与方向,交通號誌,traffic light
+Q177749,人行道,Sidewalk,社会、城市与交通,交通基建与方向,人行道,sidewalk
+Q8010,斑马线,Pedestrian crossing,社会、城市与交通,交通基建与方向,行人穿越道,pedestrian crossing
+Q37226,教师/老师,Teacher,社会、城市与交通,职业与身份,教师,teacher
+Q48282,学生,Student,社会、城市与交通,职业与身份,学生,student
+Q131512,农民,Farmer,社会、城市与交通,职业与身份,農夫,farmer
+Q327055,工人,Worker,社会、城市与交通,职业与身份,工作者,worker
+Q81096,工程师,Engineer,社会、城市与交通,职业与身份,工程师,engineer
+Q901,科学家,Scientist,社会、城市与交通,职业与身份,科學家,scientist
+Q5482740,程序员,Programmer,社会、城市与交通,职业与身份,程序员,programmer
+Q36180,作家,Writer,社会、城市与交通,职业与身份,作家,writer
+Q1028181,画家,Painter,社会、城市与交通,职业与身份,畫家,painter
+Q177220,歌手,Singer,社会、城市与交通,职业与身份,歌手,singer
+Q33999,演员,Actor,社会、城市与交通,职业与身份,演員,actor
+Q639669,音乐家,Musician,社会、城市与交通,职业与身份,音樂家,musician
+Q1930187,记者,Journalist,社会、城市与交通,职业与身份,新聞工作者,journalist
+Q33231,摄影师,Photographer,社会、城市与交通,职业与身份,攝影師,photographer
+Q40348,律师,Lawyer,社会、城市与交通,职业与身份,律師,lawyer
+Q16533,法官,Judge,社会、城市与交通,职业与身份,法官,judge
+Q43845,商人,Businessperson,社会、城市与交通,职业与身份,商人,businessperson
+Q157195,服务员,Waiter,社会、城市与交通,职业与身份,侍應,waiter
+Q4991371,士兵/军人,Soldier,社会、城市与交通,职业与身份,士兵,soldier
+Q107711,消防员,Firefighter,社会、城市与交通,职业与身份,消防員,firefighter
+Q173603,头盔,Helmet,社会、城市与交通,道路交通与驾驶,盔,helmet
+Q4006,地图,Map,社会、城市与交通,旅行住宿与观光,地圖,map
+Q6256,国家,Country / State,社会、政治与法律概念,国家与政府,地理、地域意义上的国家、地区,country
+Q7188,政府,Government,社会、政治与法律概念,国家与政府,政府,government
+Q5119,首都,Capital city,社会、政治与法律概念,国家与政府,首都,capital city
+Q43812,护照,Passport,社会、政治与法律概念,国家与政府,护照,passport
+Q7163,政治,Politics,社会、政治与法律概念,国家与政府,政治,politics
+Q7174,民主,Democracy,社会、政治与法律概念,国家与政府,民主制,democracy
+Q7270,共和国,Republic,社会、政治与法律概念,国家与政府,共和制,republic
+Q30461,总统,President,社会、政治与法律概念,国家与政府,总统,president
+Q14212,总理/首相,Prime minister,社会、政治与法律概念,国家与政府,总理,prime minister
+Q12097,国王,King,社会、政治与法律概念,国家与政府,王,king
+Q35749,议会/国会,Parliament,社会、政治与法律概念,国家与政府,議會,parliament
+Q40231,选举,Election,社会、政治与法律概念,国家与政府,選舉,public election
+Q7278,政党,Political party,社会、政治与法律概念,国家与政府,政黨,political party
+Q1889,外交,Diplomacy,社会、政治与法律概念,国家与政府,外交,diplomacy
+Q3917681,大使馆,Embassy,社会、政治与法律概念,国家与政府,大使館,embassy
+Q7748,法律,Law,社会、政治与法律概念,法律与司法,法律,law
+Q7755,宪法,Constitution,社会、政治与法律概念,法律与司法,宪法,constitution
+Q83267,犯罪,Crime,社会、政治与法律概念,法律与司法,罪行,crime
+Q132821,谋杀,Murder,社会、政治与法律概念,法律与司法,謀殺,murder
+Q1851760,受害者,Victim,社会、政治与法律概念,法律与司法,被害人,victim
+Q8425,社会,Society,社会、政治与法律概念,社会结构与关系,社会,society
+Q177634,社区,Community,社会、政治与法律概念,社会结构与关系,社群,community
+Q33829,人口,Population,社会、政治与法律概念,社会结构与关系,人口,human population
+Q8445,婚姻,Marriage,社会、政治与法律概念,社会结构与关系,婚姻,marriage
+Q93190,离婚,Divorce,社会、政治与法律概念,社会结构与关系,离婚,divorce
+Q454,和平,Peace,社会、政治与法律概念,社会结构与关系,和平,peace
+Q198,战争,War,社会、政治与法律概念,社会结构与关系,戰爭,war
+Q728,武器,Weapon,社会、政治与法律概念,社会结构与关系,武器,weapon
+Q10931,革命,Revolution,社会、政治与法律概念,社会结构与关系,革命,revolution
+Q8434,教育,Education,教育与学术体系,教育机构与阶段,教育,education
+Q975085,小学,Primary school,教育与学术体系,教育机构与阶段,小學教育,primary education
+Q31855,研究所,Research institute,教育与学术体系,教育机构与阶段,研究机构,research institute
+Q121594,教授,Professor,教育与学术体系,学术角色与人员,教授,professor
+Q209465,校园,Campus,教育与学术体系,教学设施与用品,校园,campus
+Q483242,实验室,Laboratory,教育与学术体系,教学设施与用品,实验室,laboratory
+Q23622,字典/词典,Dictionary,教育与学术体系,教学设施与用品,詞典,dictionary
+Q5292,百科全书,Encyclopedia,教育与学术体系,教学设施与用品,百科全書,encyclopedia
+Q1266946,论文,Thesis / Paper,教育与学术体系,学术活动与概念,論文,thesis
+Q603773,讲座,Lecture,教育与学术体系,学术活动与概念,講述教學法,lecture
+Q42240,研究,Research,教育与学术体系,学术活动与概念,研究,research
+Q189533,学位,Academic degree,教育与学术体系,学术活动与概念,學位,academic degree
+Q188823,奖学金,Scholarship,教育与学术体系,学术活动与概念,獎學金,scholarship
+Q309,历史学,History,教育与学术体系,学科与专业拓展,歷史,history
+Q1071,地理学,Geography,教育与学术体系,学科与专业拓展,地理學,geography
+Q5891,哲学,Philosophy,教育与学术体系,学科与专业拓展,哲學,philosophy
+Q9418,心理学,Psychology,教育与学术体系,学科与专业拓展,心理學,psychology
+Q21201,社会学,Sociology,教育与学术体系,学科与专业拓展,社會學,sociology
+Q8162,语言学,Linguistics,教育与学术体系,学科与专业拓展,语言学,linguistics
+Q39546,工具,Tool,科学、技术与工具,手工与五金工具,实体工具,physical tool
+Q161071,螺丝刀,Screwdriver,科学、技术与工具,手工与五金工具,螺丝起子,screwdriver
+Q190977,螺母,Nut,科学、技术与工具,手工与五金工具,螺母,nut
+Q39397,斧头,Axe,科学、技术与工具,手工与五金工具,斧,axe
+Q11016,技术,Technology,科学、技术与工具,数码与电子产品,技术,technology
+Q68,电脑/计算机,Computer,科学、技术与工具,数码与电子产品,电子计算机,computer
+Q3962,笔记本电脑,Laptop,科学、技术与工具,数码与电子产品,笔记本电脑,laptop
+Q22645,智能手机,Smartphone,科学、技术与工具,数码与电子产品,智能手機,smartphone
+Q327065,屏幕,Screen / Display,科学、技术与工具,数码与电子产品,显示器,display device
+Q15328,照相机,Camera,科学、技术与工具,数码与电子产品,照相機,camera
+Q35127,网站,Website,科学、技术与工具,数码与电子产品,網站,website
+Q7397,软件,Software,科学、技术与工具,数码与电子产品,软件,software
+Q166142,应用程序/App,Application,科学、技术与工具,数码与电子产品,應用軟件,application
+Q82753,文件,Computer file,科学、技术与工具,数码与电子产品,電腦檔案,computer file
+Q42848,数据,Data,科学、技术与工具,数码与电子产品,数据,data
+Q11660,人工智能/AI,Artificial intelligence,科学、技术与工具,数码与电子产品,人工智能,artificial intelligence
+Q11012,机器人,Robot,科学、技术与工具,数码与电子产品,机器人,robot
+Q395,数学,Mathematics,科学、技术与工具,数学与度量衡,數學,mathematics
+Q11563,数字,Number,科学、技术与工具,数学与度量衡,數,number
+Q32043,加法,Addition,科学、技术与工具,数学与度量衡,加法,addition
+Q11229,百分比,Percentage,科学、技术与工具,数学与度量衡,百分比,percent
+Q36253,长度,Length,科学、技术与工具,数学与度量衡,长度,length
+Q11573,米,Metre,科学、技术与工具,数学与度量衡,米,metre
+Q828224,千米/公里,Kilometre,科学、技术与工具,数学与度量衡,公里,kilometre
+Q11570,千克/公斤,Kilogram,科学、技术与工具,数学与度量衡,千克,kilogram
+Q41803,克,Gram,科学、技术与工具,数学与度量衡,克,gram
+Q11500,面积,Area,科学、技术与工具,数学与度量衡,面积,area
+Q11582,升,Litre,科学、技术与工具,数学与度量衡,公升,litre
+Q3711325,速度,Velocity / Speed,科学、技术与工具,数学与度量衡,速率,speed
+Q1075,颜色,Color,科学、技术与工具,几何形状与颜色,顏色,color
+Q3142,红色,Red,科学、技术与工具,几何形状与颜色,紅色,red
+Q1088,蓝色,Blue,科学、技术与工具,几何形状与颜色,藍色,blue
+Q943,黄色,Yellow,科学、技术与工具,几何形状与颜色,黃色,yellow
+Q23445,黑色,Black,科学、技术与工具,几何形状与颜色,黑色,black
+Q429220,粉色,Pink,科学、技术与工具,几何形状与颜色,粉红色,pink
+Q47071,棕色/褐色,Brown,科学、技术与工具,几何形状与颜色,褐色,brown
+Q17278,圆/圆形,Circle,科学、技术与工具,几何形状与颜色,圓,circle
+Q209,长方形/矩形,Rectangle,科学、技术与工具,几何形状与颜色,矩形,rectangle
+Q19821,三角形,Triangle,科学、技术与工具,几何形状与颜色,三角形,triangle
+Q12507,球体,Sphere,科学、技术与工具,几何形状与颜色,球面,sphere
+Q336,科学,Science,科学、技术与工具,基础科学概念,科學,science
+Q413,物理学,Physics,科学、技术与工具,基础科学概念,物理學,physics
+Q2329,化学,Chemistry,科学、技术与工具,基础科学概念,化學,chemistry
+Q420,生物学,Biology,科学、技术与工具,基础科学概念,生物学,biology
+Q333,天文学,Astronomy,科学、技术与工具,基础科学概念,天文學,astronomy
+Q11379,能量,Energy,科学、技术与工具,基础科学概念,能量,energy
+Q12725,电/电力,Electricity,科学、技术与工具,基础科学概念,電,electricity
+Q9121,原子,Atom,科学、技术与工具,基础科学概念,原子,atom
+Q11369,分子,Molecule,科学、技术与工具,基础科学概念,分子,molecule
+Q11421,磁铁,Magnet,科学、技术与工具,基础科学概念,磁鐵,magnet
+Q196538,显微镜,Microscope,科学、技术与工具,基础科学概念,顯微鏡,microscope
+Q8513,数据库,Database,科学、技术与工具,进阶数码与网络,資料庫,database
+Q8366,算法,Algorithm,科学、技术与工具,进阶数码与网络,算法,algorithm
+Q208594,屏幕截图,Screenshot,科学、技术与工具,进阶数码与网络,截圖,screenshot
+Q352917,充电器,Battery charger,科学、技术与工具,进阶数码与网络,充電器,battery charger
+Q11019,机器/机械,Machine,科学、技术与工具,机械与工业基础,机械,machine
+Q44167,引擎/发动机,Engine,科学、技术与工具,机械与工业基础,发动机,engine
+Q446,轮子,Wheel,科学、技术与工具,机械与工业基础,輪,wheel
+Q41551,水管/管道,Pipe,科学、技术与工具,机械与工业基础,管道,pipe
+Q174728,厘米,Centimetre,科学、技术与工具,进阶数学与度量,厘米,centimetre
+Q174789,毫米,Millimetre,科学、技术与工具,进阶数学与度量,毫米,millimetre
+Q191118,吨,Tonne,科学、技术与工具,进阶数学与度量,公噸,tonne
+Q253276,英里,Mile,科学、技术与工具,进阶数学与度量,英里,mile
+Q218593,英寸,Inch,科学、技术与工具,进阶数学与度量,英寸,inch
+Q28390,度(角度/温度),Degree,科学、技术与工具,进阶数学与度量,角度,degree
+Q25267,摄氏度,Degree Celsius,科学、技术与工具,进阶数学与度量,攝氏度,degree Celsius
+Q2332346,毫升,Millilitre,科学、技术与工具,进阶数学与度量,毫升,millilitre
+Q48,亚洲,Asia,自然与地理,大洲和大洋,亞洲,Asia
+Q15,非洲,Africa,自然与地理,大洲和大洋,非洲,Africa
+Q49,北美洲,North America,自然与地理,大洲和大洋,北美洲,North America
+Q18,南美洲,South America,自然与地理,大洲和大洋,南美洲,South America
+Q51,南极洲,Antarctica,自然与地理,大洲和大洋,南極洲,Antarctica
+Q46,欧洲,Europe,自然与地理,大洲和大洋,欧洲,Europe
+Q538,大洋洲,Oceania,自然与地理,大洲和大洋,太平洋岛国,Insular Oceania
+Q98,太平洋,Pacific Ocean,自然与地理,大洲和大洋,太平洋,Pacific Ocean
+Q97,大西洋,Atlantic Ocean,自然与地理,大洲和大洋,大西洋,Atlantic Ocean
+Q7354,南冰洋,Southern Ocean,自然与地理,大洲和大洋,南冰洋,Southern Ocean
+Q148,中国,China,自然与地理,主要国家与地区,中华人民共和国,People's Republic of China
+Q30,美国,United States,自然与地理,主要国家与地区,美國,United States
+Q145,英国,United Kingdom,自然与地理,主要国家与地区,英国,United Kingdom
+Q142,法国,France,自然与地理,主要国家与地区,法國,France
+Q183,德国,Germany,自然与地理,主要国家与地区,德國,Germany
+Q17,日本,Japan,自然与地理,主要国家与地区,日本,Japan
+Q159,俄罗斯,Russia,自然与地理,主要国家与地区,俄罗斯,Russia
+Q668,印度,India,自然与地理,主要国家与地区,印度,India
+Q155,巴西,Brazil,自然与地理,主要国家与地区,巴西,Brazil
+Q408,澳大利亚,Australia,自然与地理,主要国家与地区,澳大利亚,Australia
+Q16,加拿大,Canada,自然与地理,主要国家与地区,加拿大,Canada
+Q38,意大利,Italy,自然与地理,主要国家与地区,意大利,Italy
+Q29,西班牙,Spain,自然与地理,主要国家与地区,西班牙,Spain
+Q884,韩国,South Korea,自然与地理,主要国家与地区,大韩民国,South Korea
+Q96,墨西哥,Mexico,自然与地理,主要国家与地区,墨西哥,Mexico
+Q252,印度尼西亚,Indonesia,自然与地理,主要国家与地区,印度尼西亚,Indonesia
+Q43,土耳其,Turkey,自然与地理,主要国家与地区,土耳其,Turkey
+Q851,沙特阿拉伯,Saudi Arabia,自然与地理,主要国家与地区,沙特阿拉伯,Saudi Arabia
+Q258,南非,South Africa,自然与地理,主要国家与地区,南非,South Africa
+Q414,阿根廷,Argentina,自然与地理,主要国家与地区,阿根廷,Argentina
+Q79,埃及,Egypt,自然与地理,主要国家与地区,埃及,Egypt
+Q881,越南,Vietnam,自然与地理,主要国家与地区,越南,Vietnam
+Q334,新加坡,Singapore,自然与地理,主要国家与地区,新加坡,Singapore
+Q39,瑞士,Switzerland,自然与地理,主要国家与地区,瑞士,Switzerland
+Q8502,山脉,Mountain,自然与地理,地形与水文,山,mountain
+Q4022,河流,River,自然与地理,地形与水文,河流,river
+Q23397,湖泊,Lake,自然与地理,地形与水文,湖泊,lake
+Q23442,岛屿,Island,自然与地理,地形与水文,島嶼,island
+Q8514,沙漠,Desert,自然与地理,地形与水文,荒漠,desert
+Q35509,洞穴,Cave,自然与地理,地形与水文,洞穴,cave
+Q34038,瀑布,Waterfall,自然与地理,地形与水文,瀑布,waterfall
+Q40080,海滩,Beach,自然与地理,地形与水文,灘,beach
+Q34763,半岛,Peninsula,自然与地理,地形与水文,半岛,peninsula
+Q8072,火山,Volcano,自然与地理,地形与水文,火山,volcano
+Q35666,冰川,Glacier,自然与地理,地形与水文,冰川,glacier
+Q93352,海岸,Coast,自然与地理,地形与水文,岸,coast
+Q54050,丘陵,Hill,自然与地理,地形与水文,丘,hill
+Q39594,海湾,Bay,自然与地理,地形与水文,湾,bay
+Q184358,珊瑚礁,Reef,自然与地理,地形与水文,暗礁,reef
+Q11663,天气,Weather,自然与地理,气候与天气现象,天氣,weather
+Q7937,气候,Climate,自然与地理,气候与天气现象,氣候,climate
+Q7925,雨,Rain,自然与地理,气候与天气现象,雨,rain
+Q7561,雪,Snow,自然与地理,气候与天气现象,雪,snow
+Q8094,风,Wind,自然与地理,气候与天气现象,風,wind
+Q8074,云,Cloud,自然与地理,气候与天气现象,云,cloud
+Q33741,闪电,Lightning,自然与地理,气候与天气现象,闪电,lightning
+Q83301,雷,Thunder,自然与地理,气候与天气现象,雷,thunder
+Q37477,雾,Fog,自然与地理,气候与天气现象,霧,fog
+Q1052,彩虹,Rainbow,自然与地理,气候与天气现象,彩虹,rainbow
+Q8081,龙卷风,Tornado,自然与地理,气候与天气现象,龍捲風,tornado
+Q37602,冰雹,Hail,自然与地理,气候与天气现象,冰雹,hail
+Q41097,露水,Dew,自然与地理,气候与天气现象,露水,dew
+Q180600,湿度,Humidity,自然与地理,气候与天气现象,湿度,humidity
+Q11466,温度,Temperature,自然与地理,气候与天气现象,溫度,temperature
+Q24384,季节,Season,自然与地理,气候与天气现象,季节,season
+Q1,宇宙,Universe,自然与地理,宇宙与天体,宇宙,universe
+Q321,银河系,Milky Way,自然与地理,宇宙与天体,银河系,Milky Way
+Q523,恒星,Star,自然与地理,宇宙与天体,恒星,star
+Q544,太阳系,Solar System,自然与地理,宇宙与天体,太陽系,Solar System
+Q525,太阳,Sun,自然与地理,宇宙与天体,太阳,Sun
+Q405,月球,Moon,自然与地理,宇宙与天体,月球,Moon
+Q2,地球,Earth,自然与地理,宇宙与天体,地球,Earth
+Q308,水星,Mercury,自然与地理,宇宙与天体,水星,Mercury
+Q313,金星,Venus,自然与地理,宇宙与天体,金星,Venus
+Q111,火星,Mars,自然与地理,宇宙与天体,火星,Mars
+Q319,木星,Jupiter,自然与地理,宇宙与天体,木星,Jupiter
+Q193,土星,Saturn,自然与地理,宇宙与天体,土星,Saturn
+Q324,天王星,Uranus,自然与地理,宇宙与天体,天王星,Uranus
+Q332,海王星,Neptune,自然与地理,宇宙与天体,海王星,Neptune
+Q283,水,Water,自然与地理,基础物质与材料,水,water
+Q3196,火,Fire,自然与地理,基础物质与材料,火,fire
+Q22731,岩石,Rock,自然与地理,基础物质与材料,石頭,stone
+Q287,木材,Wood,自然与地理,基础物质与材料,木材,wood
+Q11426,金属,Metal,自然与地理,基础物质与材料,金屬,metal
+Q677,铁,Iron,自然与地理,基础物质与材料,鐵,iron
+Q897,金,Gold,自然与地理,基础物质与材料,金,gold
+Q1090,银,Silver,自然与地理,基础物质与材料,銀,silver
+Q753,铜,Copper,自然与地理,基础物质与材料,銅,copper
+Q663,铝,Aluminum,自然与地理,基础物质与材料,鋁,aluminium
+Q11469,玻璃,Glass,自然与地理,基础物质与材料,玻璃,glass
+Q28823,布料,Fabric,自然与地理,基础物质与材料,纺织品,textile
+Q286,皮革,Leather,自然与地理,基础物质与材料,皮革,leather
+Q34679,沙子,Sand,自然与地理,基础物质与材料,沙,sand
+Q24489,煤炭,Coal,自然与地理,基础物质与材料,煤,coal
+Q23392,冰,Ice,自然与地理,基础物质与材料,冰,ice
+Q191,爱沙尼亚,Estonia,自然与地理,主要国家与地区,愛沙尼亞,Estonia
+Q664,新西兰,New Zealand,自然与地理,主要国家与地区,新西兰,New Zealand
+Q34,瑞典,Sweden,自然与地理,主要国家与地区,瑞典,Sweden
+Q20,挪威,Norway,自然与地理,主要国家与地区,挪威,Norway
+Q33,芬兰,Finland,自然与地理,主要国家与地区,芬蘭,Finland
+Q35,丹麦,Denmark,自然与地理,主要国家与地区,丹麥,Denmark
+Q55,荷兰,Netherlands,自然与地理,主要国家与地区,荷蘭,Netherlands
+Q31,比利时,Belgium,自然与地理,主要国家与地区,比利時,Belgium
+Q41,希腊,Greece,自然与地理,主要国家与地区,希腊,Greece
+Q36,波兰,Poland,自然与地理,主要国家与地区,波蘭,Poland
+Q45,葡萄牙,Portugal,自然与地理,主要国家与地区,葡萄牙,Portugal
+Q27,爱尔兰,Ireland,自然与地理,主要国家与地区,愛爾蘭共和國,Ireland
+Q298,智利,Chile,自然与地理,主要国家与地区,智利,Chile
+Q739,哥伦比亚,Colombia,自然与地理,主要国家与地区,哥伦比亚,Colombia
+Q114,肯尼亚,Kenya,自然与地理,主要国家与地区,肯尼亚,Kenya
+Q956,北京,Beijing,自然与地理,主要城市,北京市,Beijing
+Q8686,上海,Shanghai,自然与地理,主要城市,上海市,Shanghai
+Q60,纽约,New York,自然与地理,主要城市,纽约,New York City
+Q84,伦敦,London,自然与地理,主要城市,倫敦,London
+Q90,巴黎,Paris,自然与地理,主要城市,巴黎,Paris
+Q1490,东京,Tokyo,自然与地理,主要城市,東京都,Tokyo
+Q65,洛杉矶,Los Angeles,自然与地理,主要城市,洛杉矶,Los Angeles
+Q64,柏林,Berlin,自然与地理,主要城市,柏林,Berlin
+Q220,罗马,Rome,自然与地理,主要城市,罗马,Rome
+Q649,莫斯科,Moscow,自然与地理,主要城市,莫斯科,Moscow
+Q3130,悉尼,Sydney,自然与地理,主要城市,悉尼,Sydney
+Q8684,首尔,Seoul,自然与地理,主要城市,首爾,Seoul
+Q8646,香港,Hong Kong,自然与地理,主要城市,香港,Hong Kong
+Q1861,曼谷,Bangkok,自然与地理,主要城市,曼谷,Bangkok
+Q612,迪拜,Dubai,自然与地理,主要城市,杜拜,Dubai
+Q406,伊斯坦布尔,Istanbul,自然与地理,主要城市,伊斯坦堡,Istanbul
+Q85,开罗,Cairo,自然与地理,主要城市,開羅,Cairo
+Q8678,里约热内卢,Rio de Janeiro,自然与地理,主要城市,里约热内卢,Rio de Janeiro
+Q212,乌克兰,Ukraine,自然与地理,主要国家与地区,烏克蘭,Ukraine
+Q40,奥地利,Austria,自然与地理,主要国家与地区,奧地利,Austria
+Q213,捷克,Czech Republic,自然与地理,主要国家与地区,捷克,Czech Republic
+Q794,伊朗,Iran,自然与地理,主要国家与地区,伊朗,Iran
+Q843,巴基斯坦,Pakistan,自然与地理,主要国家与地区,巴基斯坦,Pakistan
+Q419,秘鲁,Peru,自然与地理,主要国家与地区,秘鲁,Peru
+Q241,古巴,Cuba,自然与地理,主要国家与地区,古巴,Cuba
+Q928,菲律宾,Philippines,自然与地理,主要国家与地区,菲律賓,Philippines
+Q833,马来西亚,Malaysia,自然与地理,主要国家与地区,馬來西亞,Malaysia
+Q1033,尼日利亚,Nigeria,自然与地理,主要国家与地区,奈及利亞,Nigeria
+Q61,华盛顿,Washington D.C.,自然与地理,主要城市,華盛頓哥倫比亞特區,"Washington, D.C."
+Q62,旧金山,San Francisco,自然与地理,主要城市,舊金山,San Francisco
+Q1297,芝加哥,Chicago,自然与地理,主要城市,芝加哥,Chicago
+Q172,多伦多,Toronto,自然与地理,主要城市,多伦多,Toronto
+Q24639,温哥华,Vancouver,自然与地理,主要城市,溫哥華,Vancouver
+Q2807,马德里,Madrid,自然与地理,主要城市,马德里,Madrid
+Q3141,墨尔本,Melbourne,自然与地理,主要城市,墨尔本,Melbourne
+Q1865,吉隆坡,Kuala Lumpur,自然与地理,主要城市,吉隆坡,Kuala Lumpur
+Q174,圣保罗,São Paulo,自然与地理,主要城市,聖保羅,São Paulo
+Q1486,布宜诺斯艾利斯,Buenos Aires,自然与地理,主要城市,布宜諾斯艾利斯,Buenos Aires
+Q107679,悬崖,Cliff,自然与地理,地形与水文,悬崖,cliff
+Q124714,泉水,Spring,自然与地理,地形与水文,泉,spring
+Q12284,运河,Canal,自然与地理,地形与水文,運河,canal
+Q7944,地震,Earthquake,自然与地理,气候与天气现象,地震,earthquake
+Q8070,海啸,Tsunami,自然与地理,气候与天气现象,海啸,tsunami
+Q8068,洪水,Flood,自然与地理,气候与天气现象,洪灾,flood
+Q3559,彗星,Comet,自然与地理,宇宙与天体,彗星,comet
+Q589,黑洞,Black hole,自然与地理,宇宙与天体,黑洞,black hole
+Q8104,大气层,Atmosphere,自然与地理,宇宙与天体,大氣層,atmosphere
+Q40089,砖,Brick,自然与地理,基础物质与材料,磚,brick
+Q45621,陶瓷,Ceramic,自然与地理,基础物质与材料,陶瓷器,ceramic
+Q11457,棉花,Cotton,自然与地理,基础物质与材料,棉花,cotton
+Q5283,钻石,Diamond,自然与地理,基础物质与材料,钻石,diamond
+Q43436,珍珠,Pearl,自然与地理,基础物质与材料,珍珠,pearl
+Q623,碳,Carbon,自然与地理,基础物质与材料,碳,carbon
+Q629,氧气,Oxygen,自然与地理,基础物质与材料,氧,oxygen
+Q556,氢气,Hydrogen,自然与地理,基础物质与材料,氢,hydrogen
+Q560,氦气,Helium,自然与地理,基础物质与材料,氦,helium
+Q1098,铀,Uranium,自然与地理,基础物质与材料,鈾,uranium
+Q708,铅,Lead,自然与地理,基础物质与材料,铅,lead
+Q33741,闪电,Lightning,自然与地理,进阶气象与天气,闪电,lightning
+Q83301,雷/雷声,Thunder,自然与地理,进阶气象与天气,雷,thunder
+Q37602,冰雹,Hail,自然与地理,进阶气象与天气,冰雹,hail
+Q41097,露水,Dew,自然与地理,进阶气象与天气,露水,dew
+Q1052,彩虹,Rainbow,自然与地理,进阶气象与天气,彩虹,rainbow
+Q8081,龙卷风,Tornado,自然与地理,进阶气象与天气,龍捲風,tornado
+Q34038,瀑布,Waterfall,自然与地理,地理地貌与灾害,瀑布,waterfall
+Q35509,洞穴/山洞,Cave,自然与地理,地理地貌与灾害,洞穴,cave
+Q1322134,海湾,Gulf / Bay,自然与地理,地理地貌与灾害,广湾,gulf
+Q35666,冰川,Glacier,自然与地理,地理地貌与灾害,冰川,glacier
+Q23384,潮汐,Tide,自然与地理,地理地貌与灾害,潮汐,tide
+Q23538,赤道,Equator,自然与地理,地理地貌与灾害,赤道,equator
+Q933,南极,South Pole,自然与地理,地理地貌与灾害,南极点,South Pole
+Q934,北极,North Pole,自然与地理,地理地貌与灾害,北極點,North Pole
+Q7944,地震,Earthquake,自然与地理,地理地貌与灾害,地震,earthquake
+Q7692360,火山爆发,Volcanic eruption,自然与地理,地理地貌与灾害,火山噴發,volcanic eruption
+Q8070,海啸,Tsunami,自然与地理,地理地貌与灾害,海啸,tsunami
+Q8068,洪水/水灾,Flood,自然与地理,地理地貌与灾害,洪灾,flood
+Q58734,污染,Pollution,自然与地理,环保与生态概念,污染,pollution
+Q125928,气候变化,Climate change,自然与地理,环保与生态概念,气候变化,climate change
+Q7942,全球变暖,Global warming,自然与地理,环保与生态概念,全球变暖,global warming
+Q123509,灭绝,Extinction,自然与地理,环保与生态概念,絕滅,extinction
+Q214609,材料/材质,Material,基础物质与材料,基础物理形态,材料,material
+Q11438,固体,Solid,基础物质与材料,基础物理形态,固体,solid
+Q11435,液体,Liquid,基础物质与材料,基础物理形态,液体,liquid
+Q11432,气体,Gas,基础物质与材料,基础物理形态,气体,gas
+Q287,木头/木材,Wood,基础物质与材料,常见生活材质,木材,wood
+Q22731,石头/岩石,Stone / Rock,基础物质与材料,常见生活材质,石頭,stone
+Q11469,玻璃,Glass,基础物质与材料,常见生活材质,玻璃,glass
+Q11474,塑料,Plastic,基础物质与材料,常见生活材质,塑料,plastic
+Q34679,沙子,Sand,基础物质与材料,常见生活材质,沙,sand
+Q11426,金属,Metal,基础物质与材料,工业与化学物质,金屬,metal
+Q677,铁,Iron,基础物质与材料,工业与化学物质,鐵,iron
+Q11427,钢/钢铁,Steel,基础物质与材料,工业与化学物质,钢,steel
+Q897,金/黄金,Gold,基础物质与材料,工业与化学物质,金,gold
+Q1090,银,Silver,基础物质与材料,工业与化学物质,銀,silver
+Q753,铜,Copper,基础物质与材料,工业与化学物质,銅,copper
+Q663,铝,Aluminium,基础物质与材料,工业与化学物质,鋁,aluminium
+Q24489,煤/煤炭,Coal,基础物质与材料,工业与化学物质,煤,coal
+Q40858,天然气,Natural gas,基础物质与材料,工业与化学物质,天然气,natural gas
+Q22657,混凝土,Concrete,基础物质与材料,工业与化学物质,混凝土,concrete
+Q174219,油漆,Paint,基础物质与材料,工业与化学物质,涂料,paint
+Q192874,面条,Noodle,饮食与烹饪,主食与基础餐点,面条,noodle
+Q7802,面包,Bread,饮食与烹饪,主食与基础餐点,麵包,bread
+Q1854639,饺子,Dumpling,饮食与烹饪,主食与基础餐点,小麵糰,dumpling
+Q41415,汤,Soup,饮食与烹饪,主食与基础餐点,湯,soup
+Q28803,三明治,Sandwich,饮食与烹饪,主食与基础餐点,三明治,sandwich
+Q177,披萨,Pizza,饮食与烹饪,主食与基础餐点,比萨饼,pizza
+Q178,意大利面,Pasta,饮食与烹饪,主食与基础餐点,意式面食,pasta
+Q152088,薯条,French fries,饮食与烹饪,主食与基础餐点,馬鈴薯條,fries
+Q10990,肉,Meat,饮食与烹饪,肉类与海鲜食材,肉类食物,meat
+Q191768,猪肉,Pork,饮食与烹饪,肉类与海鲜食材,豬肉,pork
+Q170486,火腿,Ham,饮食与烹饪,肉类与海鲜食材,火腿,ham
+Q11002,糖,Sugar,饮食与烹饪,调味品与香料,糖,sugar
+Q34172,黄油/牛油,Butter,饮食与烹饪,调味品与香料,黄油,butter
+Q10943,芝士/奶酪,Cheese,饮食与烹饪,调味品与香料,奶酪,cheese
+Q178143,番茄酱,Ketchup,饮食与烹饪,调味品与香料,番茄醬,ketchup
+Q131748,芥末,Mustard,饮食与烹饪,调味品与香料,芥菜醬,mustard
+Q40050,饮料,Drink / Beverage,饮食与烹饪,常见饮料,饮料,drink
+Q8495,牛奶,Milk,饮食与烹饪,常见饮料,奶,milk
+Q8486,咖啡,Coffee,饮食与烹饪,常见饮料,咖啡,coffee
+Q8492,果汁,Juice,饮食与烹饪,常见饮料,蔬果汁,juice
+Q44,啤酒,Beer,饮食与烹饪,常见饮料,啤酒,beer
+Q374,伏特加,Vodka,饮食与烹饪,常见饮料,伏特加,vodka
+Q281,威士忌,Whisky,饮食与烹饪,常见饮料,威士忌,whisky
+Q192199,豆浆,Soy milk,饮食与烹饪,常见饮料,豆奶,soy milk
+Q13261,热巧克力/可可,Hot chocolate,饮食与烹饪,常见饮料,热巧克力,hot chocolate
+Q182940,甜点/甜品,Dessert,饮食与烹饪,甜品与烘焙,甜點,dessert
+Q195,巧克力,Chocolate,饮食与烹饪,甜品与烘焙,巧克力,chocolate
+Q12478,马卡龙,Macaron,饮食与烹饪,甜品与烘焙,馬卡龍,macaron
+Q375,华夫饼,Waffle,饮食与烹饪,甜品与烘焙,窩夫,waffle
+Q13228,奶油,Cream,饮食与烹饪,甜品与烘焙,鮮奶油,cream
+Q36465,面粉,Flour,饮食与烹饪,甜品与烘焙,穀粉,flour
+Q38695,烹饪/做饭,Cooking,饮食与烹饪,烹饪方式与餐具,烹饪,cooking
+Q81727,杯子,Cup,饮食与烹饪,烹饪方式与餐具,杯,cup
+Q81895,勺子/汤匙,Spoon,饮食与烹饪,烹饪方式与餐具,匙,spoon
+Q81980,筷子,Chopsticks,饮食与烹饪,烹饪方式与餐具,筷子,chopsticks
+Q36539,烤箱,Oven,饮食与烹饪,烹饪方式与餐具,烤爐,oven
+Q34007,腰果,Cashew,饮食与烹饪,坚果与谷物,腰果,Cashew
+Q12104,燕麦,Oat,饮食与烹饪,坚果与谷物,燕麦,Avena sativa
+Q11575,玉米,Corn / Maize,饮食与烹饪,坚果与谷物,玉米,maize
+Q178024,面团,Dough,饮食与烹饪,坚果与谷物,麵團,dough
+Q10998,土豆/马铃薯,Potato,饮食与烹饪,蔬果与食材拓展,马铃薯,potato
+Q83093,蘑菇,Mushroom,饮食与烹饪,蔬果与食材拓展,蕈類,mushroom
+Q81464,菠菜,Spinach,饮食与烹饪,蔬果与食材拓展,菠菜,Spinacia oleracea
+Q47722,西兰花,Broccoli,饮食与烹饪,蔬果与食材拓展,西蘭花,broccoli
+Q81,胡萝卜,Carrot,饮食与烹饪,蔬果与食材拓展,胡萝卜,carrot
+Q500,柠檬,Lemon,饮食与烹饪,蔬果与食材拓展,柠檬,Citrus × limon
+Q46383,寿司,Sushi,饮食与烹饪,特色餐点与零食,寿司,sushi
+Q132624,孜然,Cumin,饮食与烹饪,调味料与香草,孜然,Cuminum cyminum
