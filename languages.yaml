@@ -1,0 +1,9 @@
+# ==========================================
+# 🌐 敏捷冲刺控制阀 (The Sprint Valve)
+# ==========================================
+active_sprint_languages:
+  - lang_id: "eng"  # 仅需 ISO 639-3，其余交给 langcode_turner 动态推导
+    native_name: "English"
+    direction: "ltr"
+    word_boundaries: "space"
+    tts_locale: "en-US"

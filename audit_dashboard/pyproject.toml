@@ -1,0 +1,5 @@
+[project]
+name = "audit_dashboard"
+version = "3.2.0"
+description = "OpenLex v3.2 - Audit Dashboard"
+requires-python = ">=3.14"

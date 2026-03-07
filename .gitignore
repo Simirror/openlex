@@ -1,0 +1,40 @@
+# ==========================================
+# OpenLex v3.2 .gitignore - 终极防御矩阵
+# ==========================================
+
+# 1. Python & uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.env
+.pytest_cache/
+
+# 2. Rust & Wasm
+engine_core/target/
+**/*.rs.bk
+
+# 3. Deno & TypeScript
+.deno/
+node_modules/
+
+# 4. Dagster 状态与临时存储
+dagster_home/
+*.yaml.tmp
+
+# 5. ⚠️ 数据源与终态介质 (Data Forge)
+# 绝对禁止提交原始词典数据、死信队列导出和 SQLite 产物！
+data_forge/data_lake/
+data_forge/sqlite_exports/
+*.jsonl
+*.tsv
+*.sqlite
+*.db
+*.sqlite3
+
+# 6. OS & IDE
+.DS_Store
+.idea/
+.vscode/
+
+.tmp*

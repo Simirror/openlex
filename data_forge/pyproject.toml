@@ -1,0 +1,26 @@
+[project]
+name = "data_forge"
+version = "3.2.0"
+description = "OpenLex v3.2 - ELT Pipeline & Dagster Assets"
+requires-python = ">=3.14"
+dependencies = [
+    # 架构依赖
+    "dagster>=1.7.0",
+    "dagster-webserver>=1.7.0",
+    "pymongo>=4.6.0",
+    "pyyaml>=6.0.1",
+    "requests>=2.31.0",
+    # 你的自有组件与我们的基建
+    "langcode-turner", # 假设你已经发布或可通过 pip 安装
+    # 注意：uv Workspace 会自动将 root 下的 openlex_core 链接过来
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/data_forge"]
+
+[tool.dagster]
+module_name = "data_forge.pipeline.definitions"

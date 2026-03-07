@@ -1,0 +1,27 @@
+[tool.uv.workspace]
+members = [
+    "openlex_core",
+    "data_forge",
+    "audit_dashboard"
+]
+
+[project]
+name = "openlex-v3-workspace"
+version = "3.2.0"
+description = "OpenLex v3.2 Monorepo Workspace"
+requires-python = ">=3.14"
+dependencies = [
+    "dagster>=1.12.18",
+    "pydantic>=2.12.5",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
+
+[tool.pytest.ini_options]
+# 架构师防线：强制指定测试时的 Python 寻址路径，彻底解决 Monorepo 找不到包的问题
+pythonpath = [
+    "openlex_core/src"
+]
