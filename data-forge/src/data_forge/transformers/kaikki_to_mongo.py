@@ -36,7 +36,7 @@ def kaikki_to_mongo(context: AssetExecutionContext, mongo: MongoResource) -> Mat
     # 2. 从上下文中获取刚才下载的文件路径 (利用之前的 metadata)
     # 因为我们在单语种冲刺，这里我们可以直接去目标文件夹找
     PROJECT_ROOT = Path(__file__).resolve().parents[4]
-    KAIKKI_RAW_DIR = PROJECT_ROOT / "data_forge" / "data_lake" / "raw" / "kaikki"
+    KAIKKI_RAW_DIR = PROJECT_ROOT / "data-forge" / "data_lake" / "raw" / "kaikki"
     
     if not KAIKKI_RAW_DIR.exists():
         raise FileNotFoundError("找不到 raw 目录，请确认 extractor 是否执行成功。")
