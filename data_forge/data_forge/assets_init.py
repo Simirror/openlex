@@ -121,12 +121,67 @@ def pg_warehouse_schema(context: AssetExecutionContext) -> str:
             ALTER TABLE master_concepts ADD CONSTRAINT master_concepts_concepticon_id_key UNIQUE (concepticon_id);
         END IF;
     END$$;
+
+    -- concepticon_raw_mappings: 补全 UNIQUE 约束（旧表可能缺失）
+    DO $$
+    BEGIN
+        IF NOT EXISTS (
+            SELECT 1 FROM pg_constraint
+            WHERE conname = 'concepticon_raw_mappings_concept_id_lang_id_word_form_key'
+        ) THEN
+            ALTER TABLE concepticon_raw_mappings
+                ADD CONSTRAINT concepticon_raw_mappings_concept_id_lang_id_word_form_key
+                UNIQUE (concept_id, lang_id, word_form);
+        END IF;
+    END$$;
+
+    -- concept_word_links: 补全 PRIMARY KEY 约束（旧表可能缺失）
+    DO $$
+    BEGIN
+        IF NOT EXISTS (
+            SELECT 1 FROM pg_constraint
+            WHERE conname = 'concept_word_links_pkey'
+        ) THEN
+            ALTER TABLE concept_word_links
+                ADD CONSTRAINT concept_word_links_pkey
+                PRIMARY KEY (concept_id, word_id);
+        END IF;
+    END$$;
+
+    -- unresolved_alignments: 补全 UNIQUE 约束（旧表可能缺失）
+    DO $$
+    BEGIN
+        IF NOT EXISTS (
+            SELECT 1 FROM pg_constraint
+            WHERE conname = 'unresolved_alignments_concept_id_lang_id_key'
+        ) THEN
+            ALTER TABLE unresolved_alignments
+                ADD CONSTRAINT unresolved_alignments_concept_id_lang_id_key
+                UNIQUE (concept_id, lang_id);
+        END IF;
+    END$$;
+
+    -- 8. 审计快照表：记录每次流水线运行后的词典完整度指标
+    CREATE TABLE IF NOT EXISTS lexicon_audit_snapshots (
+        id                    BIGSERIAL PRIMARY KEY,
+        snapshot_at           TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        lang_id               VARCHAR(10) NOT NULL,
+        total_concepts        INTEGER NOT NULL,
+        aligned_concepts      INTEGER NOT NULL,
+        exact_aligned         INTEGER NOT NULL,
+        meili_aligned         INTEGER NOT NULL,
+        dlq_count             INTEGER NOT NULL,
+        coverage_pct          FLOAT NOT NULL,
+        word_count            INTEGER NOT NULL,
+        ipa_coverage_pct      FLOAT NOT NULL,
+        sentence_coverage_pct FLOAT NOT NULL
+    );
     """
 
     try:
         with engine.begin() as conn:
             conn.execute(text(ddl_script))
-        context.log.info("🐘 PostgreSQL 数仓环境检测完毕，7 张物理表基建就绪！")
+        context.log.info("🐘 PostgreSQL 数仓环境检测完毕，8 张物理表基建就绪！")
         return "SCHEMA_READY"
     except Exception as e:
         context.log.error(f"💥 数仓基建初始化失败，请检查数据库连接或权限: {e}")

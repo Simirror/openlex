@@ -30,14 +30,20 @@ plugins:
       force_update_download: false
       target_languages:
         - est              # 爱沙尼亚语
-        # - deu            # 德语
-        # - fra            # 法语
+        - eng
+        #- deu            # 德语
+        #- fra            # 法语
+        #- jpn            # 日语
+        #- rus            # 俄语
+        - zho            # 中文
         # - cmn            # 普通话
 
     tatoeba:
       force_update_download: false
       target_languages:
         - est
+        - eng
+        - zho
         # - deu
         # - fra
 

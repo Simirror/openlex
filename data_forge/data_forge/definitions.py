@@ -12,6 +12,9 @@ from data_forge.plugins.tatoeba import assets_transform as tatoeba_transform
 # 🏛️ 阶段 4: Concepticon 概念层 (四阶段: 骨架 → 映射 → 精确对齐 → Meilisearch 模糊补全)
 from data_forge.plugins.concepts import assets_seed as concepts_concepticon
 
+# 📊 阶段 5: 词典完整度审计
+from data_forge.plugins.audit import assets_audit as audit
+
 # 🛡️ 基建层
 from data_forge import assets_init
 
@@ -30,6 +33,7 @@ all_assets = load_assets_from_modules([
                               #                  concepticon_lang_seed,
                               #                  concepticon_kaikki_alignment,
                               #                  concepticon_meili_gapfill
+    audit,                    # audit: lexicon_audit_report
 ])
 
 defs = Definitions(

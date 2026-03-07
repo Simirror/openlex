@@ -21,6 +21,8 @@ def tatoeba_raw_files(context: AssetExecutionContext) -> dict[str, Path]:
 
     for lang_meta in tatoeba_config.target_languages:
         iso3 = lang_meta.iso_639_3
+        if iso3 == "zho":
+            iso3 = "cmn"  # Tatoeba 使用 'cmn' 代表中文
         # Tatoeba 官方下载链接规范 (如: eng_sentences.tsv.bz2)
         url = f"https://downloads.tatoeba.org/exports/per_language/{iso3}/{iso3}_sentences.tsv.bz2"
         dest_path = base_dir / f"tatoeba_{iso3}_sentences.tsv.bz2"
