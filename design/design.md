@@ -19,13 +19,20 @@ OpenLex v3.1 是一个**概念驱动 (Concept-Driven)**、**游戏化就绪 (Gam
 
 ## 🏗️ 2. 核心系统架构：三大柱石 (The 3 Pillars)
 
-### 🏛️ 柱石 I: Master Concept Seed Builder (造物主生成器)
+### 🏛️ 柱石 I: Concepticon 概念层 (The Concept Backbone)
 
-**定位**：系统绝对真理的源头，管理约 3000~5000 个无语言属性的核心概念。
+**定位**：系统绝对真理的源头，以 **Concepticon** 学术图谱作为所有跨语言概念的权威锚点，管理约 3000 个无语言属性的核心概念。
 
-* **双模主键系统**：拥抱 Wikidata 的绝对权威（以 `Q-Node` 为主键），同时保留教学特供场景的逃生舱（如 `LEX_GREET_01`）。
-* **自愈合循环 (The Healing Loop)**：Dagster Sensor 自动监听下游抛出的 `pending_seeds`（孤儿词汇队列），通过人工或 AI 辅助补充本体节点，形成闭环。
-* **防篡改与溯源**：强制释义溯源（隔离专家手写与 AI 幻觉），并在节点合并时提供 `replaced_by_id` 物理重定向指针。
+**数据来源 (Static Authority)**：
+
+* **概念骨架**：`concepticon-data/concepticondata/concepticon.tsv` — 提供 `ID`（数字主键）、`GLOSS`（英文概念名）、`SEMANTICFIELD`（语义域）、`DEFINITION`（释义）、`ONTOLOGICAL_CATEGORY`（本体类型：Person/Thing / Action/Process / Property）。
+* **语言映射基础层**：`concepticon-data/mappings/map-{iso}.tsv` — 格式为 `ID | CONCEPT_GLOSS///word_form | PRIORITY`，提供 40 种语言的草稿级词形对齐（覆蓋率不完整，需 Kaikki 补全）。
+
+**工程处理原则**：
+
+* **主键沿用 Concepticon ID**：使用原始整数 ID（如 `2`、`27`），在数据库中以字符串 `"CICON_2"` 存储，既保留溯源能力又满足主键格式校验。
+* **映射层分级信任**：`map-*.tsv` 中的 `PRIORITY` 字段直接映射为 `confidence_score`（归一化处理），越高表示越受词典权威认可。
+* **Kaikki 扩充**：对覆蓋率不足的语言，通过 Meilisearch 模糊对齐 Kaikki 词条来补全 `concept_word_links`，补全结果 `aligned_by = 'meilisearch_bot'`（置信度 < 1.0）。
 
 ### 🏭 柱石 II: Data Forge (ELT 数据锻造厂)
 
@@ -74,9 +81,41 @@ OpenLex v3.1 是一个**概念驱动 (Concept-Driven)**、**游戏化就绪 (Gam
 
 ## 🗃️ 4. 数据源生态矩阵 (Data Source Ecosystem)
 
-* **多语言重型航母**：Kaikki (机器可读 Wiktionary), OMW (Open Multilingual WordNet)。
-* **单语言权威狙击手**：DWDS (德), JMdict (日), Sõnaveeb (爱沙尼亚) — 解决深度特异性。
-* **战术辅助外挂**：Tatoeba (精准 Span 例句), SUBTLEX (真实世界词频排序)。
+数据源按**服务模式**分为三类，对应 `forge_config.yaml` 中的三级 `plugins` 配置节，由 `core_config.py` 的强类型 Pydantic 模型分别校验。
+
+### 🌐 类型 A：通用数据源 (Universal Multi-language)
+
+支持配置多目标语言（`target_languages`），同一套插件代码服务全语言。`forge_config.yaml` 中的 `plugins.universal` 节。
+
+| 数据源 | 语言覆蓋 | 内容类型 | 接入状态 |
+| --- | --- | --- | --- |
+| **Kaikki** | 50+ 语言 | 词典（词形/IPA/释义/词性） | ✅ 已实现 |
+| **Tatoeba** | 300+ 语言 | 带 Span 对齐的自然例句 | ✅ 已实现 |
+| **Concepticon mappings** | 40 种语言 | 概念→词形草稿映射（优先度加权）| ✅ 已实现 |
+| ConceptNet | 30+ 语言 | 跨语言实体关系图谱 | 🔜 规划中 |
+
+### 🎯 类型 B：单语言专用数据源 (Single-language Specialized)
+
+硬编码目标语言，提供该语言的深度权威数据（无 `target_languages` 配置）。`forge_config.yaml` 中的 `plugins.single_lang` 节。
+
+| 数据源 | 语言 | 内容类型 | 接入状态 |
+| --- | --- | --- | --- |
+| **Sõnaveeb** | 爱沙尼亚语 (et) | 国家权威词典 + 词形变化表 | 🔜 规划中 |
+| **DWDS** | 德语 (de) | 权威词频统计与历史语料 | 🔜 规划中 |
+| **JMdict / JMdictDB** | 日语 (ja) | 结构化词典含词形变化注释 | 🔜 规划中 |
+| **CC-CEDICT** | 中文 (zh) | 中英双语词典 | 🔜 规划中 |
+| **OpenRussian** | 俄语 (ru) | 开源俄语词形变化词典 | 🔜 规划中 |
+
+### 🔧 类型 C：辅助/元数据数据源 (Auxiliary)
+
+不提供词汇本体，而是对已有词汇进行**富化**（频率、难度分级、音频、实体元数据）。`forge_config.yaml` 中的 `plugins.auxiliary` 节。
+
+| 数据源 | 内容类型 | 输出字段 | 接入状态 |
+| --- | --- | --- | --- |
+| **SUBTLEX** | 真实字幕语料词频排序 | `words.frequency_rank` | 🔜 规划中 |
+| **CEFR 词表** | 欧洲语言框架难度分级 | `words.cefr_level` | 🔜 规划中 |
+| **Wikidata** | 实体元数据（emoji、图片链接）| `master_concepts.emoji` | 🔜 规划中 |
+| **Common Voice / Forvo** | 真人朗读发音音频 | `words.audio_url` | 🔜 规划中 |
 
 ---
 
@@ -101,30 +140,33 @@ OpenLex v3.1 是一个**概念驱动 (Concept-Driven)**、**游戏化就绪 (Gam
 
 ```text
 openlex-v3-monorepo/
-├── 📄 pyproject.toml               # uv Workspace (members = ["openlex_core", "seed_builder", "data_forge"])
+├── 📄 pyproject.toml               # uv Workspace (members = ["openlex_core", "data_forge"])
 ├── 📄 README.md                    # 本架构大纲
-├── 📁 docs/                        # 宪法存放地 (DBML)
+├── 📁 design/                      # 宪法存放地 (DBML + 架构文档)
 │
-├── 📁 openlex_core/                # 🧱 [新增] 共享基建层 (被 builder 和 forge 依赖)
+├── 📁 concepticon-data/            # 🏛️ 柱石 I: Concepticon 学术图谱 (Git Submodule)
+│   ├── concepticondata/
+│   │   └── concepticon.tsv         # 权威概念骨架 (~3000 条，含语义域与本体类型)
+│   └── mappings/
+│       └── map-{iso}.tsv           # 40 种语言的草稿级词形映射 (优先度加权)
+│
+├── 📁 openlex_core/                # 🧱 共享基建层 (被 data_forge 依赖)
 │   ├── pyproject.toml
 │   └── src/
 │       ├── db_session.py           # PG 连接池与会话工厂
 │       ├── models_pg.py            # SQLAlchemy 模型 (包含全套 CheckConstraint 与 Enum)
 │       └── models_pydantic.py      # 数据清洗与 DLQ 契约定义
 │
-├── 📁 seed_builder/                # 🏛️ 柱石 I: 概念生成器
-│   ├── pyproject.toml
-│   └── src/
-│       ├── wikidata_sparql.py      # Q-Node 批量抓取器
-│       └── manual_curation.py      # 专家 YAML 解析器写入 PG
-│
 ├── 📁 data_forge/                  # 🏭 柱石 II: ELT 流水线
 │   ├── pyproject.toml
 │   └── src/
-│       ├── plugins/                # 各语言提取插件 (kaikki, tatoeba)
+│       ├── plugins/
+│       │   ├── concepts/           # Concepticon 概念层插件 (解析 .tsv + mappings)
+│       │   ├── kaikki/             # Kaikki 词典插件 (Extract + Transform)
+│       │   └── tatoeba/            # Tatoeba 例句插件 (Extract + Transform)
 │       ├── pipeline/               
 │       │   ├── assets.py           # Dagster SDA 资产网络
-│       │   ├── checks.py           # 落地 6 大 SLA 指标的断言
+│       │   ├── checks.py           # 落地 SLA 指标的断言
 │       │   └── sensors.py          # 轮询 DLQ 的事件触发器
 │       └── exporters/              # PG -> SQLite 打包封卷脚本
 │

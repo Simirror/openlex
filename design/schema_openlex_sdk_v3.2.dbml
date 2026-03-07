@@ -79,11 +79,14 @@ Table grammar_skill_examples {
 // -------------------------------------------------------------------------------------
 
 Table concepts {
-  id varchar [pk]
-  wikidata_qnode varchar
-  wordnet_id varchar
-  emoji varchar
-  color_hex varchar
+  id varchar [pk, note: "格式: CICON_{concepticon_id}, 如 CICON_27"]
+  concepticon_id int [not null, unique, note: "Concepticon 原始数字 ID"]
+  gloss varchar [not null, note: "英文概念名称 (GLOSS 列)"]
+  semantic_field varchar [note: "语义域 (SEMANTICFIELD 列)"]
+  ontological_category varchar [note: "本体类型: Person/Thing / Action/Process / Property"]
+  universal_pos varchar [not null, note: "由 ONTOLOGICAL_CATEGORY 映射: NOUN/VERB/ADJ/NUM/X"]
+  definition text [note: "来自 DEFINITION 列"]
+  curation_status varchar [default: 'draft']
   created_at timestamp [default: `now()`]
   updated_at timestamp
 }
@@ -93,6 +96,32 @@ Table concept_tags {
   tag_name varchar [not null]
   indexes {
     (concept_id, tag_name) [unique]
+  }
+}
+
+// Concepticon 语言映射暂存表 (Phase B 写入，Phase C 消费)
+// 不设 FK 到 words，允许在 kaikki 入仓前先写入
+Table concepticon_raw_mappings {
+  id int64 [pk, increment]
+  concept_id varchar [ref: > concepts.id, not null]
+  lang_id varchar [not null, note: "ISO 639-3"]
+  word_form varchar [not null]
+  priority int [not null, default: 1, note: "来自 map-*.tsv PRIORITY 列，越大越权威"]
+  indexes {
+    (concept_id, lang_id, word_form) [unique]
+  }
+}
+
+// 对齐失败的死信队列 (DLQ)
+Table unresolved_alignments {
+  id int64 [pk, increment]
+  concept_id varchar [not null]
+  lang_id varchar [not null]
+  gloss varchar [not null]
+  best_score float [note: "Meilisearch 最高对齐分，null 代表尚未尝试"]
+  created_at timestamp [default: `now()`]
+  indexes {
+    (concept_id, lang_id) [unique]
   }
 }
 

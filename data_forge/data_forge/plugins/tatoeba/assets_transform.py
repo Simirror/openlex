@@ -23,7 +23,7 @@ def tatoeba_pg_warehouse(context: AssetExecutionContext, tatoeba_mongodb_collect
     sentences_table = table("example_sentences", column("id"), column("lang_id"), column("text"), column("source_name"), column("updated_at"))
     links_table = table("sentence_word_links", column("sentence_id"), column("word_id"), column("span_start"), column("span_end"))
 
-    for lang_meta in settings.plugins.get('tatoeba').target_languages:
+    for lang_meta in settings.plugins.universal.tatoeba.target_languages:
         iso3 = lang_meta.iso_639_3
         
         # -----------------------------------------

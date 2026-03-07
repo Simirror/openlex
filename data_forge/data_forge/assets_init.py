@@ -9,7 +9,7 @@ from data_forge.db import get_pg_engine
 def pg_warehouse_schema(context: AssetExecutionContext) -> str:
     engine = get_pg_engine()
 
-    # 🚀 极其严谨的 DDL 幂等建表语句
+    # DDL 完全幂等，无论执行多少次都安全
     ddl_script = """
     -- 1. 词汇主表
     CREATE TABLE IF NOT EXISTS words (
@@ -31,7 +31,7 @@ def pg_warehouse_schema(context: AssetExecutionContext) -> str:
         updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
     );
 
-    -- 3. 跨表映射桥梁表 (Span 对齐)
+    -- 3. 例句-词汇 Span 对齐桥梁表
     CREATE TABLE IF NOT EXISTS sentence_word_links (
         sentence_id BIGINT NOT NULL,
         word_id BIGINT NOT NULL,
@@ -41,33 +41,58 @@ def pg_warehouse_schema(context: AssetExecutionContext) -> str:
         FOREIGN KEY (sentence_id) REFERENCES example_sentences(id) ON DELETE CASCADE,
         FOREIGN KEY (word_id) REFERENCES words(id) ON DELETE CASCADE
     );
-    -- 4. 终极真理：跨语言概念主表 (Q-Nodes)
+
+    -- 4. 跨语言概念主表 (Concepticon 驱动，主键格式: CICON_{ID})
     CREATE TABLE IF NOT EXISTS master_concepts (
-        concept_id VARCHAR(50) PRIMARY KEY,  -- 例如 'Q108'
-        concept_type VARCHAR(50) DEFAULT 'entity',
-        gloss_en TEXT NOT NULL,              -- 核心英文锚点释义
-        aliases JSONB,                       -- 多语言别名/同义词映射
-        metadata JSONB,                      -- 存储维基百科链接、图片等扩展属性
-        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+        concept_id   VARCHAR(30) PRIMARY KEY,        -- 如 'CICON_27'
+        concepticon_id INTEGER UNIQUE NOT NULL,       -- Concepticon 原始数字 ID
+        gloss        VARCHAR(255) NOT NULL,           -- 英文概念名 (GLOSS 列)
+        semantic_field VARCHAR(100),                  -- 语义域 (SEMANTICFIELD 列)
+        ontological_category VARCHAR(30),            -- 本体类型
+        universal_pos VARCHAR(20) NOT NULL,           -- 由 ontological_category 映射
+        definition   TEXT,                            -- DEFINITION 列
+        curation_status VARCHAR(20) DEFAULT 'draft',
+        updated_at   TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
     );
 
-    -- 5. 黄金桥梁：符号(Word)与灵魂(Concept)的对齐表
+    -- 5. Concepticon 语言映射暂存表 (Phase B 写入，Phase C 消费)
+    --    无 FK 约束，作为轻量级缓存，允许在 words 表就绪前写入
+    CREATE TABLE IF NOT EXISTS concepticon_raw_mappings (
+        id         BIGSERIAL PRIMARY KEY,
+        concept_id VARCHAR(30) NOT NULL,
+        lang_id    VARCHAR(10) NOT NULL,
+        word_form  VARCHAR(255) NOT NULL,
+        priority   INTEGER NOT NULL DEFAULT 1,
+        UNIQUE (concept_id, lang_id, word_form)
+    );
+
+    -- 6. 概念-词汇对齐桥梁表
     CREATE TABLE IF NOT EXISTS concept_word_links (
-        concept_id VARCHAR(50) NOT NULL,
-        word_id BIGINT NOT NULL,
-        confidence_score FLOAT DEFAULT 1.0,  -- 对齐置信度 (机器匹配可能<1.0，人工确认为1.0)
-        aligned_by VARCHAR(50) NOT NULL,     -- 记录是谁对齐的 (如 'meilisearch_bot', 'human')
+        concept_id       VARCHAR(30) NOT NULL,
+        word_id          BIGINT NOT NULL,
+        confidence_score FLOAT DEFAULT 1.0,
+        aligned_by       VARCHAR(50) NOT NULL,
         PRIMARY KEY (concept_id, word_id),
         FOREIGN KEY (concept_id) REFERENCES master_concepts(concept_id) ON DELETE CASCADE,
         FOREIGN KEY (word_id) REFERENCES words(id) ON DELETE CASCADE
     );
+
+    -- 7. 死信队列：对齐失败的概念 (DLQ)
+    CREATE TABLE IF NOT EXISTS unresolved_alignments (
+        id         BIGSERIAL PRIMARY KEY,
+        concept_id VARCHAR(30) NOT NULL,
+        lang_id    VARCHAR(10) NOT NULL,
+        gloss      VARCHAR(255) NOT NULL,
+        best_score FLOAT,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE (concept_id, lang_id)
+    );
     """
 
     try:
-        # 使用 engine.begin() 开启事务，保证三张表要么全建成功，要么全失败回滚
         with engine.begin() as conn:
             conn.execute(text(ddl_script))
-        context.log.info("🐘 PostgreSQL 数仓环境检测完毕，物理表基建就绪！")
+        context.log.info("🐘 PostgreSQL 数仓环境检测完毕，7 张物理表基建就绪！")
         return "SCHEMA_READY"
     except Exception as e:
         context.log.error(f"💥 数仓基建初始化失败，请检查数据库连接或权限: {e}")

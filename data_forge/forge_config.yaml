@@ -1,20 +1,59 @@
-# 锻造厂全局设定
+﻿# ============================================================
+# OpenLex Data Forge  运行时配置文件
+#   forge_config.yaml
+# ============================================================
+
 database:
-  mongo_uri: "mongodb://mongo_admin:mongo_secret_2026@localhost:27017/openlex_lake?authSource=admin"
-  pg_uri: "postgresql://openlex_admin:forge_secret_2026@localhost:5432/openlex_forge"
-# 🚀 新增 Meilisearch 罗盘节点
+  mongo_uri: "mongodb://localhost:27017"
+  pg_uri:    "postgresql://openlex:openlex@localhost:5432/openlex"
   meili_url: "http://localhost:7700"
-  meili_key: "meili_super_secret_key_v3"
+  meili_key: "masterKey"
+
 network:
-  proxy_url: "http://127.0.0.1:10808" # 代理配置
+  proxy_url:       null        # e.g. "http://127.0.0.1:7890"
   timeout_seconds: 300
 
+# ============================================================
+# 插件配置：三层数据源体系
+#
+#   universal    通用多语言数据源（支持配置 target_languages）
+#   single_lang  单语言专用数据源（目标语言硬编码）
+#   auxiliary    辅助/元数据源（词频、难度、音频）
+# ============================================================
+
 plugins:
-  kaikki:
-    force_update_download: false  # 是否强制覆盖已有的 jsonl
-    target_languages:
-      - "est"
-  tatoeba:
-    force_update_download: false
-    target_languages:
-      - "est"
+
+  #  类型 A：通用多语言数据源 
+  universal:
+
+    kaikki:
+      force_update_download: false
+      target_languages:
+        - est              # 爱沙尼亚语
+        # - deu            # 德语
+        # - fra            # 法语
+        # - cmn            # 普通话
+
+    tatoeba:
+      force_update_download: false
+      target_languages:
+        - est
+        # - deu
+        # - fra
+
+  #  类型 B：单语言专用数据源（按需开启）
+  single_lang: {}
+    # dwds:
+    #   force_update_download: false     # 德语 DWDS，lang_id 固定为 deu
+    # jmdict:
+    #   force_update_download: false     # 日语 JMdict，lang_id 固定为 jpn
+    # sonaveeb:
+    #   force_update_download: false     # 爱沙尼亚语 Sõnaveeb，lang_id 固定为 est
+
+  #  类型 C：辅助/元数据数据源（按需开启）
+  auxiliary: {}
+    # subtlex:
+    #   force_update_download: false
+    #   target_languages:
+    #     - est
+    #     - deu

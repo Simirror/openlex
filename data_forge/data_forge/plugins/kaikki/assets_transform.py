@@ -13,6 +13,7 @@ from sqlalchemy.dialects.postgresql import insert
 from .models_pydantic import KaikkiWordRecord
 from data_forge.core_config import settings
 from data_forge.db import get_pg_engine
+from data_forge.meili import get_meili_client
 
 # 假设的内部库，获取 SQLAlchemy 引擎
 # from openlex_core.src.db_session import get_pg_engine
@@ -55,7 +56,7 @@ def kaikki_pg_warehouse(
         column("updated_at"),
     )
 
-    for lang_meta in settings.plugins.get("kaikki").target_languages:
+    for lang_meta in settings.plugins.universal.kaikki.target_languages:
         iso3 = lang_meta.iso_639_3  # 提取纯正的 iso-639-3 代码 (如 'est')
         # 🚀 修复：使用 iso3 拼接集合名称
         collection_name = f"kaikki_raw_{iso3}"
@@ -148,3 +149,62 @@ def kaikki_pg_warehouse(
         f"🎉 转换完成！总读取: {stats['processed']}, 成功入仓: {stats['inserted']}, 踢入 DLQ: {stats['dlq_dropped']}"
     )
     return stats
+
+
+@asset(
+    group_name="data_warehouse",
+    description="将 PG words 表中各语言词汇索引到 Meilisearch，供 Phase D 模糊对齐使用",
+)
+def kaikki_meili_word_index(
+    context: AssetExecutionContext,
+    kaikki_pg_warehouse: dict,
+) -> dict:
+    """Phase D 前置步骤：把 words 表按语言分别写入 Meilisearch 的 words_{iso3} 索引。"""
+    pg_engine = get_pg_engine()
+    meili = get_meili_client()
+    BATCH_SIZE = 1000
+    result_stats: dict[str, int] = {}
+
+    kaikki_cfg = settings.plugins.universal.kaikki
+    if kaikki_cfg is None:
+        context.log.warning("未配置 Kaikki 插件，跳过 Meilisearch 词汇索引。")
+        return result_stats
+
+    for lang_meta in kaikki_cfg.target_languages:
+        iso3 = lang_meta.iso_639_3
+        index_name = f"words_{iso3}"
+
+        docs: list[dict] = []
+        with pg_engine.connect() as conn:
+            rows = conn.execute(
+                text("SELECT id, lemma, pos, ipa FROM words WHERE lang_id = :lang_id"),
+                {"lang_id": iso3},
+            ).fetchall()
+
+        if not rows:
+            context.log.warning(f"{iso3.upper()}: words 表为空，跳过 Meilisearch 索引。")
+            continue
+
+        docs = [
+            {
+                "id":    row.id,
+                "lemma": row.lemma,
+                "pos":   row.pos,
+                "ipa":   row.ipa or "",
+            }
+            for row in rows
+        ]
+
+        meili_index = meili.index(index_name)
+        meili_index.update_searchable_attributes(["lemma"])
+        meili_index.update_filterable_attributes(["pos"])
+
+        for i in range(0, len(docs), BATCH_SIZE):
+            meili_index.add_documents(docs[i : i + BATCH_SIZE])
+
+        result_stats[iso3] = len(docs)
+        context.log.info(
+            f"{iso3.upper()}: 已向 Meilisearch [{index_name}] 索引 {len(docs)} 个词条。"
+        )
+
+    return result_stats

@@ -25,7 +25,7 @@ def _download_progress_hook(tqdm_instance):
 
 @asset(group_name="data_lake", description="1. 本地化下载 Kaikki JSONL (Local-First)")
 def kaikki_raw_files(context: AssetExecutionContext) -> dict[str, Path]:
-    kaikki_config = settings.plugins.get("kaikki")
+    kaikki_config = settings.plugins.universal.kaikki
     proxy_url = settings.network.proxy_url
 
     if proxy_url:

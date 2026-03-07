@@ -10,7 +10,7 @@ from data_forge.core_config import settings
 
 @asset(group_name="data_lake", description="1. 拉取 Tatoeba 语言包 (TSV.bz2)")
 def tatoeba_raw_files(context: AssetExecutionContext) -> dict[str, Path]:
-    tatoeba_config = settings.plugins.get('tatoeba')
+    tatoeba_config = settings.plugins.universal.tatoeba
     if not tatoeba_config:
         context.log.info("⏭️ 未配置 Tatoeba 插件，跳过执行。")
         return {}

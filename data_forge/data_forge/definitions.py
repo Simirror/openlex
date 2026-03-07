@@ -1,29 +1,35 @@
 from pathlib import Path
 from dagster import Definitions, load_assets_from_modules, FilesystemIOManager
 
-# 📥 导入阶段 1 & 2: 提取与入湖资产 (Extract & Load)
+# 📥 阶段 1 & 2: 提取与入湖 (Extract & Load)
 from data_forge.plugins.kaikki import assets_extract as kaikki_extract
 from data_forge.plugins.tatoeba import assets_extract as tatoeba_extract
 
-# ⚙️ 导入阶段 3: 转换与入仓资产 (Transform) - 🚀 这里是刚刚补上的缺失环！
+# ⚙️ 阶段 3: 清洗转化入仓 (Transform)
 from data_forge.plugins.kaikki import assets_transform as kaikki_transform
 from data_forge.plugins.tatoeba import assets_transform as tatoeba_transform
-from data_forge.plugins.concepts import assets_seed as concepts_seed
-# 引入基建模块 🚀
+
+# 🏛️ 阶段 4: Concepticon 概念层 (四阶段: 骨架 → 映射 → 精确对齐 → Meilisearch 模糊补全)
+from data_forge.plugins.concepts import assets_seed as concepts_concepticon
+
+# 🛡️ 基建层
 from data_forge import assets_init
+
 # 持久化 IO Manager
 io_storage_dir = Path("data/dagster_io")
 io_storage_dir.mkdir(parents=True, exist_ok=True)
 persistent_io_manager = FilesystemIOManager(base_dir=str(io_storage_dir))
 
-# 在加载模块列表中加入 assets_init
 all_assets = load_assets_from_modules([
-    assets_init,         # 🛡️ 注入基建资产
-    kaikki_extract, 
-    tatoeba_extract,
-    kaikki_transform,
-    tatoeba_transform,
-    concepts_seed
+    assets_init,              # infrastructure: pg_warehouse_schema
+    kaikki_extract,           # data_lake: kaikki_raw_files, kaikki_mongodb_collection
+    tatoeba_extract,          # data_lake: tatoeba_raw_files, tatoeba_mongodb_collection
+    kaikki_transform,         # data_warehouse: kaikki_pg_warehouse, kaikki_meili_word_index
+    tatoeba_transform,        # data_warehouse: tatoeba_pg_warehouse
+    concepts_concepticon,     # knowledge_graph: concepticon_master_concepts,
+                              #                  concepticon_lang_seed,
+                              #                  concepticon_kaikki_alignment,
+                              #                  concepticon_meili_gapfill
 ])
 
 defs = Definitions(
