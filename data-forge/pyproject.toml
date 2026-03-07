@@ -1,26 +1,34 @@
 [project]
-name = "data_forge"
+name = "data-forge"
 version = "3.2.0"
 description = "OpenLex v3.2 - ELT Pipeline & Dagster Assets"
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 dependencies = [
-    # 架构依赖
     "dagster>=1.7.0",
     "dagster-webserver>=1.7.0",
     "pymongo>=4.6.0",
     "pyyaml>=6.0.1",
     "requests>=2.31.0",
-    # 你的自有组件与我们的基建
-    "langcode-turner", # 假设你已经发布或可通过 pip 安装
-    # 注意：uv Workspace 会自动将 root 下的 openlex_core 链接过来
+    "psycopg2-binary",
+    "langcode-turner",
+    # 强制声明对核心库的依赖
+    "openlex-core" 
 ]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+# 🚀 架构师防线：强制告诉打包工具，代码在 src/data_forge 下面
 [tool.hatch.build.targets.wheel]
 packages = ["src/data_forge"]
 
+[tool.hatch.build.targets.sdist]
+include = ["src/data_forge"]
+
 [tool.dagster]
 module_name = "data_forge.pipeline.definitions"
+
+# 🚀 架构师防线：显式声明 openlex-core 来自本地工作区
+[tool.uv.sources]
+openlex-core = { workspace = true }

@@ -1,0 +1,12 @@
+[project]
+name = "audit-dashboard"
+version = "3.2.0"
+description = "OpenLex v3.2 - Audit Dashboard"
+requires-python = ">=3.12"
+dependencies = [
+    "streamlit>=1.30.0"
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

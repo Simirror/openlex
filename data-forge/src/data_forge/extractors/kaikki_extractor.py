@@ -16,7 +16,7 @@ from langcode_turner import langcode_turner
 
 # 统一定义 Data Lake 的物理落盘区
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
-KAIKKI_RAW_DIR = PROJECT_ROOT / "data_forge" / "data_lake" / "raw" / "kaikki"
+KAIKKI_RAW_DIR = PROJECT_ROOT / "data-forge" / "data_lake" / "raw" / "kaikki"
 
 @asset(
     group_name="extractors",

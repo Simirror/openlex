@@ -1,8 +1,8 @@
 [tool.uv.workspace]
 members = [
-    "openlex_core",
-    "data_forge",
-    "audit_dashboard"
+    "openlex-core",
+    "data-forge",
+    "audit-dashboard"
 ]
 
 [project]
@@ -12,6 +12,7 @@ description = "OpenLex v3.2 Monorepo Workspace"
 requires-python = ">=3.14"
 dependencies = [
     "dagster>=1.12.18",
+    "dagster-webserver>=1.12.18",
     "pydantic>=2.12.5",
 ]
 
