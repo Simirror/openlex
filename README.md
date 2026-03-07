@@ -1,93 +1,183 @@
-# openlex
+# 🌌 OpenLex v3.1
 
+**概念驱动 · 游戏化就绪 · 多语言强关联** 的现代词汇图谱引擎。
 
+OpenLex 以 [Concepticon](https://concepticon.clld.org/) 学术图谱作为跨语言概念锚点，汇聚 Kaikki（机器可读 Wiktionary）与 Tatoeba 例句库，通过 Dagster ELT 流水线锻造成结构化的多语言词汇图谱，最终打包为单文件只读 SQLite 供 Rust/WASM 游戏引擎直接读取。
 
-## Getting started
+> 完整架构文档见 [design/design.md](design/design.md)。
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+---
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 🏗️ 三大柱石架构
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/openlex1/openlex.git
-git branch -M main
-git push -uf origin main
+┌─────────────────────────────────────────────────────────────┐
+│  柱石 I: Concepticon 概念层                                   │
+│  ~4074 个无语言属性的核心概念 (CICON_* 主键)                   │
+│  + 40 种语言的草稿词形映射 (map-{iso}.tsv)                    │
+└─────────────────────┬───────────────────────────────────────┘
+                      │ Phase A/B/C/D
+┌─────────────────────▼───────────────────────────────────────┐
+│  柱石 II: Data Forge (ELT 流水线)                             │
+│  Kaikki → MongoDB (数据湖) → PostgreSQL (数仓)               │
+│  Tatoeba → 例句与 Span 对齐                                   │
+│  Meilisearch → Phase D 模糊补全未对齐概念                     │
+│  最终导出 → openlex_v3_{version}.db (SQLite)                  │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+┌─────────────────────▼───────────────────────────────────────┐
+│  柱石 III: Engine Core (Rust WASM + Deno 服务端)              │
+│  wasm32-wasi 出题引擎 + Deno KV 玩家状态 + WIT 接口           │
+└─────────────────────────────────────────────────────────────┘
 ```
 
-## Integrate with your tools
+---
 
-* [Set up project integrations](https://gitlab.com/openlex1/openlex/-/settings/integrations)
+## 📦 Monorepo 结构
 
-## Collaborate with your team
+```
+openlex/
+├── pyproject.toml              # uv Workspace (members = [openlex_core, data_forge])
+├── docker-compose.yml          # 一键启动 PostgreSQL + MongoDB + Meilisearch
+├── design/                     # 架构文档与 DBML Schema
+│   ├── design.md               # 工程总纲 (Master Blueprint)
+│   ├── schema_openlex_sdk_v3.2.dbml
+│   └── master_concept_forge.dbml
+├── concepticon-data/           # Git Submodule — Concepticon 学术图谱
+│   ├── concepticondata/
+│   │   ├── concepticon.tsv     # 概念骨架 (~4074 条)
+│   │   └── conceptlists/
+│   └── mappings/
+│       └── map-{iso}.tsv       # 40 种语言草稿映射
+├── openlex_core/               # 共享基建层 (DB 连接、Pydantic 模型)
+└── data_forge/                 # 柱石 II: ELT 流水线
+    ├── forge_config.yaml       # 运行时配置 (数据库 URI、目标语言)
+    └── data_forge/
+        ├── core_config.py      # 三层插件配置 (Pydantic)
+        ├── assets_init.py      # DDL: 创建 7 张 PG 表
+        ├── definitions.py      # Dagster Definitions 入口
+        └── plugins/
+            ├── concepts/       # Concepticon 四阶段对齐流水线
+            ├── kaikki/         # Kaikki 词典 Extract + Transform
+            └── tatoeba/        # Tatoeba 例句 Extract + Transform
+```
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+---
 
-## Test and Deploy
+## ⚡ 快速开始
 
-Use the built-in continuous integration in GitLab.
+### 前置依赖
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+- Python ≥ 3.11，[uv](https://github.com/astral-sh/uv)
+- Docker（运行数据库服务）
 
-***
+### 1. 克隆并初始化
 
-# Editing this README
+```bash
+git clone --recurse-submodules <repo-url>
+cd openlex
+uv sync
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+> 若已克隆但 `concepticon-data/` 为空，执行：
+> ```bash
+> git submodule update --init --recursive
+> ```
 
-## Suggestions for a good README
+### 2. 启动数据库服务
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+```bash
+docker compose up -d
+```
 
-## Name
-Choose a self-explaining name for your project.
+启动后可用服务：
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+| 服务 | 端口 | 用途 |
+|---|---|---|
+| PostgreSQL | 5432 | 关系型数仓 |
+| MongoDB | 27017 | 原始数据湖 |
+| Meilisearch | 7700 | 模糊概念对齐 |
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### 3. 配置目标语言
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+编辑 `data_forge/forge_config.yaml`，在 `plugins.universal.kaikki.target_languages` 和 `tatoeba.target_languages` 中添加目标语言（ISO-639-3 代码）：
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+```yaml
+plugins:
+  universal:
+    kaikki:
+      target_languages:
+        - est   # 爱沙尼亚语
+        - deu   # 德语
+```
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### 4. 启动 Dagster UI 并运行流水线
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+```bash
+cd data_forge
+uv run dagster dev
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+> Dagster 新版也可使用 `uv run dg dev`。
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+打开 http://localhost:3000，在 Assets 视图中按以下顺序物化（Materialize）资产：
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+```
+pg_warehouse_schema
+  → kaikki_raw_files → kaikki_mongodb_collection → kaikki_pg_warehouse → kaikki_meili_word_index
+  → tatoeba_raw_files → tatoeba_mongodb_collection → tatoeba_pg_warehouse
+  → concepticon_master_concepts → concepticon_lang_seed
+      → concepticon_kaikki_alignment → concepticon_meili_gapfill
+```
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+---
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## 🗃️ 数据源插件体系
 
-## License
-For open source projects, say how it is licensed.
+`core_config.py` 的三层插件配置，对应 `forge_config.yaml` 的三个 `plugins` 子节：
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+| 类型 | 配置节 | 说明 | 当前状态 |
+|---|---|---|---|
+| **A 通用多语言** | `plugins.universal` | Kaikki、Tatoeba、Concepticon mappings | ✅ 已实现 |
+| **B 单语言专用** | `plugins.single_lang` | DWDS、JMdict、Sõnaveeb | 🔜 规划中 |
+| **C 辅助元数据** | `plugins.auxiliary` | SUBTLEX 词频、CEFR 分级、Wikidata | 🔜 规划中 |
+
+---
+
+## 🛠️ 核心技术栈
+
+| 领域 | 技术 |
+|---|---|
+| Monorepo 管理 | `uv` Workspace |
+| ELT 调度 | Dagster SDA |
+| 数据湖 | MongoDB |
+| 数仓 | PostgreSQL |
+| 模糊对齐 | Meilisearch |
+| 配置校验 | Pydantic v2 + pydantic-settings |
+| ID 生成 | MurmurHash3 (`mmh3`) |
+| 语言代码标准化 | `langcode-turner` |
+| 游戏引擎（规划） | Rust `wasm32-wasi` + Deno |
+
+---
+
+## 📐 Schema 概览
+
+PostgreSQL 数仓共 7 张核心表：
+
+| 表名 | 说明 |
+|---|---|
+| `master_concepts` | Concepticon 概念骨架 (`CICON_*` 主键) |
+| `concepticon_raw_mappings` | Phase B 暂存层：概念→词形草稿 |
+| `concept_word_links` | 最终对齐结果（精确匹配 / 模糊匹配） |
+| `unresolved_alignments` | DLQ 死信队列，待人工审核或二次补全 |
+| `words` | 来自 Kaikki 的全量词汇（MurmurHash ID） |
+| `example_sentences` | Tatoeba 例句 |
+| `sentence_word_links` | 例句↔词汇 Span 对齐桥接表 |
+
+完整 Schema 见 [design/schema_openlex_sdk_v3.2.dbml](design/schema_openlex_sdk_v3.2.dbml)。
+
+---
+
+## 📄 许可证
+
+本项目仅用于学术与个人研究目的。所引用的外部数据集（Concepticon、Kaikki、Tatoeba）各自遵从其原始许可证。

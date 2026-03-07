@@ -87,6 +87,40 @@ def pg_warehouse_schema(context: AssetExecutionContext) -> str:
         created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
         UNIQUE (concept_id, lang_id)
     );
+
+    -- ----------------------------------------------------------------
+    -- 迁移补丁：为已存在的旧表补齐新列 (幂等，ADD COLUMN IF NOT EXISTS)
+    -- ----------------------------------------------------------------
+    ALTER TABLE master_concepts ADD COLUMN IF NOT EXISTS concepticon_id      INTEGER;
+    ALTER TABLE master_concepts ADD COLUMN IF NOT EXISTS gloss                VARCHAR(255);
+    ALTER TABLE master_concepts ADD COLUMN IF NOT EXISTS semantic_field       VARCHAR(100);
+    ALTER TABLE master_concepts ADD COLUMN IF NOT EXISTS ontological_category VARCHAR(30);
+    ALTER TABLE master_concepts ADD COLUMN IF NOT EXISTS universal_pos        VARCHAR(20);
+    ALTER TABLE master_concepts ADD COLUMN IF NOT EXISTS definition           TEXT;
+    ALTER TABLE master_concepts ADD COLUMN IF NOT EXISTS curation_status      VARCHAR(20) DEFAULT 'draft';
+    ALTER TABLE master_concepts ADD COLUMN IF NOT EXISTS updated_at           TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP;
+
+    -- 旧列 gloss_en 可能带 NOT NULL 约束，先去掉以防 INSERT 冲突
+    DO $$
+    BEGIN
+        IF EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name = 'master_concepts' AND column_name = 'gloss_en'
+        ) THEN
+            ALTER TABLE master_concepts ALTER COLUMN gloss_en DROP NOT NULL;
+        END IF;
+    END$$;
+
+    -- concepticon_id 唯一约束（只在约束不存在时添加，用 DO BLOCK 保护）
+    DO $$
+    BEGIN
+        IF NOT EXISTS (
+            SELECT 1 FROM pg_constraint
+            WHERE conname = 'master_concepts_concepticon_id_key'
+        ) THEN
+            ALTER TABLE master_concepts ADD CONSTRAINT master_concepts_concepticon_id_key UNIQUE (concepticon_id);
+        END IF;
+    END$$;
     """
 
     try:
