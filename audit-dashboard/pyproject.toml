@@ -4,9 +4,20 @@ version = "3.2.0"
 description = "OpenLex v3.2 - Audit Dashboard"
 requires-python = ">=3.12"
 dependencies = [
-    "streamlit>=1.30.0"
+    "streamlit>=1.30.0",
+    "pandas>=2.0.0",
+    "sqlalchemy>=2.0.0",
+    "psycopg2-binary",
+    "openlex-core" 
 ]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.uv.sources]
+openlex-core = { workspace = true }
+
+# Tell Hatchling exactly where the package source is located
+[tool.hatch.build.targets.wheel]
+packages = ["src/audit_dashboard"]

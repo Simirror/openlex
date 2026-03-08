@@ -38,3 +38,5 @@ data_forge/sqlite_exports/
 .vscode/
 
 .tmp*
+
+*.gz

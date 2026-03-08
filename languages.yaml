@@ -7,3 +7,8 @@ active_sprint_languages:
     direction: "ltr"
     word_boundaries: "space"
     tts_locale: "en-US"
+  - lang_id: "zho"
+    native_name: "中文"
+    direction: "ltr"
+    word_boundaries: "none"
+    tts_locale: "zh-CN"

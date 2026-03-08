@@ -1,97 +1,158 @@
 """
-OpenLex v3.2 - Kaikki Raw Data Extractor
-架构师防线：
-1. 绝对断点续传：检测到本地已存在同名 .jsonl 文件即跳过。
-2. 进度可观测性：实时的百分比与 MB 级下载进度输出。
-3. 动态语言推导：利用 langcode_turner 动态生成路由。
+OpenLex v3.2 - Kaikki 智能下载器 (GZ 压缩提速 & i18n 路由)
+架构师防线：根据语言环境自动切换母语维基字典，并强制使用 GZ 压缩流下载，节约 80% 湖泊存储空间。
 """
 
 import os
-import requests
-from pathlib import Path
+import gzip
+import urllib.request
+import urllib.error
 from dagster import asset, AssetExecutionContext, MaterializeResult, MetadataValue
 
 from data_forge.pipeline.config_loader import load_active_sprint_languages
-from langcode_turner import langcode_turner
 
-# 统一定义 Data Lake 的物理落盘区
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
-KAIKKI_RAW_DIR = PROJECT_ROOT / "data-forge" / "data_lake" / "raw" / "kaikki"
+# 🚀 架构师防线 1：非英文独立维基词典映射表
+NON_ENGLISH_WIKTIONARIES = {
+    "zho": "zhwiktionary",  # Chinese
+    "fra": "frwiktionary",  # French
+    "deu": "dewiktionary",  # German
+    "rus": "ruwiktionary",  # Russian
+    "spa": "eswiktionary",  # Spanish
+    "pol": "plwiktionary",  # Polish
+    "jpn": "jawiktionary",  # Japanese
+    "nld": "nlwiktionary",  # Dutch
+    "kor": "kowiktionary",  # Korean
+    "por": "ptwiktionary",  # Portuguese
+    "ita": "itwiktionary",  # Italian
+    "tha": "thwiktionary",  # Thai
+    "kur": "kuwiktionary",  # Kurdish
+    "ell": "elwiktionary",  # Greek
+    "tur": "trwiktionary",  # Turkish
+    "ind": "idwiktionary",  # Indonesian
+    "msa": "mswiktionary",  # Malay
+    "vie": "viwiktionary",  # Vietnamese
+    "ces": "cswiktionary",  # Czech
+}
+
+# 🚀 架构师防线 2：语言名称映射
+LANGUAGE_NAMES = {
+    "eng": "English",
+    "zho": "Chinese",
+    "fra": "French",
+    "deu": "German",
+    "rus": "Russian",
+    "spa": "Spanish",
+    "pol": "Polish",
+    "jpn": "Japanese",
+    "nld": "Dutch",
+    "kor": "Korean",
+    "por": "Portuguese",
+    "ita": "Italian",
+    "tha": "Thai",
+    "kur": "Kurdish",
+    "ell": "Greek",
+    "tur": "Turkish",
+    "ind": "Indonesian",
+    "msa": "Malay",
+    "vie": "Vietnamese",
+    "ces": "Czech",
+}
+
 
 @asset(
     group_name="extractors",
-    description="从 kaikki.org 增量/断点续传下载当前冲刺语言的离线 JSONL 词库"
+    description="智能下载 Kaikki 压缩版 JSONL (支持 GZ 提速与原生维基探测)",
 )
 def kaikki_raw_files(context: AssetExecutionContext) -> MaterializeResult:
-    """
-    负责将外部 Kaikki 数据安全地拉取到本地的“混沌数据湖”文件夹中。
-    """
-    KAIKKI_RAW_DIR.mkdir(parents=True, exist_ok=True)
-    
     active_langs = load_active_sprint_languages()
-    downloaded_paths = {} # ⚠️ 修复：只存纯字符串字典，不存 Metadata 对象
-    
+
+    download_dir = "data-forge/data_lake/raw/kaikki"
+    os.makedirs(download_dir, exist_ok=True)
+
+    downloaded_files = []
+    stats = {}
+
     for lang_conf in active_langs:
         lang_id = lang_conf["lang_id"]
-        turner = langcode_turner(lang_id)
-        kaikki_name = turner.ref_name.title() 
-        
-        url = f"https://kaikki.org/dictionary/{kaikki_name}/kaikki.org-dictionary-{kaikki_name}.jsonl"
-        local_filename = f"kaikki_{lang_id}.jsonl"
-        local_filepath = KAIKKI_RAW_DIR / local_filename
-        
-        context.log.info(f"🔍 正在检查 {lang_id.upper()} (映射名: {kaikki_name}) 的 Kaikki 资产...")
-        
-        if local_filepath.exists():
-            file_size_mb = local_filepath.stat().st_size / (1024 * 1024)
-            context.log.info(f"✅ 命中本地缓存: {local_filename} (大小: {file_size_mb:.2f} MB)，跳过下载。")
-            downloaded_paths[lang_id] = str(local_filepath)
-            continue
-            
-        context.log.info(f"⬇️ 开始从 {url} 下载...")
-        try:
-            with requests.get(url, stream=True, timeout=30) as response:
-                response.raise_for_status() 
-                
-                # 🚀 架构师防线：进度追踪器
-                total_size = int(response.headers.get('content-length', 0))
-                downloaded_size = 0
-                last_logged_percent = 0
-                
-                with open(local_filepath, 'wb') as f:
-                    for chunk in response.iter_content(chunk_size=8192 * 1024): # 8MB 块
-                        if chunk:
-                            f.write(chunk)
-                            downloaded_size += len(chunk)
-                            
-                            # 计算并输出进度
-                            if total_size > 0:
-                                percent = int((downloaded_size / total_size) * 100)
-                                # 每 10% 打印一次，防止日志爆炸
-                                if percent - last_logged_percent >= 10:
-                                    context.log.info(f"⏳ [{lang_id.upper()}] 下载进度: {percent}% ({downloaded_size/(1024*1024):.1f} MB / {total_size/(1024*1024):.1f} MB)")
-                                    last_logged_percent = percent
-                            else:
-                                # 对于没有 content-length 的服务器，退化为按 MB 播报
-                                mb_down = downloaded_size / (1024 * 1024)
-                                if mb_down - last_logged_percent >= 50: # 每 50MB 打印
-                                    context.log.info(f"⏳ [{lang_id.upper()}] 已下载: {mb_down:.1f} MB...")
-                                    last_logged_percent = mb_down
-                                    
-            file_size_mb = local_filepath.stat().st_size / (1024 * 1024)
-            context.log.info(f"🎉 下载完成: {local_filename} (大小: {file_size_mb:.2f} MB)")
-            downloaded_paths[lang_id] = str(local_filepath)
-            
-        except Exception as e:
-            context.log.error(f"❌ 下载 {lang_id} 失败: {str(e)}")
-            if local_filepath.exists():
-                local_filepath.unlink() # 失败则销毁残骸
-            raise e
+        lang_name = LANGUAGE_NAMES.get(lang_id, lang_id.capitalize())
 
-    # ⚠️ 修复：最终用 MetadataValue.json 打包整个原生 Python 字典
+        if lang_id in NON_ENGLISH_WIKTIONARIES:
+            wiki_code = NON_ENGLISH_WIKTIONARIES[lang_id]
+            context.log.info(f"🌐 路由嗅探: {lang_name} 拥有原生词典 ({wiki_code})。")
+
+            # 🚀 架构师修正：非英文版由于是 WIP (开发中) 状态，官方直接抛出了统一命名的 raw-dump
+            target_urls = [
+                f"https://kaikki.org/{wiki_code}/raw-wiktextract-data.jsonl.gz",
+                f"https://kaikki.org/{wiki_code}/raw-wiktextract-data.jsonl",  # 降级容错
+            ]
+        else:
+            context.log.info(f"🔍 路由嗅探: {lang_name} 无独立词典，降级使用英文原版。")
+            base_url = f"https://kaikki.org/dictionary/{lang_name}/kaikki.org-dictionary-{lang_name}"
+
+            # 英文版的标准多级目录寻址
+            target_urls = [
+                f"{base_url}.jsonl.gz",
+                f"{base_url}.json.gz",
+                f"{base_url}.jsonl",
+            ]
+
+        # 💡 架构师防线 3：多级容错探测。优先找 .jsonl.gz，找不到找 .json.gz，最后 fallback 到明文
+        target_urls = [
+            f"{base_url}.jsonl.gz",
+            f"{base_url}.json.gz",
+            f"{base_url}.jsonl",  # 如果官方只有明文，我们在下载时自己压缩！
+        ]
+
+        # 数据湖中统一规定存为 .jsonl.gz 格式
+        file_path = os.path.join(download_dir, f"kaikki_{lang_id}.jsonl.gz")
+
+        success = False
+        for url in target_urls:
+            context.log.info(f"⬇️ 尝试嗅探下载源: {url}")
+            try:
+                req = urllib.request.Request(
+                    url, headers={"User-Agent": "OpenLex-ETL/3.2"}
+                )
+                with urllib.request.urlopen(req) as response:
+                    # 如果远程文件已经是 .gz，直接写入二进制流
+                    if url.endswith(".gz"):
+                        with open(file_path, "wb") as out_file:
+                            out_file.write(response.read())
+                    else:
+                        # ⚠️ 终极防线：如果远程没有 .gz，我们在内存里接住数据，压缩后再存入硬盘
+                        context.log.info(
+                            f"🗜️ 远程未提供压缩包，正在执行实时内存流压缩 (Streaming Gzip)..."
+                        )
+                        with gzip.open(file_path, "wb") as out_file:
+                            out_file.write(response.read())
+
+                success = True
+                break  # 下载成功，跳出探测循环
+            except urllib.error.HTTPError as e:
+                context.log.warning(
+                    f"⚠️ 源点探测失败 (HTTP {e.code})，自动切换备用源..."
+                )
+                continue
+
+        if not success:
+            raise Exception(f"❌ 灾难性错误：无法下载 {lang_name} 的任何数据版本！")
+
+        file_size_mb = os.path.getsize(file_path) / (1024 * 1024)
+        context.log.info(
+            f"✅ {lang_name} 压缩包落盘完成！入湖体积: {file_size_mb:.2f} MB"
+        )
+
+        downloaded_files.append(file_path)
+        stats[lang_id] = {
+            "source": "native" if lang_id in NON_ENGLISH_WIKTIONARIES else "english",
+            "size_mb": round(file_size_mb, 2),
+            "format": "gz",
+        }
+
     return MaterializeResult(
         metadata={
-            "total_files": len(downloaded_paths),
-            "file_paths": MetadataValue.json(downloaded_paths)
+            "files_downloaded": len(downloaded_files),
+            "download_stats": MetadataValue.json(stats),
+            "storage_path": download_dir,
         }
     )

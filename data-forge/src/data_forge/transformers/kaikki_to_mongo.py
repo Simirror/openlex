@@ -4,6 +4,7 @@ OpenLex v3.2 - Kaikki to MongoDB Loader
 1. 原样入湖：将 Kaikki JSONL 原封不动砸入 Mongo，充当宽容的缓冲池。
 2. 入湖级幂等性：基于文件 SHA-256 Hash 校验，若文件未变更则跳过 100% 重复 I/O。
 3. 性能与可观测性：10000 条/批次极速写入，带百分比进度条。
+4. 🚀 动态格式嗅探：完美兼容历史明文 .jsonl 和最新的 .gz 压缩流。
 """
 
 import os
@@ -12,13 +13,17 @@ import hashlib
 from pathlib import Path
 from dagster import asset, AssetExecutionContext, MaterializeResult, MetadataValue
 from pymongo import InsertOne
-
+import gzip
 from data_forge.resources.mongo_resource import MongoResource
 
 def calculate_file_hash(filepath: str, chunk_size: int = 8192 * 1024) -> str:
-    """计算大文件的 SHA-256 Hash，内存安全"""
+    """计算大文件的 SHA-256 Hash，动态适配明文与 GZ 压缩格式"""
     sha256_hash = hashlib.sha256()
-    with open(filepath, "rb") as f:
+    
+    # 🚀 架构师防线：动态识别是否为 gz 文件，避免 BadGzipFile 报错
+    open_func = gzip.open if str(filepath).endswith('.gz') else open
+    
+    with open_func(filepath, "rb") as f:
         for byte_block in iter(lambda: f.read(chunk_size), b""):
             sha256_hash.update(byte_block)
     return sha256_hash.hexdigest()
@@ -34,17 +39,18 @@ def kaikki_to_mongo(context: AssetExecutionContext, mongo: MongoResource) -> Mat
     checkpoints_col = db["etl_checkpoints"] # 专门用于记录文件 Hash 的表
     
     # 2. 从上下文中获取刚才下载的文件路径 (利用之前的 metadata)
-    # 因为我们在单语种冲刺，这里我们可以直接去目标文件夹找
     PROJECT_ROOT = Path(__file__).resolve().parents[4]
-    KAIKKI_RAW_DIR = PROJECT_ROOT / "data_forge" / "data_lake" / "raw" / "kaikki"
+    KAIKKI_RAW_DIR = PROJECT_ROOT / "data-forge" / "data_lake" / "raw" / "kaikki"
     
     if not KAIKKI_RAW_DIR.exists():
         raise FileNotFoundError("找不到 raw 目录，请确认 extractor 是否执行成功。")
         
     ingestion_stats = {}
     
-    for filepath in KAIKKI_RAW_DIR.glob("kaikki_*.jsonl"):
-        lang_id = filepath.stem.split("_")[1] # 提取 'eng'
+    # 🚀 架构师防线：使用通配符 .jsonl* 兼容匹配 .jsonl 和 .jsonl.gz
+    for filepath in KAIKKI_RAW_DIR.glob("kaikki_*.jsonl*"):
+        # 安全提取 lang_id (如 eng)，无视后面跟着的后缀
+        lang_id = filepath.name.replace("kaikki_", "").split(".")[0]
         target_collection_name = f"kaikki_raw_{lang_id}"
         
         context.log.info(f"🔍 [Hash Check] 正在计算 {filepath.name} 的指纹...")
@@ -73,7 +79,11 @@ def kaikki_to_mongo(context: AssetExecutionContext, mongo: MongoResource) -> Mat
         batch = []
         total_inserted = 0
         
-        with open(filepath, 'r', encoding='utf-8') as f:
+        # 🚀 架构师防线：根据后缀动态选择文本读取模式
+        open_func = gzip.open if str(filepath).endswith('.gz') else open
+        mode = 'rt' if str(filepath).endswith('.gz') else 'r'
+        
+        with open_func(filepath, mode, encoding='utf-8') as f:
             for line in f:
                 processed_bytes += len(line.encode('utf-8'))
                 
