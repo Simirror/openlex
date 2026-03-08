@@ -40,6 +40,13 @@ class WordSchema(OpenLexBaseModel):
     source_name: str = Field(...)
     source_reference: Optional[str] = None
 
+    @field_validator('lang_id')
+    @classmethod
+    def validate_iso639_3(cls, v: str) -> str:
+        if not v.islower():
+            raise ValueError(f"lang_id 必须严格遵循 ISO 639-3 格式（全小写），收到: '{v}'")
+        return v
+
 class WordSenseSchema(OpenLexBaseModel):
     id: int = Field(..., description="为满足高并发批量写入，必须前置计算出的主键") # 🚀 新增确定性 ID
     word_id: int = Field(...)
@@ -70,6 +77,14 @@ class SentenceWordLinkSchema(OpenLexBaseModel):
     word_id: int = Field(...)
     span_start: int = Field(..., ge=0)
     span_end: int = Field(..., gt=0)
+
+    @model_validator(mode='after')
+    def validate_span_range(self) -> 'SentenceWordLinkSchema':
+        if self.span_end <= self.span_start:
+            raise ValueError(
+                f"无效的 Span 范围: span_end ({self.span_end}) 必须大于 span_start ({self.span_start})"
+            )
+        return self
 
 class UnresolvedAlignmentSchema(OpenLexBaseModel):
     concept_id: str = Field(...)

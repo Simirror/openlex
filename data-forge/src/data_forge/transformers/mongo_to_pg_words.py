@@ -168,9 +168,22 @@ def mongo_to_pg_words(context: AssetExecutionContext, mongo: MongoResource, pg: 
                                 })
                                 batches['sentences'].append(valid_sent.model_dump())
                                 
+                                # 🎯 架构师防线：在例句中精确定位 lemma 的字符级锚点
+                                # 先尝试精确匹配，再尝试大小写不敏感匹配，均失败则回落到首位
+                                pos = text.find(lemma)
+                                if pos == -1:
+                                    pos = text.lower().find(lemma.lower())
+                                if pos != -1:
+                                    span_start = pos
+                                    span_end = pos + len(lemma)
+                                else:
+                                    # 回落策略：lemma 可能在例句中以变形形式出现
+                                    span_start = 0
+                                    span_end = len(lemma)
+                                
                                 valid_link = SentenceWordLinkSchema.model_validate({
                                     "sentence_id": sentence_id, "word_id": word_id,
-                                    "span_start": 0, "span_end": len(lemma)
+                                    "span_start": span_start, "span_end": span_end
                                 })
                                 batches['links'].append(valid_link.model_dump())
 

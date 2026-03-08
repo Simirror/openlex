@@ -4,6 +4,7 @@ OpenLex v3.2 - Language Backbone Seeder
 """
 
 from sqlalchemy.orm import Session
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from dagster import asset, AssetExecutionContext, MaterializeResult
 
 from data_forge.pipeline.config_loader import load_active_sprint_languages
@@ -17,27 +18,27 @@ from openlex_core.models_pg import Language
 def seed_languages_to_pg(context: AssetExecutionContext, pg: PostgresResource) -> MaterializeResult:
     active_langs = load_active_sprint_languages()
     engine = pg.get_engine()
-    inserted = 0
     
-    with Session(engine) as session:
-        for lang_conf in active_langs:
-            lang_id = lang_conf["lang_id"]
-            
-            # 检查是否已存在
-            existing = session.query(Language).filter_by(id=lang_id).first()
-            if not existing:
-                context.log.info(f"🌐 正在向 PG 注册语言锚点: {lang_id.upper()}")
-                new_lang = Language(
-                    id=lang_id,
-                    native_name=lang_conf.get("native_name", lang_id),
-                    direction=lang_conf.get("direction", "ltr"),
-                    word_boundaries=lang_conf.get("word_boundaries", "space"),
-                    tts_locale=lang_conf.get("tts_locale")
-                )
-                session.add(new_lang)
-                inserted += 1
-                
-        session.commit()
+    all_langs_data = [
+        {
+            "id": lang_conf["lang_id"],
+            "native_name": lang_conf.get("native_name", lang_conf["lang_id"]),
+            "direction": lang_conf.get("direction", "ltr"),
+            "word_boundaries": lang_conf.get("word_boundaries", "space"),
+            "tts_locale": lang_conf.get("tts_locale"),
+        }
+        for lang_conf in active_langs
+    ]
+    
+    inserted = 0
+    if all_langs_data:
+        with Session(engine) as session:
+            stmt = pg_insert(Language).values(all_langs_data).on_conflict_do_nothing(
+                index_elements=['id']
+            )
+            result = session.execute(stmt)
+            session.commit()
+            inserted = result.rowcount if result.rowcount >= 0 else 0
         
     context.log.info(f"✅ 语言元数据播种完成！新增了 {inserted} 门语言配置。")
     return MaterializeResult(metadata={"inserted_languages": inserted})

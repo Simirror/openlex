@@ -9,6 +9,7 @@ OpenLex v3.2 - Concepticon Backbone Seeder
 import csv
 from pathlib import Path
 from sqlalchemy.orm import Session
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from dagster import asset, AssetExecutionContext, MaterializeResult
 
 from data_forge.resources.pg_resource import PostgresResource
@@ -42,54 +43,53 @@ def seed_concepticon_to_pg(context: AssetExecutionContext, pg: PostgresResource)
         raise FileNotFoundError(f"找不到 Concepticon 数据: {CONCEPTICON_TSV_PATH}。请确认已执行 git submodule update --init")
         
     engine = pg.get_engine()
-    inserted_count = 0
     skipped_count = 0
+    all_concepts_data = []
     
-    with Session(engine) as session:
-        # 1. 读取 TSV 文件
-        with open(CONCEPTICON_TSV_PATH, 'r', encoding='utf-8') as f:
-            reader = csv.DictReader(f, delimiter='\t')
-            
-            for row in reader:
-                raw_id = row.get("ID")
-                if not raw_id:
-                    continue
-                    
-                # 2. 组装数据并推入 Pydantic 防线接受审判
-                try:
-                    concept_data = {
-                        "id": f"CICON_{raw_id}",
-                        "concepticon_id": int(raw_id),
-                        "gloss": row.get("GLOSS", ""),
-                        "semantic_field": row.get("SEMANTICFIELD", ""),
-                        "ontological_category": row.get("ONTOLOGICAL_CATEGORY", ""),
-                        "universal_pos": map_ontological_to_pos(row.get("ONTOLOGICAL_CATEGORY", "")),
-                        "definition": row.get("DEFINITION", "")
-                    }
-                    
-                    # Pydantic 严格校验 (如：确保 ID 必须是 CICON_xxx 格式)
-                    validated_concept = ConceptSchema.model_validate(concept_data)
-                    
-                except ValidationError as e:
-                    context.log.warning(f"⚠️ 概念 {raw_id} 未通过校验，已跳过: {e}")
-                    skipped_count += 1
-                    continue
+    # 1. 读取并批量校验
+    with open(CONCEPTICON_TSV_PATH, 'r', encoding='utf-8') as f:
+        reader = csv.DictReader(f, delimiter='\t')
+        
+        for row in reader:
+            raw_id = row.get("ID")
+            if not raw_id:
+                continue
                 
-                # 3. 幂等写入 PostgreSQL (若已存在则跳过，保持敏捷)
-                existing = session.query(Concept).filter_by(id=validated_concept.id).first()
-                if not existing:
-                    # 利用 Pydantic 模型直接生成 SQLAlchemy 模型
-                    new_concept = Concept(**validated_concept.model_dump())
-                    session.add(new_concept)
-                    inserted_count += 1
-                    
+            try:
+                concept_data = {
+                    "id": f"CICON_{raw_id}",
+                    "concepticon_id": int(raw_id),
+                    "gloss": row.get("GLOSS", ""),
+                    "semantic_field": row.get("SEMANTICFIELD", "") or None,
+                    "ontological_category": row.get("ONTOLOGICAL_CATEGORY", "") or None,
+                    "universal_pos": map_ontological_to_pos(row.get("ONTOLOGICAL_CATEGORY", "")),
+                    "definition": row.get("DEFINITION", "") or None
+                }
+                validated_concept = ConceptSchema.model_validate(concept_data)
+                all_concepts_data.append(validated_concept.model_dump())
+                
+            except ValidationError as e:
+                context.log.warning(f"⚠️ 概念 {raw_id} 未通过校验，已跳过: {e}")
+                skipped_count += 1
+                continue
+    
+    # 2. 一次性批量写入，ON CONFLICT DO NOTHING 保证幂等
+    inserted_count = 0
+    if all_concepts_data:
+        with Session(engine) as session:
+            stmt = pg_insert(Concept).values(all_concepts_data).on_conflict_do_nothing(
+                index_elements=['id']
+            )
+            result = session.execute(stmt)
             session.commit()
+            inserted_count = result.rowcount if result.rowcount >= 0 else 0
             
-    context.log.info(f"🎉 概念真理网铸造完毕！新增 {inserted_count} 个概念，跳过 {skipped_count} 个异常/重复项。")
+    context.log.info(f"🎉 概念真理网铸造完毕！新增 {inserted_count} 个概念，跳过 {skipped_count} 个校验失败项。")
     
     return MaterializeResult(
         metadata={
             "inserted_concepts": inserted_count,
-            "skipped_concepts": skipped_count
+            "skipped_concepts": skipped_count,
+            "total_validated": len(all_concepts_data)
         }
     )

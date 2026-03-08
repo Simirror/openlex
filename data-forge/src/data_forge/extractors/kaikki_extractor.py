@@ -11,6 +11,9 @@ from dagster import asset, AssetExecutionContext, MaterializeResult, MetadataVal
 
 from data_forge.pipeline.config_loader import load_active_sprint_languages
 
+# 🚀 架构师防线：分块大小 8MB，防止大文件一次性占满内存
+_DOWNLOAD_CHUNK_SIZE = 8 * 1024 * 1024
+
 # 🚀 架构师防线 1：非英文独立维基词典映射表
 NON_ENGLISH_WIKTIONARIES = {
     "zho": "zhwiktionary",  # Chinese
@@ -58,10 +61,9 @@ LANGUAGE_NAMES = {
     "ces": "Czech",
 }
 
-
 @asset(
     group_name="extractors",
-    description="智能下载 Kaikki 压缩版 JSONL (支持 GZ 提速与原生维基探测)",
+    description="智能下载 Kaikki 压缩版 JSONL (支持 GZ 提速与原生维基探测，严格遵守断点续传)",
 )
 def kaikki_raw_files(context: AssetExecutionContext) -> MaterializeResult:
     active_langs = load_active_sprint_languages()
@@ -76,35 +78,41 @@ def kaikki_raw_files(context: AssetExecutionContext) -> MaterializeResult:
         lang_id = lang_conf["lang_id"]
         lang_name = LANGUAGE_NAMES.get(lang_id, lang_id.capitalize())
 
+        # 数据湖中统一规定存为 .jsonl.gz 格式
+        file_path = os.path.join(download_dir, f"kaikki_{lang_id}.jsonl.gz")
+
+        # 🛡️ 架构师防线：遵守《数据工程铁律 1: 绝对的幂等性与断点续传》
+        # 检查数据湖中是否已经落盘过完整文件
+        if os.path.exists(file_path):
+            file_size_mb = os.path.getsize(file_path) / (1024 * 1024)
+            # 必须严密记录日志，方便在 Dagster 面板审计状态
+            context.log.info(f"⏭️ 断点续传触发: {lang_name} 压缩包已存在于数据湖 ({file_size_mb:.2f} MB)，跳过网络下载。")
+            
+            downloaded_files.append(file_path)
+            stats[lang_id] = {
+                "source": "native" if lang_id in NON_ENGLISH_WIKTIONARIES else "english",
+                "size_mb": round(file_size_mb, 2),
+                "format": "gz",
+                "status": "skipped_existing" # 标记状态为已跳过
+            }
+            continue # 短路处理，直接执行下一个语言冲刺
+
+        # ------------- 仅当文件不存在时，执行以下下载逻辑 -------------
         if lang_id in NON_ENGLISH_WIKTIONARIES:
             wiki_code = NON_ENGLISH_WIKTIONARIES[lang_id]
             context.log.info(f"🌐 路由嗅探: {lang_name} 拥有原生词典 ({wiki_code})。")
-
-            # 🚀 架构师修正：非英文版由于是 WIP (开发中) 状态，官方直接抛出了统一命名的 raw-dump
             target_urls = [
                 f"https://kaikki.org/{wiki_code}/raw-wiktextract-data.jsonl.gz",
-                f"https://kaikki.org/{wiki_code}/raw-wiktextract-data.jsonl",  # 降级容错
+                f"https://kaikki.org/{wiki_code}/raw-wiktextract-data.jsonl",
             ]
         else:
             context.log.info(f"🔍 路由嗅探: {lang_name} 无独立词典，降级使用英文原版。")
             base_url = f"https://kaikki.org/dictionary/{lang_name}/kaikki.org-dictionary-{lang_name}"
-
-            # 英文版的标准多级目录寻址
             target_urls = [
                 f"{base_url}.jsonl.gz",
                 f"{base_url}.json.gz",
-                f"{base_url}.jsonl",
+                f"{base_url}.jsonl", 
             ]
-
-        # 💡 架构师防线 3：多级容错探测。优先找 .jsonl.gz，找不到找 .json.gz，最后 fallback 到明文
-        target_urls = [
-            f"{base_url}.jsonl.gz",
-            f"{base_url}.json.gz",
-            f"{base_url}.jsonl",  # 如果官方只有明文，我们在下载时自己压缩！
-        ]
-
-        # 数据湖中统一规定存为 .jsonl.gz 格式
-        file_path = os.path.join(download_dir, f"kaikki_{lang_id}.jsonl.gz")
 
         success = False
         for url in target_urls:
@@ -114,44 +122,43 @@ def kaikki_raw_files(context: AssetExecutionContext) -> MaterializeResult:
                     url, headers={"User-Agent": "OpenLex-ETL/3.2"}
                 )
                 with urllib.request.urlopen(req) as response:
-                    # 如果远程文件已经是 .gz，直接写入二进制流
                     if url.endswith(".gz"):
+                        # 直接流式落盘 GZ 文件，分块读取防止内存溢出
                         with open(file_path, "wb") as out_file:
-                            out_file.write(response.read())
+                            while chunk := response.read(_DOWNLOAD_CHUNK_SIZE):
+                                out_file.write(chunk)
                     else:
-                        # ⚠️ 终极防线：如果远程没有 .gz，我们在内存里接住数据，压缩后再存入硬盘
                         context.log.info(
-                            f"🗜️ 远程未提供压缩包，正在执行实时内存流压缩 (Streaming Gzip)..."
+                            f"🗜️ 远程未提供压缩包，正在执行实时流式压缩 (Streaming Gzip)..."
                         )
+                        # 边下载边压缩，分块写入，无需全量内存缓冲
                         with gzip.open(file_path, "wb") as out_file:
-                            out_file.write(response.read())
+                            while chunk := response.read(_DOWNLOAD_CHUNK_SIZE):
+                                out_file.write(chunk)
 
                 success = True
-                break  # 下载成功，跳出探测循环
+                break 
             except urllib.error.HTTPError as e:
-                context.log.warning(
-                    f"⚠️ 源点探测失败 (HTTP {e.code})，自动切换备用源..."
-                )
+                context.log.warning(f"⚠️ 源点探测失败 (HTTP {e.code})，自动切换备用源...")
                 continue
 
         if not success:
             raise Exception(f"❌ 灾难性错误：无法下载 {lang_name} 的任何数据版本！")
 
         file_size_mb = os.path.getsize(file_path) / (1024 * 1024)
-        context.log.info(
-            f"✅ {lang_name} 压缩包落盘完成！入湖体积: {file_size_mb:.2f} MB"
-        )
+        context.log.info(f"✅ {lang_name} 压缩包落盘完成！入湖体积: {file_size_mb:.2f} MB")
 
         downloaded_files.append(file_path)
         stats[lang_id] = {
             "source": "native" if lang_id in NON_ENGLISH_WIKTIONARIES else "english",
             "size_mb": round(file_size_mb, 2),
             "format": "gz",
+            "status": "downloaded_fresh" # 标记状态为新下载
         }
 
     return MaterializeResult(
         metadata={
-            "files_downloaded": len(downloaded_files),
+            "files_ready": len(downloaded_files),
             "download_stats": MetadataValue.json(stats),
             "storage_path": download_dir,
         }

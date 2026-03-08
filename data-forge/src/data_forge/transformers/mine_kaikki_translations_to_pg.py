@@ -7,7 +7,7 @@ OpenLex v3.2 - Kaikki Translations Miner
 from sqlalchemy.orm import Session
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from dagster import asset, AssetExecutionContext, MaterializeResult, MetadataValue
-
+import opencc # 🚀 引入繁简转换器
 from data_forge.pipeline.config_loader import load_active_sprint_languages
 from data_forge.resources.mongo_resource import MongoResource
 from data_forge.resources.pg_resource import PostgresResource
@@ -32,7 +32,10 @@ def mine_kaikki_translations_to_pg(context: AssetExecutionContext, mongo: MongoR
     total_mined = 0
     # 🛡️ 架构师防线：将 batches 从 [] 改为 dict {} 进行内存级去重
     batches = {} 
-
+# 🚀 架构师防线：初始化 OpenCC 转换器
+    # t2s: 繁体转简体 / s2t: 简体转繁体
+    t2s_converter = opencc.OpenCC('t2s')
+    s2t_converter = opencc.OpenCC('s2t')
     with Session(engine) as session:
         concepts = session.query(Concept).all()
         base_concept_map = {c.gloss.lower(): c.id for c in concepts}
@@ -58,23 +61,29 @@ def mine_kaikki_translations_to_pg(context: AssetExecutionContext, mongo: MongoR
                     except Exception:
                         continue
                     if iso_lang_id not in active_langs: continue
-                    
-                    try:
-                        valid_mapping = ConcepticonRawMappingSchema.model_validate({
-                            "concept_id": matched_concept_id,
-                            "lang_id": iso_lang_id,
-                            "word_form": translated_word,
-                            "priority": 10
-                        })
+                    # 针对中文系 (zho/cmn/yue 等)，进行简繁体双向展开
+                    word_forms_to_insert = {translated_word} # 默认包含原始词
+                    if iso_lang_id in ("zho", "cmn", "yue", "wuu"):
+                        word_forms_to_insert.add(t2s_converter.convert(translated_word))
+                        word_forms_to_insert.add(s2t_converter.convert(translated_word))                   
+                    # 为每一个裂变出的词形生成映射
+                    for wf in word_forms_to_insert:
+                        if not wf: continue
                         
-                        # 🛡️ 架构师防线：生成去重 Key
-                        dedup_key = (matched_concept_id, iso_lang_id, translated_word)
-                        
-                        # 如果同一个批次里出现了相同的词，保留 priority 更大的 (此处理论都是 10，直接覆盖即可)
-                        batches[dedup_key] = valid_mapping.model_dump()
-                        
-                    except ValidationError:
-                        continue 
+                        try:
+                            valid_mapping = ConcepticonRawMappingSchema.model_validate({
+                                "concept_id": matched_concept_id,
+                                "lang_id": iso_lang_id,
+                                "word_form": wf,
+                                "priority": 10
+                            })
+                            
+                            # 内存去重
+                            dedup_key = (matched_concept_id, iso_lang_id, wf)
+                            batches[dedup_key] = valid_mapping.model_dump()
+                            
+                        except ValidationError:
+                            continue
                         
                     # 并发冲刷 (判断字典的 key 数量)
                     if len(batches) >= 3000:

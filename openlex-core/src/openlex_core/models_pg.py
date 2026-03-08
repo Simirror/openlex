@@ -185,7 +185,7 @@ class Word(Base):
 class WordSense(Base):
     __tablename__ = 'word_senses'
     
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=False)
     word_id: Mapped[int] = mapped_column(ForeignKey('words.id'), nullable=False)
     concept_id: Mapped[Optional[str]] = mapped_column(ForeignKey('concepts.id'))
     is_primary: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
@@ -199,7 +199,7 @@ class WordSense(Base):
 class ConceptDefinition(Base):
     __tablename__ = 'concept_definitions'
     
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=False)
     word_sense_id: Mapped[int] = mapped_column(ForeignKey('word_senses.id'), nullable=False)
     lang_id: Mapped[str] = mapped_column(ForeignKey('languages.id'), nullable=False)
     definition_text: Mapped[str] = mapped_column(Text, nullable=False)
@@ -263,7 +263,7 @@ class WordComponent(Base):
 class ExampleSentence(Base):
     __tablename__ = 'example_sentences'
     
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=False)
     lang_id: Mapped[str] = mapped_column(ForeignKey('languages.id'), nullable=False)
     text: Mapped[str] = mapped_column(Text, nullable=False)
     translation_text: Mapped[Optional[str]] = mapped_column(Text)
