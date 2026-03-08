@@ -21,6 +21,68 @@ from openlex_core.models_pydantic import (
 )
 from pydantic import ValidationError
 
+# 购入官方映射解析工具，供空映射时内联展开刘用
+from data_forge.transformers.concepticon_mapping_seeder import (
+    _build_iso3_to_file_map, _parse_mapping_file
+)
+
+# 需要用 zh_pron 字段提取发音的中文系语言
+_ZHO_LANG_IDS = {"zho", "cmn", "yue", "wuu"}
+
+# 简繁转换器：模块加载时初始化一次，避免每条词重建
+try:
+    import opencc as _opencc
+    _T2S = _opencc.OpenCC('t2s')  # 繁体 → 简体
+except ImportError:
+    _T2S = None
+
+
+def _to_simplified(text: str | None) -> str | None:
+    """Convert traditional Chinese to simplified. No-op for None or non-Chinese."""
+    if text and _T2S:
+        return _T2S.convert(text)
+    return text
+
+
+def _extract_sounds(sounds: list, lang_id: str) -> tuple[str | None, str | None, str | None]:
+    """
+    从 Kaikki sounds 数组萃取 (ipa, romanization, audio_url)。
+
+    中文系 (zho 等): sounds 同时存在 zh_pron 和 ipa 字段
+      ipa          = 汉语国际音标 (Sinological-IPA + Standard-Chinese)，如 /pʰiŋ³⁵ ku̯ɔ²¹⁴/
+      romanization = 普通话拼音 (Standard-Chinese + Pinyin)，如 píngguǒ
+    其他语言: 直接提取 ipa 字段。
+    audio_url: 优先 mp3_url > ogg_url，规避仅包含文件名的 audio 字段。
+    """
+    ipa_val: str | None = None
+    romanization_val: str | None = None
+    audio_url: str | None = None
+
+    is_chinese = lang_id in _ZHO_LANG_IDS
+
+    for s in sounds:
+        # 音频 URL：优先完整 mp3，其次 ogg；audio 字段只是文件名，不是 URL
+        if "audio" in s and audio_url is None:
+            audio_url = s.get("mp3_url") or s.get("ogg_url")
+
+        tags = set(s.get("tags", []))
+
+        if is_chinese:
+            # 宽式音标 (IPA)：取 Standard-Chinese 的 Sinological-IPA
+            if ipa_val is None and "ipa" in s and "Standard-Chinese" in tags and "Sinological-IPA" in tags:
+                ipa_val = s["ipa"]
+            # 拼音 (romanization)：取 Standard-Chinese 的 Pinyin（首个小写字母开头的自然语音，排除大写的文言形式）
+            if romanization_val is None and "zh_pron" in s and "Pinyin" in tags and "Standard-Chinese" in tags:
+                zh_pron = s["zh_pron"]
+                if zh_pron and zh_pron[0].islower():
+                    romanization_val = zh_pron
+        else:
+            if ipa_val is None and "ipa" in s:
+                ipa_val = s.get("ipa")
+
+    return ipa_val, romanization_val, audio_url
+
+
 def gen_id(*args) -> int:
     """
     🚀 架构师防线：使用 MD5 生成跨进程、跨机器绝对稳定的 i64 唯一主键。
@@ -52,26 +114,54 @@ def flush_batches(session: Session, batches: dict):
 # ==========================================
 # 🚀 架构师核心变更：多语言动态雷达
 # ==========================================
-def load_language_concept_map(session: Session, lang_id: str) -> dict:
+_ISO3_TO_MAPPING_FILE = _build_iso3_to_file_map()  # 模块加载时扫描一次，缓存备用
+
+
+def load_language_concept_map(session: Session, lang_id: str, context=None) -> dict:
     """
     加载当前冲刺语言的 Word Form -> Concept ID 映射。
-    使用 asc() 排序，确保字典中后写入的高 Priority (如官方100) 覆盖低 Priority (如爬虫10)。
+    优先从 DB 读取（已由 seed_concepticon_mappings_to_pg 写入）。
+    若 DB 操中该语言空表，自动从官方 mapping TSV 内联展开刘用（自愈备用）。
+    使用 asc() 排序，确保字典中后写入的高 Priority 覆盖低 Priority。
     """
     mappings = session.query(ConcepticonRawMapping).filter(
         ConcepticonRawMapping.lang_id == lang_id
     ).order_by(ConcepticonRawMapping.priority.asc()).all()
-    
-    lang_concept_map = {}
-    for m in mappings:
-        lang_concept_map[m.word_form.lower()] = m.concept_id
-        
-    return lang_concept_map
+
+    if mappings:
+        return {m.word_form.lower(): m.concept_id for m in mappings}
+
+    # 内联展开刘用：DB 中该语言尚未播种，直接从 TSV 文件临时加载
+    tsv_path = _ISO3_TO_MAPPING_FILE.get(lang_id)
+    if tsv_path:
+        if context:
+            context.log.warning(
+                f"⚠️ [{lang_id.upper()}] DB 中无概念映射，正在从官方 TSV 内联加载 ({tsv_path.name})。"
+                f"建议先执行 seed_concepticon_mappings_to_pg 资产以提升性能。"
+            )
+        # 加载 TSV 并过滤到已存在于 DB 的概念
+        existing_ids = {row[0] for row in session.query(Concept.id).all()}
+        raw_entries = _parse_mapping_file(tsv_path, lang_id)
+        return {
+            entry["word_form"].lower(): entry["concept_id"]
+            for entry in raw_entries
+            if entry["concept_id"] in existing_ids
+        }
+
+    if context:
+        context.log.warning(
+            f"⚠️ [{lang_id.upper()}] 无官方 Concepticon mapping 文件，DB 也无数据。"
+            f"諷确认 mine_kaikki_translations_to_pg 已运行。"
+        )
+    return {}
 
 
 @asset(
     group_name="transformers",
     description="榨干 Kaikki JSON 的每一滴价值，提取发音、释义、例句入仓",
-    deps=["kaikki_to_mongo", "seed_concepticon_to_pg", "seed_languages_to_pg", "mine_kaikki_translations_to_pg"]
+    deps=["kaikki_to_mongo", "seed_concepticon_to_pg", "seed_languages_to_pg",
+          "seed_concepticon_mappings_to_pg",   # Tier-1 官方锚点
+          "mine_kaikki_translations_to_pg"]    # Tier-2 翻译桥接
 )
 def mongo_to_pg_words(context: AssetExecutionContext, mongo: MongoResource, pg: PostgresResource) -> MaterializeResult:
     active_langs = load_active_sprint_languages()
@@ -83,15 +173,31 @@ def mongo_to_pg_words(context: AssetExecutionContext, mongo: MongoResource, pg: 
         for lang_conf in active_langs:
             lang_id = lang_conf["lang_id"]
             
-            # 🛡️ 架构师防线：装载当前语言专属的语义锚点雷达
-            concept_map = load_language_concept_map(session, lang_id)
+            # 🛡️ 架构师防线：装载当前语言专属的语义锚点雷达（含自愈兜底）
+            concept_map = load_language_concept_map(session, lang_id, context)
             if not concept_map:
-                context.log.warning(f"⚠️ [{lang_id.upper()}] 的概念映射字典为空！如果本语言有数据，它们将全部流入死信队列。")
+                context.log.error(
+                    f"❌ [{lang_id.upper()}] 概念映射完全为空！"
+                    f"请先在 Dagster 中执行 seed_concepticon_mappings_to_pg 资产，"
+                    f"或检查 mine_kaikki_translations_to_pg 是否运行成功。"
+                )
+                continue
             
             source_col = db[f"kaikki_raw_{lang_id}"]
-            total_docs = source_col.count_documents({})
-            
-            cursor = source_col.find(no_cursor_timeout=True, batch_size=5000)
+            _REDIRECT_POS = ["soft-redirect", "redirect"]
+            # 概念驱动查询：用 concept_map 的 ~7000 个词形做 $in 过滤
+            # 替代全量扫描（280 万文档 → 直接命中 ~7000 类），理论提速 400x+
+            query_forms = list(concept_map.keys())  # 已是 lowercase
+            _concept_filter: dict = {
+                "word": {"$in": query_forms},
+                "pos": {"$nin": _REDIRECT_POS},
+            }
+            kaikki_lang_codes = lang_conf.get("kaikki_lang_codes", [])
+            if kaikki_lang_codes:
+                _concept_filter["lang_code"] = {"$in": kaikki_lang_codes}
+            total_docs = source_col.count_documents(_concept_filter)
+
+            cursor = source_col.find(_concept_filter, no_cursor_timeout=True, batch_size=5000)
             inserted_words = 0
             
             batches = {
@@ -106,25 +212,30 @@ def mongo_to_pg_words(context: AssetExecutionContext, mongo: MongoResource, pg: 
                     
                     if not lemma or not pos: continue
                     
-                    # 🎯 架构师防线：使用专属雷达匹配
+                    # concept_map 键是 lowercase，$in 查询已确保匹配，但保留安全检查
                     matched_concept_id = concept_map.get(lemma.lower())
-                    if not matched_concept_id: 
-                        continue # 漏斗无情过滤，非核心概念直接丢弃
+                    if not matched_concept_id:
+                        continue
+
+                    # 简体化：zho 系语言全部转全简体入库，统一字形
+                    if lang_id in _ZHO_LANG_IDS:
+                        lemma = _to_simplified(lemma) or lemma
                         
                     try:
                         # ---------------------------------------------------------
-                        # 🧬 提取 1: Word (增加音标和音频)
+                        # 🧬 提取 1: Word (发音、注音、音频)
                         # ---------------------------------------------------------
-                        sounds = doc.get("sounds", [])
-                        ipa = next((s.get("ipa") for s in sounds if "ipa" in s), None)
-                        audio_url = next((s.get("audio") for s in sounds if "audio" in s), None)
-                        
+                        ipa, romanization, audio_url = _extract_sounds(
+                            doc.get("sounds", []), lang_id
+                        )
+
                         word_id = gen_id(lang_id, lemma, pos)
                         word_hash = doc.get("_openlex_etl_hash", "unknown")
                         
                         valid_word = WordSchema.model_validate({
                             "id": word_id, "lang_id": lang_id, "lemma": lemma, "pos": pos[:50],
                             "ipa": ipa[:255] if ipa else None,
+                            "romanization": romanization[:255] if romanization else None,
                             "audio_url": audio_url[:1000] if audio_url else None,
                             "source_name": "Kaikki", "source_reference": word_hash
                         })
@@ -151,7 +262,8 @@ def mongo_to_pg_words(context: AssetExecutionContext, mongo: MongoResource, pg: 
                                 def_id = gen_id("def", sense_id, g[:50])
                                 valid_def = ConceptDefinitionSchema.model_validate({
                                     "id": def_id, "word_sense_id": sense_id, "lang_id": lang_id,
-                                    "definition_text": g, "source_reference": word_hash
+                                    "definition_text": _to_simplified(g) if lang_id in _ZHO_LANG_IDS else g,
+                                    "source_reference": word_hash
                                 })
                                 batches['defs'].append(valid_def.model_dump())
                                 

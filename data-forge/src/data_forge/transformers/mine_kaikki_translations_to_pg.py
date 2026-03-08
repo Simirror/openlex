@@ -16,6 +16,29 @@ from openlex_core.models_pydantic import ConcepticonRawMappingSchema
 from pydantic import ValidationError
 from langcode_turner import langcode_turner  # ⚠️ 架构师预留插槽：引入真实的语言代码转换器
 
+# 宏语言归一化：将 Kaikki 中可能出现的方言/细分代码映射回 languages.yaml 中激活的宏语言代码
+# 例：Kaikki 英文词典的 translations 字段对中文用 'cmn'，但我们统一用 'zho'
+_MACRO_LANG_MAP: dict[str, str] = {
+    "cmn": "zho",  # 普通话 → 中文宏语言
+    "yue": "zho",  # 粤语 → 中文宏语言
+    "wuu": "zho",  # 吴语 → 中文宏语言
+    "nan": "zho",  # 闽南语 → 中文宏语言
+    "hak": "zho",  # 客家语 → 中文宏语言
+    "nbr": "por",  # 巴西葡语 → 葡语
+    "pes": "fas",  # 波斯语 → 波斯语宏语言
+    "prs": "fas",  # 达里语 → 波斯语宏语言
+    "zsm": "msa",  # 标准马来语 → 马来语
+}
+
+
+def _normalize_iso_to_active(iso_lang_id: str, active_langs: set[str]) -> str | None:
+    """将 ISO 639-3 代码归一化为 active_langs 中的 lang_id，返回 None 表示不在激活集。"""
+    if iso_lang_id in active_langs:
+        return iso_lang_id
+    macro = _MACRO_LANG_MAP.get(iso_lang_id)
+    if macro and macro in active_langs:
+        return macro
+    return None
 
 
 @asset(
@@ -60,10 +83,13 @@ def mine_kaikki_translations_to_pg(context: AssetExecutionContext, mongo: MongoR
                         iso_lang_id = langcode_turner(raw_lang_code).iso_639_3
                     except Exception:
                         continue
-                    if iso_lang_id not in active_langs: continue
-                    # 针对中文系 (zho/cmn/yue 等)，进行简繁体双向展开
+                    # 宏语言归一化：将 cmn/yue 等归一化为 zho，再检查是否在激活集中
+                    normalized_id = _normalize_iso_to_active(iso_lang_id, active_langs)
+                    if normalized_id is None: continue
+                    iso_lang_id = normalized_id
+                    # 针对中文系 (zho)，进行简繁体双向展开
                     word_forms_to_insert = {translated_word} # 默认包含原始词
-                    if iso_lang_id in ("zho", "cmn", "yue", "wuu"):
+                    if iso_lang_id in ("zho",):
                         word_forms_to_insert.add(t2s_converter.convert(translated_word))
                         word_forms_to_insert.add(s2t_converter.convert(translated_word))                   
                     # 为每一个裂变出的词形生成映射

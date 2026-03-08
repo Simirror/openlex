@@ -60,6 +60,15 @@ def kaikki_to_mongo(context: AssetExecutionContext, mongo: MongoResource) -> Mat
         checkpoint = checkpoints_col.find_one({"file_name": filepath.name})
         if checkpoint and checkpoint.get("file_hash") == current_hash:
             context.log.info(f"✅ 命中数据湖 Hash 缓存 ({current_hash[:8]}...)，此文件已灌入 Mongo，跳过 I/O。")
+            # 幂等建索引：即使跳过入湖，也确保索引已存在
+            target_col = db[target_collection_name]
+            target_col.create_index([("word", 1), ("pos", 1)], sparse=True,
+                                    name="idx_word_pos", background=True)
+            target_col.create_index("lang_code", sparse=True,
+                                    name="idx_lang_code", background=True)
+            if lang_id == "eng":
+                target_col.create_index("translations", sparse=True,
+                                        name="idx_translations", background=True)
             ingestion_stats[lang_id] = "Skipped (Hash Matched)"
             continue
             
@@ -113,8 +122,21 @@ def kaikki_to_mongo(context: AssetExecutionContext, mongo: MongoResource) -> Mat
             total_inserted += len(batch)
             
         context.log.info(f"🎉 入湖完成！共向 {target_collection_name} 写入 {total_inserted} 条原始数据。")
-        
-        # 6. 更新 Checkpoint 记录，焊死防重防线
+
+        # 6. 创建查询索引，提升后续 Transformer 的扫描性能
+        # word/pos 复合索引：让 mongo_to_pg_words 的过滤查询只扫描有效文档
+        target_col.create_index([("word", 1), ("pos", 1)], sparse=True,
+                                name="idx_word_pos", background=True)
+        # lang_code 索引：让 mongo_to_pg_words 的语言过滤（zhwiktionary 多语言词条）快速命中
+        target_col.create_index("lang_code", sparse=True,
+                                name="idx_lang_code", background=True)
+        # translations 稀疏索引：让 mine_kaikki_translations_to_pg 的过滤查询跳过无翻译文档
+        if lang_id == "eng":
+            target_col.create_index("translations", sparse=True,
+                                    name="idx_translations", background=True)
+        context.log.info(f"📑 [{lang_id.upper()}] MongoDB 索引已建立。")
+
+        # 7. 更新 Checkpoint 记录，焊死防重防线
         checkpoints_col.update_one(
             {"file_name": filepath.name},
             {"$set": {"file_hash": current_hash, "total_records": total_inserted}},

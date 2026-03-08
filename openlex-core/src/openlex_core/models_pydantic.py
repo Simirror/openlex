@@ -19,6 +19,7 @@ class ConceptSchema(OpenLexBaseModel):
     universal_pos: str = Field(..., pattern="^(NOUN|VERB|ADJ|NUM|X)$")
     definition: Optional[str] = None
     curation_status: str = "draft"
+    cross_lingual_coverage: Optional[float] = None
     
     @field_validator('id')
     @classmethod
@@ -33,8 +34,11 @@ class WordSchema(OpenLexBaseModel):
     lemma: str = Field(..., min_length=1)
     pos: str = Field(...)
     
-    # 🚀 架构师新增：发音与注音字段
+    # 发音与注音字段
+    # ipa: IPA 宽式音标（非中文）或汉语注音符号 Bopomofo（中文）
+    # romanization: 罗马字转写，中文对应拼音
     ipa: Optional[str] = None
+    romanization: Optional[str] = None
     audio_url: Optional[str] = None
     
     source_name: str = Field(...)

@@ -119,6 +119,9 @@ class Concept(Base):
     universal_pos: Mapped[str] = mapped_column(String, nullable=False, comment="NOUN/VERB/ADJ/NUM/X")
     definition: Mapped[Optional[str]] = mapped_column(Text)
     curation_status: Mapped[str] = mapped_column(String, server_default='draft')
+    # 跨语言网络覆盖得分：[0.0, 1.0]，= 已覆盖活跃语言数 / 总活跃语言数
+    # 1.0 = 全语言全覆盖（核心通用词汇），0.0 = 仅出现在单一语言
+    cross_lingual_coverage: Mapped[Optional[float]] = mapped_column(Float, comment="跨语言覆盖率: covered_langs/total_active_langs")
     
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     updated_at: Mapped[Optional[datetime]] = mapped_column(onupdate=func.now())

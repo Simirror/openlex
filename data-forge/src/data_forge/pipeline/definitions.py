@@ -10,10 +10,16 @@ from data_forge.transformers.kaikki_to_mongo import kaikki_to_mongo
 from data_forge.transformers.concepticon_seeder import seed_concepticon_to_pg
 from data_forge.transformers.language_seeder import seed_languages_to_pg
 
-# 🚀 引入我们刚刚打造的“翻译提炼机”
+# Tier-1: Concepticon 官方词形锚点 (priority=100)
+from data_forge.transformers.concepticon_mapping_seeder import seed_concepticon_mappings_to_pg
+
+# Tier-2: Kaikki 翻译桥接兜底 (priority=10)
 from data_forge.transformers.mine_kaikki_translations_to_pg import mine_kaikki_translations_to_pg
 
 from data_forge.transformers.mongo_to_pg_words import mongo_to_pg_words
+
+# Tier-3: 跨语言网络权重引擎 (cross_lingual_coverage + backfill)
+from data_forge.transformers.cross_lingual_network import compute_cross_lingual_scores
 
 from data_forge.resources.mongo_resource import MongoResource
 from data_forge.resources.pg_resource import PostgresResource
@@ -41,8 +47,10 @@ defs = Definitions(
         kaikki_to_mongo,
         seed_concepticon_to_pg,
         seed_languages_to_pg,
-        mine_kaikki_translations_to_pg,  # 🚀 必须在 mongo_to_pg_words 前被 Dagster 识别
+        seed_concepticon_mappings_to_pg,  # Tier-1: 官方权威，早于 Tier-2 执行
+        mine_kaikki_translations_to_pg,   # Tier-2: 翻译桥接兜底
         mongo_to_pg_words,
+        compute_cross_lingual_scores,      # Tier-3: 跨语言网络权重 + 缺失补全
     ],
     resources=resources,
 )

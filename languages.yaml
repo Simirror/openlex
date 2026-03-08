@@ -7,8 +7,12 @@ active_sprint_languages:
     direction: "ltr"
     word_boundaries: "space"
     tts_locale: "en-US"
+    # Kaikki JSONL 中该语言词条使用的 lang_code 值（用于过滤非目标语言词条）
+    kaikki_lang_codes: ["en"]
   - lang_id: "zho"
     native_name: "中文"
     direction: "ltr"
     word_boundaries: "none"
     tts_locale: "zh-CN"
+    # 中文系：官方 Mandarin(cmn/zh) + 粤语(yue) + 吴语(wuu) + 闽南(nan) + 客家(hak) + 文言(lzh)
+    kaikki_lang_codes: ["zh", "cmn", "yue", "wuu", "nan", "hak", "lzh"]

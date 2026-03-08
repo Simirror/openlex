@@ -97,14 +97,15 @@ elif page == "📖 核心词库检索":
         selected_pos = col2.selectbox("🏷️ 筛选词性:", ["全部"] + available_pos)
         search_query = col3.text_input("🔍 搜索单词 (支持模糊匹配):")
 
-        # 🚀 主查询：拉取单词基本信息，包括音标和音频链接，以及关键的 sense_id
+        # 🚀 主查询：拉取单词基本信息，包括音标、拼音、音频链接，以及关键的 sense_id
         stmt = (
             select(
                 Word.id.label("word_id"),
                 Word.lang_id.label("语言"),
                 Word.lemma.label("单词"),
                 Word.pos.label("词性"),
-                Word.ipa.label("音标"),  # 🚀 新增音标
+                Word.ipa.label("音标"),         # IPA 宽式音标
+                Word.romanization.label("拼音"),     # 拼音 / romanization
                 Word.audio_url.label("音频"),  # 🚀 新增音频
                 Concept.gloss.label("关联概念"),
                 Concept.id.label("concept_id"),
@@ -158,7 +159,8 @@ elif page == "📖 核心词库检索":
                     st.markdown(f"**🔹 物理词形 (Lemma):** `{row_data['单词']}`")
                     st.markdown(f"**🔹 语言 (Lang ID):** `{row_data['语言']}`")
                     st.markdown(f"**🔹 词性 (POS):** `{row_data['词性']}`")
-                    st.markdown(f"**🗣️ 发音 (IPA):** `{row_data['音标'] or '暂无'}`")
+                    st.markdown(f"🗣️ **宽式音标 (IPA):** `{row_data['音标'] or '暂无'}`")
+                    st.markdown(f"💬 **拼音 (Romanization):** `{row_data['拼音'] or '暂无'}`")
 
                     if row_data["音频"]:
                         audio_val = row_data["音频"]
