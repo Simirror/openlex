@@ -12,7 +12,8 @@ from data_forge.resources.mongo_resource import MongoResource
 from data_forge.resources.pg_resource import PostgresResource
 import hashlib
 from openlex_core.models_pg import (
-    Concept, Word, WordSense, ConceptDefinition, ExampleSentence, SentenceWordLink, UnresolvedAlignment
+    Concept, Word, WordSense, ConceptDefinition, ExampleSentence, 
+    SentenceWordLink, UnresolvedAlignment, ConcepticonRawMapping
 )
 from openlex_core.models_pydantic import (
     WordSchema, WordSenseSchema, ConceptDefinitionSchema, 
@@ -26,13 +27,11 @@ def gen_id(*args) -> int:
     彻底抛弃带有随机盐的内置 hash()。
     """
     s = "_".join(map(str, args)).encode('utf-8')
-    # 取 MD5 前 15 个 16 进制字符转为整数，确保其完美适配 PostgreSQL 的 BIGINT (64-bit)
     return int(hashlib.md5(s).hexdigest()[:15], 16) & ((1 << 63) - 1)
 
 def flush_batches(session: Session, batches: dict):
     """动态并发冲刷：按正确的依赖顺序写入所有表"""
     write_order = [
-        # ⚠️ 架构师修正：Word 表的冲突检测目标改为真实的业务唯一键，防守最严密
         (Word, 'words', ['lang_id', 'lemma', 'pos']), 
         (WordSense, 'senses', ['word_id', 'concept_id']), 
         (ConceptDefinition, 'defs', ['id']),
@@ -50,10 +49,29 @@ def flush_batches(session: Session, batches: dict):
     
     session.commit()
 
+# ==========================================
+# 🚀 架构师核心变更：多语言动态雷达
+# ==========================================
+def load_language_concept_map(session: Session, lang_id: str) -> dict:
+    """
+    加载当前冲刺语言的 Word Form -> Concept ID 映射。
+    使用 asc() 排序，确保字典中后写入的高 Priority (如官方100) 覆盖低 Priority (如爬虫10)。
+    """
+    mappings = session.query(ConcepticonRawMapping).filter(
+        ConcepticonRawMapping.lang_id == lang_id
+    ).order_by(ConcepticonRawMapping.priority.asc()).all()
+    
+    lang_concept_map = {}
+    for m in mappings:
+        lang_concept_map[m.word_form.lower()] = m.concept_id
+        
+    return lang_concept_map
+
+
 @asset(
     group_name="transformers",
     description="榨干 Kaikki JSON 的每一滴价值，提取发音、释义、例句入仓",
-    deps=["kaikki_to_mongo", "seed_concepticon_to_pg", "seed_languages_to_pg"]
+    deps=["kaikki_to_mongo", "seed_concepticon_to_pg", "seed_languages_to_pg", "mine_kaikki_translations_to_pg"]
 )
 def mongo_to_pg_words(context: AssetExecutionContext, mongo: MongoResource, pg: PostgresResource) -> MaterializeResult:
     active_langs = load_active_sprint_languages()
@@ -62,20 +80,20 @@ def mongo_to_pg_words(context: AssetExecutionContext, mongo: MongoResource, pg: 
     stats = {}
 
     with Session(engine) as session:
-        # 1. 概念锚点池
-        concepts = session.query(Concept).all()
-        concept_map = {c.gloss.lower(): c.id for c in concepts}
-        
         for lang_conf in active_langs:
             lang_id = lang_conf["lang_id"]
+            
+            # 🛡️ 架构师防线：装载当前语言专属的语义锚点雷达
+            concept_map = load_language_concept_map(session, lang_id)
+            if not concept_map:
+                context.log.warning(f"⚠️ [{lang_id.upper()}] 的概念映射字典为空！如果本语言有数据，它们将全部流入死信队列。")
+            
             source_col = db[f"kaikki_raw_{lang_id}"]
             total_docs = source_col.count_documents({})
             
             cursor = source_col.find(no_cursor_timeout=True, batch_size=5000)
-            
             inserted_words = 0
             
-            # 建立多维写入队列
             batches = {
                 'words': [], 'senses': [], 'defs': [], 
                 'sentences': [], 'links': [], 'dlq': []
@@ -88,8 +106,10 @@ def mongo_to_pg_words(context: AssetExecutionContext, mongo: MongoResource, pg: 
                     
                     if not lemma or not pos: continue
                     
+                    # 🎯 架构师防线：使用专属雷达匹配
                     matched_concept_id = concept_map.get(lemma.lower())
-                    if not matched_concept_id: continue
+                    if not matched_concept_id: 
+                        continue # 漏斗无情过滤，非核心概念直接丢弃
                         
                     try:
                         # ---------------------------------------------------------
@@ -125,7 +145,6 @@ def mongo_to_pg_words(context: AssetExecutionContext, mongo: MongoResource, pg: 
                         # ---------------------------------------------------------
                         senses_list = doc.get("senses", [])
                         for s in senses_list:
-                            # 提取释义
                             glosses = s.get("glosses", [])
                             for g in glosses:
                                 if not g: continue
@@ -136,11 +155,10 @@ def mongo_to_pg_words(context: AssetExecutionContext, mongo: MongoResource, pg: 
                                 })
                                 batches['defs'].append(valid_def.model_dump())
                                 
-                            # 提取例句
                             examples = s.get("examples", [])
                             for ex in examples:
                                 text = ex.get("text")
-                                translation = ex.get("english") # Kaikki中的翻译字段
+                                translation = ex.get("english")
                                 if not text: continue
                                 
                                 sentence_id = gen_id("sent", lang_id, text[:50])
@@ -150,8 +168,6 @@ def mongo_to_pg_words(context: AssetExecutionContext, mongo: MongoResource, pg: 
                                 })
                                 batches['sentences'].append(valid_sent.model_dump())
                                 
-                                # 建立例句与单词的联动锚点 (假设单词在例句开头，实际可引入 NLP 定位)
-                                # 此处仅作锚点绑定演示
                                 valid_link = SentenceWordLinkSchema.model_validate({
                                     "sentence_id": sentence_id, "word_id": word_id,
                                     "span_start": 0, "span_end": len(lemma)
