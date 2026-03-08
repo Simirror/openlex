@@ -78,3 +78,14 @@ class UnresolvedAlignmentSchema(OpenLexBaseModel):
     source_reference: Optional[str] = None
     gloss: str = Field(...)
     best_score: Optional[float] = None
+
+# ==========================================
+# 🚀 架构师防线：多语言概念对齐映射表校验契约
+# ==========================================
+class ConcepticonRawMappingSchema(BaseModel):
+    concept_id: str = Field(..., description="格式如 CICON_123")
+    lang_id: str = Field(..., min_length=3, max_length=3, description="强制 ISO 639-3 格式")
+    word_form: str = Field(..., min_length=1, description="翻译的词形")
+    priority: int = Field(default=10, description="权重，Concepticon官方为100，Kaikki爬取为10")
+    
+    model_config = ConfigDict(from_attributes=True)
