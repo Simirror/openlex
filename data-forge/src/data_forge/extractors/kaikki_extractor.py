@@ -8,7 +8,7 @@ import gzip
 import urllib.request
 import urllib.error
 from dagster import asset, AssetExecutionContext, MaterializeResult, MetadataValue
-
+from langcode_turner import langcode_turner
 from data_forge.pipeline.config_loader import load_active_sprint_languages
 
 # 🚀 架构师防线：分块大小 8MB，防止大文件一次性占满内存
@@ -76,7 +76,7 @@ def kaikki_raw_files(context: AssetExecutionContext) -> MaterializeResult:
 
     for lang_conf in active_langs:
         lang_id = lang_conf["lang_id"]
-        lang_name = LANGUAGE_NAMES.get(lang_id, lang_id.capitalize())
+        lang_name = langcode_turner(lang_id).ref_name.capitalize()
 
         # 数据湖中统一规定存为 .jsonl.gz 格式
         file_path = os.path.join(download_dir, f"kaikki_{lang_id}.jsonl.gz")
@@ -106,6 +106,7 @@ def kaikki_raw_files(context: AssetExecutionContext) -> MaterializeResult:
                 f"https://kaikki.org/{wiki_code}/raw-wiktextract-data.jsonl",
             ]
         else:
+            #lang_name = langcode_turner(lang_id).ref_name()
             context.log.info(f"🔍 路由嗅探: {lang_name} 无独立词典，降级使用英文原版。")
             base_url = f"https://kaikki.org/dictionary/{lang_name}/kaikki.org-dictionary-{lang_name}"
             target_urls = [

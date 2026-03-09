@@ -16,3 +16,33 @@ active_sprint_languages:
     tts_locale: "zh-CN"
     # 中文系：官方 Mandarin(cmn/zh) + 粤语(yue) + 吴语(wuu) + 闽南(nan) + 客家(hak) + 文言(lzh)
     kaikki_lang_codes: ["zh", "cmn", "yue", "wuu", "nan", "hak", "lzh"]
+  - lang_id: "spa"
+    native_name: "Español"
+    direction: "ltr"
+    word_boundaries: "space"
+    tts_locale: "es-ES"
+    kaikki_lang_codes: ["es"]
+  - lang_id: "rus"
+    native_name: "Русский"
+    direction: "ltr"
+    word_boundaries: "space"
+    tts_locale: "ru-RU"
+    kaikki_lang_codes: ["ru"]
+  - lang_id: "fra"
+    native_name: "Français"
+    direction: "ltr"
+    word_boundaries: "space"
+    tts_locale: "fr-FR"
+    kaikki_lang_codes: ["fr"]
+  - lang_id: "est"
+    native_name: "Eesti"
+    direction: "ltr"
+    word_boundaries: "space"
+    tts_locale: "et-EE"
+    kaikki_lang_codes: ["et"]
+  - lang_id: "jpn"
+    native_name: "日本語"
+    direction: "ltr"
+    word_boundaries: "space"
+    tts_locale: "ja-JP"
+    kaikki_lang_codes: ["ja"]
