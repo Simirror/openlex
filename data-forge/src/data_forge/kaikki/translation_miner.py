@@ -6,6 +6,7 @@ Kaikki 翻译挖掘纯逻辑。无 Dagster 依赖，可独立单测。
     mine_translations(source_col, session, active_langs, log=None) -> int
 """
 import opencc
+import unicodedata
 from sqlalchemy.orm import Session
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from pydantic import ValidationError
@@ -31,6 +32,50 @@ _t2s = opencc.OpenCC("t2s")
 _s2t = opencc.OpenCC("s2t")
 
 
+def _strip_combining(text: str) -> str:
+    """去掉 Unicode 组合重音标记（Mn 类），如 'аку\u0301ла' → 'акула'。"""
+    return "".join(
+        c for c in unicodedata.normalize("NFD", text)
+        if unicodedata.category(c) != "Mn"
+    )
+
+
+def _expand_trans_word(word_form: str, lang_id: str) -> set[str]:
+    """
+    将 Kaikki translations.word 展开为可直接用于匹配的规范词形集合。
+
+    处理两类系统性脏数据:
+    1. 繁/简斜杠格式: '鯊魚 /鲨鱼' → {'鯊魚', '鲨鱼'}（中文系语言）
+    2. 组合重音标记: 'аку\u0301ла' → 'акула'（俄语等）
+    """
+    # Step1: 去掉 ' /xxx' 格式的斜杠分隔同义词，展开为多个词形
+    if " /" in word_form or "/ " in word_form:
+        # Kaikki 格式: 'Traditional /Simplified' 或 'word1 / word2'
+        raw_parts = [p.strip() for p in word_form.split("/") if p.strip()]
+    else:
+        raw_parts = [word_form]
+
+    result: set[str] = set()
+    for part in raw_parts:
+        # Step2: 去掉组合重音
+        stripped = _strip_combining(part).strip()
+        if stripped:
+            result.add(stripped)
+        # 同时保留原始形式，以防 kaikki 中就有带重音的词
+        if part.strip():
+            result.add(part.strip())
+
+    # Step3: 中文系语言额外做简繁体展开
+    if lang_id == "zho" and result:
+        extra: set[str] = set()
+        for wf in result:
+            extra.add(_t2s.convert(wf))
+            extra.add(_s2t.convert(wf))
+        result |= extra
+
+    return {w for w in result if w}
+
+
 def normalize_iso_to_active(iso_lang_id: str, active_langs: set[str]) -> str | None:
     """
     将 ISO 639-3 代码归一化为 active_langs 中的 lang_id。
@@ -44,14 +89,32 @@ def normalize_iso_to_active(iso_lang_id: str, active_langs: set[str]) -> str | N
     return None
 
 
+def _iter_translations(doc: dict):
+    """
+    从 Kaikki 词条中迭代所有翻译项。
+
+    Kaikki 的翻译存放在两个路径：
+    1. doc["translations"]            —— 部分词条在顶层（较少见）
+    2. doc["senses"][i]["translations"] —— 多数词条在各义项内（更常见，如 firewood）
+
+    两路径均需遍历，避免遗漏。
+    """
+    yield from doc.get("translations") or []
+    for sense in doc.get("senses") or []:
+        yield from sense.get("translations") or []
+
+
 def mine_translations(
     source_col, session: Session, active_langs: set[str], log=None
 ) -> int:
     """
-    从英文 Kaikki MongoDB 集合挖掘 translations 数组，
-    写入 concepticon_raw_mappings（priority=10）。
+    从英文 Kaikki MongoDB 集合挖掘翻译，写入 concepticon_raw_mappings（priority=10）。
 
-    中文词形自动进行简繁体双向展开。
+    翻译来源：
+    - doc["translations"]（顶层）
+    - doc["senses"][i]["translations"]（义项内，Kaikki 主要路径）
+
+    中文词形自动进行简繁体双向展开 + 重音标记剥离。
     内存去重 + 3000 条/批写入。
 
     Returns:
@@ -67,8 +130,12 @@ def mine_translations(
     total_mined = 0
     batches: dict = {}  # (concept_id, lang_id, word_form) → model_dump dict
 
+    # 同时命中顶层 translations 或 senses 内部的 translations
     cursor = source_col.find(
-        {"translations": {"$exists": True, "$ne": []}},
+        {"$or": [
+            {"translations": {"$exists": True, "$ne": []}},
+            {"senses.translations": {"$exists": True}},
+        ]},
         no_cursor_timeout=True,
         batch_size=2000,
     )
@@ -82,7 +149,7 @@ def mine_translations(
             if not matched_concept_id:
                 continue
 
-            for trans in doc.get("translations", []):
+            for trans in _iter_translations(doc):
                 raw_code = trans.get("code")
                 word_form = trans.get("word")
                 if not raw_code or not word_form:
@@ -97,11 +164,8 @@ def mine_translations(
                 if normalized is None:
                     continue
 
-                # 中文词形简繁体双向展开
-                forms: set[str] = {word_form}
-                if normalized == "zho":
-                    forms.add(_t2s.convert(word_form))
-                    forms.add(_s2t.convert(word_form))
+                # 展开词形：处理斜杠分隔格式、去掉组合重音、中文简繁体展开
+                forms = _expand_trans_word(word_form, normalized)
 
                 for wf in forms:
                     if not wf:

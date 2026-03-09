@@ -36,10 +36,13 @@ def kaikki_refine_layer(
 
     # Pass 1: 
     pass1_stats: dict[str, int] = {}
+    eng_concept_map: dict = {}  # 保留英文 concept_map 供 Pass 2 使用
     with Session(engine) as session:
         for lang_conf in active_langs:
             lang_id = lang_conf["lang_id"]
             concept_map = load_concept_map(session, lang_id, log=context.log)
+            if lang_id == "eng":
+                eng_concept_map = concept_map  # 英文映射留存，供 Pass 2 嵌入 concept_id
             if not concept_map:
                 context.log.warning(
                     f"[{lang_id.upper()}] concept_map  Pass 1，"
@@ -69,7 +72,9 @@ def kaikki_refine_layer(
         refine_cols = {lc["lang_id"]: db[f"kaikki_refine_{lc['lang_id']}"] for lc in active_langs}
 
         pass2_stats = build_pass2_from_eng(
-            eng_refine_col, raw_cols, refine_cols, active_lang_ids, log=context.log
+            eng_refine_col, raw_cols, refine_cols, active_lang_ids,
+            eng_concept_map=eng_concept_map,
+            log=context.log,
         )
         total_pass2 = sum(pass2_stats.values())
         context.log.info(f"Pass 2  {total_pass2:,} ")

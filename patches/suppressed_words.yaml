@@ -1,0 +1,11 @@
+# OpenLex - 单词屏蔽列表
+# 此文件由 git 追踪，变更在下次 ETL 构建时自动生效。
+# 被屏蔽的单词将从 MongoDB $in 查询中排除，对应的 Word 及下游数据将从 PG 中删除。
+#
+# 格式:
+#   - lang_id: eng
+#     lemma: "someword"
+#     reason: "不适合"
+#     suppressed_at: "2026-01-01"
+
+suppressed: []

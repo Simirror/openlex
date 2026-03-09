@@ -13,6 +13,7 @@ API:
 from pymongo import InsertOne
 
 from langcode_turner import langcode_turner
+from data_forge.kaikki.translation_miner import _expand_trans_word, _iter_translations
 
 _BATCH_SIZE = 5_000
 _REDIRECT_POS = ["soft-redirect", "redirect"]
@@ -92,6 +93,7 @@ def build_pass2_from_eng(
     raw_cols: dict,
     refine_cols: dict,
     active_langs: set[str],
+    eng_concept_map: dict | None = None,
     log=None,
 ) -> dict[str, int]:
     """
@@ -100,6 +102,10 @@ def build_pass2_from_eng(
 
      eng Wiktionary  translations  
     Pass 2   eng  refine   -> 
+
+    eng_concept_map: word_lower → concept_id（来自英文 load_concept_map）。
+    传入后，每个 Pass 2 文档会携带 _openlex_concept_id，使 extract_lang_words
+    可以在目标语言无 Concepticon 映射时仍能正确关联概念。
 
     Returns:
         {lang_id: }
@@ -110,8 +116,9 @@ def build_pass2_from_eng(
 
     _log("[Pass 2]  kaikki_refine_eng translations...")
 
-    #  lang_id -> {word_form_lower}
-    candidates: dict[str, set[str]] = {lang: set() for lang in active_langs if lang != "eng"}
+    # lang_id -> {word_form_lower -> concept_id}
+    # 用 dict 替代 set，以便携带从英文词推导出的 concept_id
+    candidates: dict[str, dict[str, str]] = {lang: {} for lang in active_langs if lang != "eng"}
 
     #  refine  word  (  )
     already_in_refine: dict[str, set[str]] = {}
@@ -128,15 +135,23 @@ def build_pass2_from_eng(
         }
 
     #  eng refine  Pass 1  translations
+    # 必须投影 word 字段，才能查询 eng_concept_map 获取 concept_id
+    # 同时命中顶层 translations 与 senses[].translations 两种路径
     cursor = eng_refine_col.find(
-        {"translations": {"$exists": True, "$ne": []}},
-        {"translations": 1, "_id": 0},
+        {"$or": [
+            {"translations": {"$exists": True, "$ne": []}},
+            {"senses.translations": {"$exists": True}},
+        ]},
+        {"word": 1, "translations": 1, "senses": 1, "_id": 0},
         no_cursor_timeout=True,
         batch_size=2_000,
     )
     try:
         for doc in cursor:
-            for trans in doc.get("translations", []):
+            eng_word = doc.get("word", "")
+            concept_id = (eng_concept_map or {}).get(eng_word.lower(), "") if eng_concept_map else ""
+
+            for trans in _iter_translations(doc):
                 code = trans.get("code")
                 word = trans.get("word")
                 if not code or not word:
@@ -151,28 +166,32 @@ def build_pass2_from_eng(
                 if not normalized or normalized not in active_langs or normalized == "eng":
                     continue
 
-                if word.lower() not in already_in_refine.get(normalized, set()):
-                    candidates[normalized].add(word.lower())
+                for wf in _expand_trans_word(word, normalized):
+                    wl = wf.lower()
+                    if wl not in already_in_refine.get(normalized, set()):
+                        # 若该词已有 concept_id（若多个英文词映射同一目标词，保留第一个）
+                        if wl not in candidates[normalized]:
+                            candidates[normalized][wl] = concept_id
     finally:
         cursor.close()
 
-    total_candidates = sum(len(s) for s in candidates.values())
+    total_candidates = sum(len(d) for d in candidates.values())
     _log(f"[Pass 2]  {total_candidates:,}  {len(candidates)} ")
 
     results: dict[str, int] = {}
 
-    for lang_id, word_set in candidates.items():
-        if not word_set:
+    for lang_id, word_dict in candidates.items():
+        if not word_dict:
             results[lang_id] = 0
             continue
 
         raw_col = raw_cols.get(lang_id)
         refine_col = refine_cols.get(lang_id)
-        if not raw_col or not refine_col:
+        if raw_col is None or refine_col is None:
             results[lang_id] = 0
             continue
 
-        word_list = list(word_set)
+        word_list = list(word_dict.keys())
         filt = {
             "word": {"$in": word_list},
             "pos": {"$nin": _REDIRECT_POS},
@@ -186,6 +205,10 @@ def build_pass2_from_eng(
             for doc in cursor:
                 doc.pop("_id", None)
                 doc["_openlex_refine_pass"] = 2
+                # 嵌入 concept_id，使下游无需目标语 concept_map 也能关联概念
+                cid = word_dict.get(doc.get("word", "").lower(), "")
+                if cid:
+                    doc["_openlex_concept_id"] = cid
                 batch.append(InsertOne(doc))
 
                 if len(batch) >= _BATCH_SIZE:

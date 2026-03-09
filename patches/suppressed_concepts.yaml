@@ -1,0 +1,10 @@
+# OpenLex - 概念屏蔽列表
+# 此文件由 git 追踪，变更在下次 ETL 构建时自动生效。
+# 被屏蔽的概念将从 concept_map 中排除，对应的 word_senses 将从 PG 中删除。
+#
+# 格式:
+#   - concept_id: CICON_123
+#     reason: "不适合语言学习"
+#     suppressed_at: "2026-01-01"
+
+suppressed: []

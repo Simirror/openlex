@@ -24,7 +24,8 @@ from langcode_turner import langcode_turner
 MAPPINGS_DIR = Path(__file__).resolve().parents[4] / "concepticon-data" / "mappings"
 
 # 每个概念从官方 mapping 中取 Top N 个词形
-TOP_N = 2
+# 设 5 以兼容 "the cattle" / "the cattles" (priority=56) 与 "cattle" (priority=27) 同时入库
+TOP_N = 5
 
 # 中文系语言，需要执行简繁体双向展开
 ZHO_LANG_IDS = {"zho", "cmn", "yue", "wuu"}

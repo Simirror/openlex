@@ -16,6 +16,9 @@ from data_forge.transformers.concepticon_mapping_seeder import seed_concepticon_
 # Tier-2: Kaikki 翻译桥接兜底 (priority=10)
 from data_forge.transformers.mine_kaikki_translations_to_pg import mine_kaikki_translations_to_pg
 
+# Tier-2.5: raw → refine 精炼层 (Pass1 概念过滤 + Pass2 翻译补全)
+from data_forge.transformers.kaikki_refine_layer import kaikki_refine_layer
+
 from data_forge.transformers.mongo_to_pg_words import mongo_to_pg_words
 
 # Tier-3: 跨语言网络权重引擎 (cross_lingual_coverage + backfill)
@@ -49,8 +52,10 @@ defs = Definitions(
         seed_languages_to_pg,
         seed_concepticon_mappings_to_pg,  # Tier-1: 官方权威，早于 Tier-2 执行
         mine_kaikki_translations_to_pg,   # Tier-2: 翻译桥接兜底
+        kaikki_refine_layer,              # Tier-2.5: raw→refine 精炼 (Pass1+Pass2)
         mongo_to_pg_words,
         compute_cross_lingual_scores,      # Tier-3: 跨语言网络权重 + 缺失补全
     ],
+
     resources=resources,
 )
