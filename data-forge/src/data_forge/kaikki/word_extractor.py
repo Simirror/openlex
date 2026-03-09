@@ -18,10 +18,12 @@ from pydantic import ValidationError
 from openlex_core.models_pg import (
     Concept, Word, WordSense, ConceptDefinition,
     ExampleSentence, SentenceWordLink, UnresolvedAlignment, ConcepticonRawMapping,
+    WordInflection,
 )
 from openlex_core.models_pydantic import (
     WordSchema, WordSenseSchema, ConceptDefinitionSchema,
     ExampleSentenceSchema, SentenceWordLinkSchema, UnresolvedAlignmentSchema,
+    WordInflectionSchema,
 )
 from data_forge.transformers.concepticon_mapping_seeder import (
     _build_iso3_to_file_map, _parse_mapping_file,
@@ -101,21 +103,23 @@ def gen_id(*args) -> int:
 def flush_batches(session: Session, batches: dict) -> None:
     """按表依赖顺序批量 upsert，执行后清空各 batch list。"""
     write_order = [
-        (Word,                "words",     ["lang_id", "lemma", "pos"]),
-        (WordSense,           "senses",    ["word_id", "concept_id"]),
-        (ConceptDefinition,   "defs",      ["id"]),
-        (ExampleSentence,     "sentences", ["id"]),
-        (SentenceWordLink,    "links",     ["sentence_id", "word_id", "span_start"]),
-        (UnresolvedAlignment, "dlq",       ["concept_id", "lang_id", "failed_word_form"]),
+        (Word,                "words",       ["lang_id", "lemma", "pos"]),
+        (WordSense,           "senses",      ["word_id", "concept_id"]),
+        (ConceptDefinition,   "defs",        ["id"]),
+        (ExampleSentence,     "sentences",   ["id"]),
+        (SentenceWordLink,    "links",       ["sentence_id", "word_id", "span_start"]),
+        (WordInflection,      "inflections", None),   # autoincrement PK，无冲突索引
+        (UnresolvedAlignment, "dlq",         ["concept_id", "lang_id", "failed_word_form"]),
     ]
     for ModelClass, key, index_elements in write_order:
         data = batches.get(key, [])
         if data:
-            session.execute(
-                pg_insert(ModelClass)
-                .values(data)
-                .on_conflict_do_nothing(index_elements=index_elements)
-            )
+            stmt = pg_insert(ModelClass).values(data)
+            if index_elements:
+                stmt = stmt.on_conflict_do_nothing(index_elements=index_elements)
+            else:
+                stmt = stmt.on_conflict_do_nothing()
+            session.execute(stmt)
             data.clear()
     session.commit()
 
@@ -194,7 +198,7 @@ def extract_lang_words(
     inserted_words = 0
     batches: dict = {
         "words": [], "senses": [], "defs": [],
-        "sentences": [], "links": [], "dlq": [],
+        "sentences": [], "links": [], "inflections": [], "dlq": [],
     }
 
     try:
@@ -216,15 +220,47 @@ def extract_lang_words(
                 word_id = gen_id(lang_id, lemma, word_pos)
                 word_hash = doc.get("_openlex_etl_hash", "unknown")
 
+                # 词源/类别/标签 -> traits JSON
+                traits: dict | None = None
+                etymology = doc.get("etymology_text")
+                categories = [c.get("name") for c in doc.get("categories", []) if c.get("name")]
+                top_tags = doc.get("tags", [])
+                if etymology or categories or top_tags:
+                    traits = {}
+                    if etymology:
+                        traits["etymology"] = etymology[:500]
+                    if categories:
+                        traits["categories"] = categories[:20]
+                    if top_tags:
+                        traits["tags"] = top_tags[:30]
+
                 valid_word = WordSchema.model_validate({
                     "id": word_id, "lang_id": lang_id, "lemma": lemma,
                     "pos": word_pos[:50],
                     "ipa": ipa[:255] if ipa else None,
                     "romanization": romanization[:255] if romanization else None,
                     "audio_url": audio_url[:1000] if audio_url else None,
+                    "traits": traits,
                     "source_name": "Kaikki", "source_reference": word_hash,
                 })
                 batches["words"].append(valid_word.model_dump())
+
+                # forms -> WordInflection
+                for form_entry in doc.get("forms", []):
+                    form_str = form_entry.get("form") or form_entry.get("word")
+                    if not form_str or form_str == lemma:
+                        continue
+                    form_tags = form_entry.get("tags", [])
+                    try:
+                        valid_infl = WordInflectionSchema.model_validate({
+                            "word_id": word_id,
+                            "inflected_form": form_str[:255],
+                            "ud_features": {"tags": form_tags} if form_tags else {},
+                            "source_reference": word_hash,
+                        })
+                        batches["inflections"].append(valid_infl.model_dump())
+                    except Exception:
+                        pass
 
                 sense_id = gen_id("sense", word_id, matched_concept_id)
                 valid_sense = WordSenseSchema.model_validate({

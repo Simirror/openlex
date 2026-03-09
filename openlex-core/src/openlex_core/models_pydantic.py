@@ -41,6 +41,9 @@ class WordSchema(OpenLexBaseModel):
     romanization: Optional[str] = None
     audio_url: Optional[str] = None
     
+    # 词源与扩展元数据（JSON，存入 Word.traits）
+    traits: Optional[Dict[str, Any]] = None
+    
     source_name: str = Field(...)
     source_reference: Optional[str] = None
 
@@ -108,3 +111,17 @@ class ConcepticonRawMappingSchema(BaseModel):
     priority: int = Field(default=10, description="权重，Concepticon官方为100，Kaikki爬取为10")
     
     model_config = ConfigDict(from_attributes=True)
+
+
+class WordInflectionSchema(OpenLexBaseModel):
+    """
+    Kaikki forms[]  WordInflection 
+
+    ud_features: {"tags": ["past", "singular"]}  UD
+    source_name: "Kaikki"
+    """
+    word_id: int = Field(...)
+    inflected_form: str = Field(..., min_length=1)
+    ud_features: Dict[str, Any] = Field(default_factory=dict)
+    source_name: str = "Kaikki"
+    source_reference: Optional[str] = None
