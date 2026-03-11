@@ -1,0 +1,121 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# grammar_skills/deu.yaml
+# OpenLex v3.3 — German Grammar Skills DSL
+# ──────────────────────────────────────────────────────────────────────────────
+
+skills:
+
+  # ── A1: 名词格变化（主格→宾格）────────────────────────────────────────────────
+  - id: "deu_noun_acc_singular"
+    cefr_level: "A1"
+    authority_source: "Duden – Die Grammatik"
+    condition_dsl:
+      pos: "NOUN"
+      require_tags: ["Definite=Def"]
+    action_dsl:
+      type: "multiple_choice"
+      target_inflection_tag: "Case=Acc|Number=Sing"
+      prompt_template: "Wähle den richtigen Akkusativ-Artikel für \"{lemma}\":"
+      distractors_strategy: "wrong_case"
+    translations:
+      - ui_lang_id: "eng"
+        name: "Accusative Case (Singular)"
+        tooltip: "The direct object uses the accusative case: der → den, die → die, das → das."
+      - ui_lang_id: "deu"
+        name: "Akkusativ (Singular)"
+        tooltip: "Das direkte Objekt steht im Akkusativ: der → den, die → die, das → das."
+      - ui_lang_id: "zho"
+        name: "宾格（单数）"
+        tooltip: "直接宾语使用宾格: der→den（阳），die→die（阴/中），das→das（中）。"
+
+  # ── A2: 动词人称变位（现在时）──────────────────────────────────────────────────
+  - id: "deu_verb_present_1sg"
+    cefr_level: "A1"
+    authority_source: "Duden – Die Grammatik"
+    condition_dsl:
+      pos: "VERB"
+      exclude_tags: ["modal", "auxiliary"]
+    action_dsl:
+      type: "inflection_quiz"
+      target_inflection_tag: "Person=1|Number=Sing|Tense=Pres|Mood=Ind"
+      prompt_template: "Konjugiere \"{lemma}\" für „ich" (Präsens):"
+      distractors_strategy: "wrong_suffix"
+    translations:
+      - ui_lang_id: "eng"
+        name: "Present Tense – 1st Person Singular"
+        tooltip: "Conjugate verbs for 'ich' in the present tense (kommen → ich komme)."
+      - ui_lang_id: "deu"
+        name: "Präsens – 1. Person Singular"
+        tooltip: "Verb im Präsens mit 'ich' konjugieren (kommen → ich komme)."
+      - ui_lang_id: "zho"
+        name: "现在时—第一人称单数"
+        tooltip: "将动词变位用于 'ich'（第一人称单数）：kommen→ich komme。"
+
+  # ── A2: 动词现在时第三人称单数 ────────────────────────────────────────────────
+  - id: "deu_verb_present_3sg"
+    cefr_level: "A2"
+    authority_source: "Duden – Die Grammatik"
+    condition_dsl:
+      pos: "VERB"
+      exclude_tags: ["modal", "auxiliary"]
+    action_dsl:
+      type: "inflection_quiz"
+      target_inflection_tag: "Person=3|Number=Sing|Tense=Pres|Mood=Ind"
+      prompt_template: "Konjugiere \"{lemma}\" für „er/sie/es" (Präsens):"
+      distractors_strategy: "wrong_suffix"
+    translations:
+      - ui_lang_id: "eng"
+        name: "Present Tense – 3rd Person Singular"
+        tooltip: "Conjugate for 'er/sie/es' (laufen → er läuft, sprechen → er spricht)."
+      - ui_lang_id: "deu"
+        name: "Präsens – 3. Person Singular"
+        tooltip: "Verb im Präsens für 'er/sie/es' (laufen → er läuft, sprechen → er spricht)."
+      - ui_lang_id: "zho"
+        name: "现在时—第三人称单数"
+        tooltip: "将动词变位用于 er/sie/es：laufen→er läuft。"
+
+  # ── B1: 形容词格变化（强变化，主格）────────────────────────────────────────────
+  - id: "deu_adj_strong_nom"
+    cefr_level: "B1"
+    authority_source: "Duden – Die Grammatik"
+    condition_dsl:
+      pos: "ADJ"
+      exclude_tags: ["not-inflected", "predicative-only"]
+    action_dsl:
+      type: "multiple_choice"
+      target_inflection_tag: "Case=Nom|Degree=Pos|Definite=Ind"
+      prompt_template: "Wähle die richtige Endung des Adjektivs (starke Flexion, Nominativ) für \"{lemma}\":"
+      distractors_strategy: "wrong_gender_ending"
+    translations:
+      - ui_lang_id: "eng"
+        name: "Strong Adjective Declension (Nominative)"
+        tooltip: "With no article, adjectives take strong endings: guter Wein, frische Milch, kaltes Bier."
+      - ui_lang_id: "deu"
+        name: "Starke Adjektivdeklination (Nominativ)"
+        tooltip: "Ohne Artikel nimmt das Adjektiv starke Endungen an: guter Wein, frische Milch, kaltes Bier."
+      - ui_lang_id: "zho"
+        name: "形容词强变化（主格）"
+        tooltip: "无冠词时形容词采用强变化词尾：阳 -er，阴 -e，中 -es。"
+
+  # ── B2: 可分动词前缀分离 ──────────────────────────────────────────────────────
+  - id: "deu_verb_separable_prefix"
+    cefr_level: "B1"
+    authority_source: "Duden – Die Grammatik"
+    condition_dsl:
+      pos: "VERB"
+      require_tags: ["separable-prefix"]
+    action_dsl:
+      type: "cloze_with_rule"
+      target_inflection_tag: "Person=3|Number=Sing|Tense=Pres|Mood=Ind"
+      prompt_template: "Trenne das Verb und fülle die Lücke: „___ er {prefix}_____.\":"
+      distractors_strategy: "non_separable_prefix"
+    translations:
+      - ui_lang_id: "eng"
+        name: "Separable Verbs"
+        tooltip: "In main clauses, the prefix splits off to the end of the sentence (aufmachen → er macht auf)."
+      - ui_lang_id: "deu"
+        name: "Trennbare Verben"
+        tooltip: "Im Hauptsatz wird das Präfix abgetrennt und ans Satzende gestellt (aufmachen → er macht auf)."
+      - ui_lang_id: "zho"
+        name: "可分动词"
+        tooltip: "在主句中，可分动词的前缀移至句尾（aufmachen→er macht auf）。"

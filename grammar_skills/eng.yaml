@@ -1,0 +1,126 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# grammar_skills/eng.yaml
+# OpenLex v3.3 — English Grammar Skills DSL
+#
+# condition_dsl 字段含义：
+#   pos         : 适用词性 (NOUN / VERB / ADJ / ...)
+#   cefr_max    : 最高难度等级（含），NULL=不限
+#   require_tags: word 必须具备以下任一标签（可选）
+#   exclude_tags: word 不得具备以下任一标签（可选）
+#
+# action_dsl 字段含义：
+#   type                 : 题型
+#     inflection_quiz    → 给定原形，要求玩家输入指定变位形式
+#     cloze_with_rule    → 在例句中挖去目标变位形式，要求填空
+#     multiple_choice    → 从四个候选中选出正确变位形式
+#   target_inflection_tag: 目标 UD 特征标签组合（用 AND 分隔）
+#   prompt_template      : 题目提示文字（{lemma} 会被替换为真实词形）
+#   distractors_strategy : 干扰项生成策略
+#     wrong_suffix       → 错误后缀（如：使用 -es 代替 -s）
+#     other_words_same_pos → 同词性其他词的变位形式
+# ──────────────────────────────────────────────────────────────────────────────
+
+skills:
+
+  # ── A1: 规则复数 ─────────────────────────────────────────────────────────────
+  - id: "eng_noun_plural_regular"
+    cefr_level: "A1"
+    authority_source: "English Grammar in Use (Murphy)"
+    condition_dsl:
+      pos: "NOUN"
+      exclude_tags: ["uncountable", "plurale-tantum"]
+    action_dsl:
+      type: "inflection_quiz"
+      target_inflection_tag: "Number=Plur"
+      prompt_template: "What is the plural form of \"{lemma}\"?"
+      distractors_strategy: "wrong_suffix"
+    translations:
+      - ui_lang_id: "eng"
+        name: "Regular Plurals"
+        tooltip: "Add -s or -es to make a noun plural (cat → cats, bus → buses)."
+      - ui_lang_id: "zho"
+        name: "规则复数"
+        tooltip: "在名词后加 -s 或 -es 表示复数（cat→cats，bus→buses）。"
+      - ui_lang_id: "fra"
+        name: "Pluriel régulier"
+        tooltip: "Ajoutez -s ou -es pour former le pluriel (cat → cats, bus → buses)."
+
+  # ── A1: 第三人称单数现在时 ───────────────────────────────────────────────────
+  - id: "eng_verb_3sg_present"
+    cefr_level: "A1"
+    authority_source: "English Grammar in Use (Murphy)"
+    condition_dsl:
+      pos: "VERB"
+      exclude_tags: ["modal", "auxiliary", "defective"]
+    action_dsl:
+      type: "inflection_quiz"
+      target_inflection_tag: "Person=3|Number=Sing|Tense=Pres"
+      prompt_template: "Conjugate \"{lemma}\" for \"he/she/it\" (present simple):"
+      distractors_strategy: "wrong_suffix"
+    translations:
+      - ui_lang_id: "eng"
+        name: "Third Person Singular"
+        tooltip: "Add -s or -es for he/she/it in the present simple (run → runs, go → goes)."
+      - ui_lang_id: "zho"
+        name: "第三人称单数现在时"
+        tooltip: "在动词后加 -s 或 -es,用于 he/she/it（run→runs，go→goes）。"
+
+  # ── A2: 规则过去式 ────────────────────────────────────────────────────────────
+  - id: "eng_verb_past_regular"
+    cefr_level: "A2"
+    authority_source: "English Grammar in Use (Murphy)"
+    condition_dsl:
+      pos: "VERB"
+      exclude_tags: ["modal", "auxiliary", "irregular"]
+    action_dsl:
+      type: "inflection_quiz"
+      target_inflection_tag: "Tense=Past|VerbForm=Fin"
+      prompt_template: "What is the simple past of \"{lemma}\"?"
+      distractors_strategy: "wrong_suffix"
+    translations:
+      - ui_lang_id: "eng"
+        name: "Regular Past Simple"
+        tooltip: "Add -ed to form the past simple of most verbs (play → played)."
+      - ui_lang_id: "zho"
+        name: "规则过去式"
+        tooltip: "在规则动词后加 -ed 构成过去时（play→played）。"
+
+  # ── A2: 比较级 ────────────────────────────────────────────────────────────────
+  - id: "eng_adj_comparative"
+    cefr_level: "A2"
+    authority_source: "English Grammar in Use (Murphy)"
+    condition_dsl:
+      pos: "ADJ"
+      exclude_tags: ["uncomparable", "superlative-only"]
+    action_dsl:
+      type: "inflection_quiz"
+      target_inflection_tag: "Degree=Cmp"
+      prompt_template: "What is the comparative form of \"{lemma}\"?"
+      distractors_strategy: "other_words_same_pos"
+    translations:
+      - ui_lang_id: "eng"
+        name: "Comparative Adjectives"
+        tooltip: "Form the comparative with -er or 'more' (fast → faster, beautiful → more beautiful)."
+      - ui_lang_id: "zho"
+        name: "形容词比较级"
+        tooltip: "用 -er 或 more 构成比较级（fast→faster，beautiful→more beautiful）。"
+
+  # ── B1: 现在进行时（-ing 形式）────────────────────────────────────────────────
+  - id: "eng_verb_gerund"
+    cefr_level: "B1"
+    authority_source: "English Grammar in Use (Murphy)"
+    condition_dsl:
+      pos: "VERB"
+      exclude_tags: ["modal", "stative"]
+    action_dsl:
+      type: "cloze_with_rule"
+      target_inflection_tag: "VerbForm=Ger"
+      prompt_template: "Fill in the blank with the -ing form of \"{lemma}\":"
+      distractors_strategy: "wrong_suffix"
+    translations:
+      - ui_lang_id: "eng"
+        name: "Present Participle (-ing)"
+        tooltip: "Add -ing to form the present participle (run → running, make → making)."
+      - ui_lang_id: "zho"
+        name: "现在分词（-ing 形式）"
+        tooltip: "在动词后加 -ing 构成现在分词（run→running，make→making）。"

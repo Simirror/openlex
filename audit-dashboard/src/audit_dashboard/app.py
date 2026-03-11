@@ -25,11 +25,8 @@ st.set_page_config(page_title="OpenLex Prime", page_icon="🛡️", layout="wide
 
 @st.cache_resource
 def get_engine():
-    import os
-    uri = os.environ.get(
-        "OPENLEX_PG_URI",
-        "postgresql+psycopg2://postgres:openlex_pg_password@localhost:5432/openlex_warehouse"
-    )
+    from openlex_core.config import PG_URI
+    uri = os.environ.get("OPENLEX_PG_URI", PG_URI)
     return create_engine(uri, pool_pre_ping=True)
 
 

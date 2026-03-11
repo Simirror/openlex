@@ -39,7 +39,9 @@ load_language_concept_map = load_concept_map
         "kaikki_to_mongo", "seed_concepticon_to_pg", "seed_languages_to_pg",
         "seed_concepticon_mappings_to_pg",
         "mine_kaikki_translations_to_pg",
-        "kaikki_refine_layer",  # 优先使用 refine 集合（Pass2 翻译补全词条）
+        "kaikki_refine_layer",
+        "kaikki_prune_layer",   # 优先使用 scored 集合（剪枝后 top-2 词条）
+        "kaikki_enrich_layer",  # scored 已完成后处理（冠词规范化/去重/sounds补全/日语假名）
     ],
 )
 def mongo_to_pg_words(
@@ -65,17 +67,24 @@ def mongo_to_pg_words(
         # 清理被屏蔽的概念关联（跨语言，只需执行一次）
         cleanup_suppressed_concepts(session, suppressed_concepts, log=context.log)
 
-        # 检查哪些 kaikki_refine_* 集合已构建（kaikki_refine_layer 运行过才会存在）
+        # 三级回退逻辑: scored (剪枝后) > refine (Pass2补全) > raw (原始)
         available_cols = set(db.list_collection_names())
+        has_scored = {
+            lc["lang_id"]
+            for lc in active_langs
+            if f"kaikki_scored_{lc['lang_id']}" in available_cols
+        }
         has_refine = {
             lc["lang_id"]
             for lc in active_langs
             if f"kaikki_refine_{lc['lang_id']}" in available_cols
         }
-        if has_refine:
-            context.log.info(f"🔵 refine 层已就绪的语言: {sorted(has_refine)}，将优先使用 kaikki_refine_*")
-        else:
-            context.log.warning("⚠️  未检测到任何 kaikki_refine_* 集合，将回退到 kaikki_raw_*。建议先运行 kaikki_refine_layer。")
+        if has_scored:
+            context.log.info(f"🎯 scored 层已就绪的语言: {sorted(has_scored)}，将优先使用 kaikki_scored_*")
+        if has_refine - has_scored:
+            context.log.info(f"🔵 refine 层已就绪（无 scored）的语言: {sorted(has_refine - has_scored)}，将使用 kaikki_refine_*")
+        if not has_scored and not has_refine:
+            context.log.warning("⚠️  未检测到 scored/refine 集合，将回退到 kaikki_raw_*。建议先运行 kaikki_refine_layer 和 kaikki_prune_layer。")
 
         for lang_conf in active_langs:
             lang_id = lang_conf["lang_id"]
@@ -95,19 +104,27 @@ def mongo_to_pg_words(
                 )
                 continue
 
-            # 优先使用 refine 集合（包含 Pass 2 翻译补全词条）；不存在则回退到 raw
-            if lang_id in has_refine:
+            # 三级回退: scored (剪枝精选) > refine (Pass2补全) > raw (原始)
+            # scored 和 refine 集合内的 Pass2/合成桩文档携带 _openlex_concept_id，
+            # 需要 use_refine_pass2=True 才能被 extract_lang_words 的 p2_filter 捕获。
+            if lang_id in has_scored:
+                source_col = db[f"kaikki_scored_{lang_id}"]
+                use_pass2 = True
+                context.log.info(f"[{lang_id.upper()}] 数据源: kaikki_scored_{lang_id} (剪枝精选)")
+            elif lang_id in has_refine:
                 source_col = db[f"kaikki_refine_{lang_id}"]
-                context.log.info(f"[{lang_id.upper()}] 数据源: kaikki_refine_{lang_id}")
+                use_pass2 = True
+                context.log.info(f"[{lang_id.upper()}] 数据源: kaikki_refine_{lang_id} (scored 未就绪)")
             else:
                 source_col = db[f"kaikki_raw_{lang_id}"]
+                use_pass2 = False
                 context.log.info(f"[{lang_id.upper()}] 数据源: kaikki_raw_{lang_id} (refine 未就绪)")
 
             result = extract_lang_words(
                 lang_id, lang_conf, source_col, session, concept_map,
                 concept_pos_map=concept_pos_map,
                 suppressed_lemmas=suppressed_lemmas,
-                use_refine_pass2=(lang_id in has_refine),
+                use_refine_pass2=use_pass2,
                 log=context.log,
             )
             stats[lang_id] = result

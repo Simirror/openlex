@@ -19,9 +19,10 @@ from pymongo import MongoClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from openlex_core.models_pg import Word, WordSense, Concept, ConceptDefinition, ExampleSentence, ConcepticonRawMapping
+from openlex_core.config import PG_URI, MONGO_URI
 
-MONGO_URI = os.environ.get("OPENLEX_MONGO_URI", "mongodb://root:openlex_lake_password@localhost:27017")
-PG_URI = os.environ.get("OPENLEX_PG_URI", "postgresql+psycopg2://postgres:openlex_pg_password@localhost:5432/openlex_warehouse")
+MONGO_URI = os.environ.get("OPENLEX_MONGO_URI", MONGO_URI)
+PG_URI = os.environ.get("OPENLEX_PG_URI", PG_URI)
 
 
 def hr(title=""):

@@ -348,9 +348,15 @@ def extract_lang_words(
         base_filter["lang_code"] = {"$in": kaikki_codes}
 
     if use_refine_pass2:
-        # 額外拉取 Pass2 嵌入了 _openlex_concept_id 的文档，
-        # 它们未必在 concept_map 中（尤其是没有 Concepticon 映射的语言）
-        p2_filter: dict = {"_openlex_refine_pass": 2}
+        # 捕获所有携带明确 concept 指派的文档（scored 全量 + refine Pass2 文档）。
+        # 改用 _openlex_concept_id 存在性检查，而非 _openlex_refine_pass=2，原因：
+        #   - Phase1 词形规范化后，word 字段可能已不在 concept_map 中（如 "the child"→"child"），
+        #     导致 base_filter 无法匹配该 Pass1 文档；
+        #   - scored 集合中所有文档均由 pruner 注入了 _openlex_concept_id，此过滤可全量捕获。
+        p2_filter: dict = {
+            "_openlex_concept_id": {"$exists": True, "$ne": None},
+            "pos": {"$nin": _REDIRECT_POS},
+        }
         if kaikki_codes:
             p2_filter["lang_code"] = {"$in": kaikki_codes}
         concept_filter: dict = {"$or": [base_filter, p2_filter]}
@@ -372,13 +378,18 @@ def extract_lang_words(
             if not lemma or not word_pos:
                 continue
 
-            # 多义词支持：concept_map 返回 list[str]，一个词形可映射多个概念
-            matched_concept_ids: list[str] = list(concept_map.get(lemma.lower()) or [])
-            # Pass2 备用路径：目标语 concept_map 无此词则用英文翻译嵌入的 concept_id
-            if not matched_concept_ids:
-                fallback = doc.get("_openlex_concept_id") or None
-                if fallback:
-                    matched_concept_ids = [fallback]
+            # 概念归属优先级:
+            #   1. _openlex_concept_id（剪枝器/合成桩的明确指派）优先，不做多义词展开。
+            #      这是保证 kaikki_scored_* 剪枝效果的关键：pruner 已决定该词属于哪个
+            #      概念，不能再让 concept_map 把它展开到所有义项（否则被剪掉的词
+            #      会通过多义词路径重新侵入其他概念，导致剪枝完全失效）。
+            #   2. 否则回退到 concept_map 多义词展开（Pass1 真实词条的正常路径）。
+            explicit_concept = doc.get("_openlex_concept_id") or None
+            if explicit_concept:
+                matched_concept_ids: list[str] = [explicit_concept]
+            else:
+                # 多义词支持：concept_map 返回 list[str]，一个词形可映射多个概念
+                matched_concept_ids = list(concept_map.get(lemma.lower()) or [])
             if not matched_concept_ids:
                 continue
 
@@ -396,6 +407,11 @@ def extract_lang_words(
 
             try:
                 ipa, romanization, audio_url = extract_sounds(doc.get("sounds", []), lang_id)
+                # enricher 注入的 _openlex_reading 作为 romanization 的补充来源。
+                # 主要面向日语：hiragana/katakana 读音从 forms 提取后写入此字段，
+                # 而 extract_sounds 仅处理 sounds 字段，无法获取 forms 中的假名。
+                if romanization is None:
+                    romanization = doc.get("_openlex_reading") or None
                 word_id = gen_id(lang_id, lemma, word_pos)
                 word_hash = doc.get("_openlex_etl_hash", "unknown")
 

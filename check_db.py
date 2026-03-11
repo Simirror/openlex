@@ -6,9 +6,10 @@ OpenLex v3.2 - 数据库验货探针 (Database Probe)
 from sqlalchemy import create_engine, select, func
 from sqlalchemy.orm import Session
 from openlex_core.models_pg import Word, WordSense, Concept, UnresolvedAlignment
+from openlex_core.config import PG_URI
 
-# 连接你的 PostgreSQL 终极防线
-engine = create_engine("postgresql+psycopg2://postgres:openlex_pg_password@localhost:5432/openlex_warehouse")
+# 连接 PostgreSQL 终极防线
+engine = create_engine(PG_URI)
 
 with Session(engine) as session:
     print("==========================================================")

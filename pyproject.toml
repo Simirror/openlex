@@ -27,10 +27,12 @@ dev = [
 [tool.pytest.ini_options]
 # 架构师防线：强制指定测试时的 Python 寻址路径，彻底解决 Monorepo 找不到包的问题
 pythonpath = [
-    "openlex_core/src"
+    "openlex-core/src",
+    "data-forge/src",
 ]
 
 [tool.poe.tasks]
 dagster =  " uv run --package data-forge dagster dev -m data_forge.pipeline.definitions "
 streamlit = "uv run --package audit-dashboard streamlit run audit-dashboard/src/audit_dashboard/app.py"
 reset-pg-db = "uv run reset_db.py"
+export = "uv run python export_sqlite.py"

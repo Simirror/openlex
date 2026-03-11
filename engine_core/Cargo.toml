@@ -1,0 +1,29 @@
+[package]
+name = "openlex-engine"
+version = "0.1.0"
+edition = "2021"
+description = "OpenLex v3.2 - Wasm 出题引擎 (wasm32-wasip1 target)"
+
+# ⚠️ [架构师防线] 编译目标锁定为 WASI，勿引入依赖 OS 线程或 tokio 的库
+# 构建命令: cargo build --target wasm32-wasip1 --release
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# SQLite 直读：rusqlite + bundled 特性将 SQLite 源码静态编译进 Wasm
+# WASI 目标下 bundled + wasm32 需要额外工具链配置（见 README）
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# JSON 序列化（DSL 解析 + API 响应）
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# 随机数（出题随机化）：getrandom 的 wasm 适配
+rand = { version = "0.8", features = ["small_rng"] }
+
+[profile.release]
+# WASI 优化：体积优先
+opt-level = "s"
+lto = true
+codegen-units = 1

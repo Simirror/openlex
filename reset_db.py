@@ -5,9 +5,10 @@ OpenLex v3.2 - 数据库核爆与重建脚本 (Database Nuke & Pave)
 
 from sqlalchemy import create_engine
 from openlex_core.models_pg import Base
+from openlex_core.config import PG_URI
 
 print("🛡️ [OpenLex Prime] 正在连接 PostgreSQL 终极防线...")
-engine = create_engine("postgresql+psycopg2://postgres:openlex_pg_password@localhost:5432/openlex_warehouse")
+engine = create_engine(PG_URI)
 
 print("💥 正在核爆旧数据库 (Drop All)...")
 Base.metadata.drop_all(engine)
