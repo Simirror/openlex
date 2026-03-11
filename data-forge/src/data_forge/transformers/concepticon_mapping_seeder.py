@@ -23,8 +23,11 @@ from langcode_turner import langcode_turner
 
 MAPPINGS_DIR = Path(__file__).resolve().parents[4] / "concepticon-data" / "mappings"
 
-# 每个概念从官方 mapping 中取 Top N 个词形
-# 设 5 以兼容 "the cattle" / "the cattles" (priority=56) 与 "cattle" (priority=27) 同时入库
+# Concepticon TSV 中表示「无词形」的占位符，应跳过不入库
+_NULL_WORD_FORMS: frozenset[str] = frozenset({
+    "na", "nan", "n/a", "none", "-", "–", "—", "?", "??",
+})
+
 TOP_N = 5
 
 # 中文系语言，需要执行简繁体双向展开
@@ -81,7 +84,7 @@ def _parse_mapping_file(tsv_path: Path, lang_id: str) -> list[dict]:
 
             raw_word_form = gloss_field.split("///", 1)[1]
             word_form = _clean_word_form(raw_word_form)
-            if not word_form:
+            if not word_form or word_form.strip().lower() in _NULL_WORD_FORMS:
                 continue
 
             try:
@@ -116,7 +119,7 @@ def _parse_mapping_file(tsv_path: Path, lang_id: str) -> list[dict]:
 
             for wf in word_forms_to_insert:
                 wf = wf.strip()
-                if not wf or wf.lower() in seen_forms:
+                if not wf or wf.lower() in seen_forms or wf.lower() in _NULL_WORD_FORMS:
                     continue
                 seen_forms.add(wf.lower())
 

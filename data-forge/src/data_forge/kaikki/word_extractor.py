@@ -74,7 +74,12 @@ _KAIKKI_FOR_UNIVERSAL: dict[str, frozenset[str] | None] = {
 
 
 def _pos_matches(kaikki_pos: str, universal_pos: str) -> bool:
-    """Kaikki doc.pos 与 Concept.universal_pos 词性一致性校验。"""
+    """Kaikki doc.pos 与 Concept.universal_pos 词性一致性校验。
+
+    'unknown' 表示 Kaikki 中词性未标注（中文/维基词典系常见），视为通配，不做拒绝。
+    """
+    if kaikki_pos.lower() == "unknown":
+        return True  # pos 未知时不过滤，避免误杀大量中文词条
     allowed = _KAIKKI_FOR_UNIVERSAL.get(universal_pos)
     if allowed is None:
         return True
@@ -174,37 +179,46 @@ def load_concept_map(
     lang_id: str,
     suppressed_concepts: set[str] | None = None,
     log=None,
-) -> dict:
+) -> dict[str, list[str]]:
     """
-    加载 word_form.lower() → concept_id 映射。
+    加载 word_form.lower() → [concept_id, ...] 映射（按 priority 降序，多义词保留所有概念）。
 
-    优先从 PG concepticon_raw_mappings 读取（按 priority asc 排序，高优先级覆盖低）；
+    返回类型为 dict[str, list[str]]，支持同一词形对应多个概念（多义词）。
+    列表内 concept_id 按 priority 降序排列（最权威的在前）。
     DB 为空时自动从官方 Concepticon TSV 内联加载（自愈居底）。
-    被屏蔽的概念自动从返回结果中排除。
+    被屏蔽的概念自动排除。
     """
     if suppressed_concepts is None:
         suppressed_concepts = load_suppressed_concepts()
 
+    def _build_multi(entries: list[tuple[str, str]]) -> dict[str, list[str]]:
+        """从 (word_form_lower, concept_id) 列表（已按 priority DESC 排序）构建多义词映射。"""
+        result: dict[str, list[str]] = {}
+        for form_lower, cid in entries:
+            lst = result.setdefault(form_lower, [])
+            if cid not in lst:
+                lst.append(cid)
+        # 防御层：将 "the cattle" 规范化为 "cattle"，确保 Kaikki 裸 lemma 也能匹配
+        extra: dict[str, list[str]] = {}
+        for form, cids in result.items():
+            normalized = _strip_leading_article(form)
+            if normalized and normalized not in result:
+                extra[normalized] = cids
+        result.update(extra)
+        return result
+
     mappings = (
         session.query(ConcepticonRawMapping)
         .filter(ConcepticonRawMapping.lang_id == lang_id)
-        .order_by(ConcepticonRawMapping.priority.asc())
+        .order_by(ConcepticonRawMapping.priority.desc())  # 高优先级排前
         .all()
     )
     if mappings:
-        base: dict[str, str] = {
-            m.word_form.lower(): m.concept_id
+        return _build_multi([
+            (m.word_form.lower(), m.concept_id)
             for m in mappings
             if m.concept_id not in suppressed_concepts
-        }
-        # 防御层：将 "the cattle" 规范化为 "cattle"，确保 Kaikki 裸 lemma 也能匹配
-        extra: dict[str, str] = {}
-        for form, cid in base.items():
-            normalized = _strip_leading_article(form)
-            if normalized and normalized not in base:
-                extra[normalized] = cid
-        base.update(extra)
-        return base
+        ])
 
     tsv_path = _ISO3_TO_MAPPING_FILE.get(lang_id)
     if tsv_path:
@@ -215,19 +229,12 @@ def load_concept_map(
             )
         existing_ids = {row[0] for row in session.query(Concept.id).all()}
         raw_entries = _parse_mapping_file(tsv_path, lang_id)
-        base: dict[str, str] = {
-            e["word_form"].lower(): e["concept_id"]
+        return _build_multi([
+            (e["word_form"].lower(), e["concept_id"])
             for e in raw_entries
             if e["concept_id"] in existing_ids
             and e["concept_id"] not in suppressed_concepts
-        }
-        extra: dict[str, str] = {}
-        for form, cid in base.items():
-            normalized = _strip_leading_article(form)
-            if normalized and normalized not in base:
-                extra[normalized] = cid
-        base.update(extra)
-        return base
+        ])
 
     if log:
         log.warning(f"⚠️ [{lang_id.upper()}] 无官方 Concepticon mapping 且 DB 无数据。")
@@ -365,18 +372,24 @@ def extract_lang_words(
             if not lemma or not word_pos:
                 continue
 
-            matched_concept_id = concept_map.get(lemma.lower())
-            # Pass2 备用路径：目标语 concept_map 无此词则用英文翻译用的嵌入 concept_id
-            if not matched_concept_id:
-                matched_concept_id = doc.get("_openlex_concept_id") or None
-            if not matched_concept_id:
+            # 多义词支持：concept_map 返回 list[str]，一个词形可映射多个概念
+            matched_concept_ids: list[str] = list(concept_map.get(lemma.lower()) or [])
+            # Pass2 备用路径：目标语 concept_map 无此词则用英文翻译嵌入的 concept_id
+            if not matched_concept_ids:
+                fallback = doc.get("_openlex_concept_id") or None
+                if fallback:
+                    matched_concept_ids = [fallback]
+            if not matched_concept_ids:
                 continue
 
-            # 词性一致性校验：仅提取与概念词性匹配的词条
+            # 词性一致性校验：对每个候选概念分别检查，过滤掉不匹配的
             if concept_pos_map is not None:
-                concept_upos = concept_pos_map.get(matched_concept_id, "X")
-                if not _pos_matches(word_pos, concept_upos):
-                    continue
+                matched_concept_ids = [
+                    cid for cid in matched_concept_ids
+                    if _pos_matches(word_pos, concept_pos_map.get(cid, "X"))
+                ]
+            if not matched_concept_ids:
+                continue
 
             if lang_id in _ZHO_LANG_IDS:
                 lemma = to_simplified(lemma) or lemma
@@ -433,55 +446,60 @@ def extract_lang_words(
                     except Exception:
                         pass
 
-                sense_id = gen_id("sense", word_id, matched_concept_id)
-                valid_sense = WordSenseSchema.model_validate({
-                    "id": sense_id, "word_id": word_id,
-                    "concept_id": matched_concept_id, "is_primary": True,
-                })
-                batches["senses"].append(valid_sense.model_dump())
+                # 多义词：每个匹配的 concept_id 各建一条 WordSense
+                # 释义/例句只挂到第一个 sense（主义项），避免重复写入
+                for sense_idx, matched_concept_id in enumerate(matched_concept_ids):
+                    sense_id = gen_id("sense", word_id, matched_concept_id)
+                    valid_sense = WordSenseSchema.model_validate({
+                        "id": sense_id, "word_id": word_id,
+                        "concept_id": matched_concept_id, "is_primary": (sense_idx == 0),
+                    })
+                    batches["senses"].append(valid_sense.model_dump())
 
-                for s in doc.get("senses", []):
-                    for g in s.get("glosses", []):
-                        if not g:
-                            continue
-                        def_id = gen_id("def", sense_id, g[:50])
-                        def_text = to_simplified(g) if lang_id in _ZHO_LANG_IDS else g
-                        valid_def = ConceptDefinitionSchema.model_validate({
-                            "id": def_id, "word_sense_id": sense_id, "lang_id": lang_id,
-                            "definition_text": def_text, "source_reference": word_hash,
-                        })
-                        batches["defs"].append(valid_def.model_dump())
+                    if sense_idx == 0:  # 仅主义项携带释义和例句
+                        for s in doc.get("senses", []):
+                            for g in s.get("glosses", []):
+                                if not g:
+                                    continue
+                                def_id = gen_id("def", sense_id, g[:50])
+                                def_text = to_simplified(g) if lang_id in _ZHO_LANG_IDS else g
+                                valid_def = ConceptDefinitionSchema.model_validate({
+                                    "id": def_id, "word_sense_id": sense_id, "lang_id": lang_id,
+                                    "definition_text": def_text, "source_reference": word_hash,
+                                })
+                                batches["defs"].append(valid_def.model_dump())
 
-                    for ex in s.get("examples", []):
-                        text = ex.get("text")
-                        if not text:
-                            continue
-                        sentence_id = gen_id("sent", lang_id, text[:50])
-                        valid_sent = ExampleSentenceSchema.model_validate({
-                            "id": sentence_id, "lang_id": lang_id, "text": text,
-                            "translation_text": ex.get("english"),
-                            "source_reference": word_hash,
-                        })
-                        batches["sentences"].append(valid_sent.model_dump())
+                            for ex in s.get("examples", []):
+                                text = ex.get("text")
+                                if not text:
+                                    continue
+                                sentence_id = gen_id("sent", lang_id, text[:50])
+                                valid_sent = ExampleSentenceSchema.model_validate({
+                                    "id": sentence_id, "lang_id": lang_id, "text": text,
+                                    "translation_text": ex.get("english"),
+                                    "source_reference": word_hash,
+                                })
+                                batches["sentences"].append(valid_sent.model_dump())
 
-                        # 字符级 span 定位：精确匹配 > 大小写不敏感 > 回落首位
-                        char_pos = text.find(lemma)
-                        if char_pos == -1:
-                            char_pos = text.lower().find(lemma.lower())
-                        span_start = char_pos if char_pos != -1 else 0
-                        span_end = (char_pos + len(lemma)) if char_pos != -1 else len(lemma)
-                        valid_link = SentenceWordLinkSchema.model_validate({
-                            "sentence_id": sentence_id, "word_id": word_id,
-                            "span_start": span_start, "span_end": span_end,
-                        })
-                        batches["links"].append(valid_link.model_dump())
+                                # 字符级 span 定位：精确匹配 > 大小写不敏感 > 回落首位
+                                char_pos = text.find(lemma)
+                                if char_pos == -1:
+                                    char_pos = text.lower().find(lemma.lower())
+                                span_start = char_pos if char_pos != -1 else 0
+                                span_end = (char_pos + len(lemma)) if char_pos != -1 else len(lemma)
+                                valid_link = SentenceWordLinkSchema.model_validate({
+                                    "sentence_id": sentence_id, "word_id": word_id,
+                                    "span_start": span_start, "span_end": span_end,
+                                })
+                                batches["links"].append(valid_link.model_dump())
 
                 inserted_words += 1
 
             except ValidationError:
+                first_cid = matched_concept_ids[0] if matched_concept_ids else "unknown"
                 batches["dlq"].append(
                     UnresolvedAlignmentSchema.model_validate({
-                        "concept_id": matched_concept_id, "lang_id": lang_id,
+                        "concept_id": first_cid, "lang_id": lang_id,
                         "failed_word_form": lemma, "gloss": lemma,
                         "source_reference": doc.get("_openlex_etl_hash", "unknown"),
                     }).model_dump()

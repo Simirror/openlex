@@ -1,0 +1,258 @@
+# 日语五十音表 (日本語 五十音)
+# 策略: 平假名为 char，片假名为 uppercase（复用字段语义）
+# phonetic: IPA 宽式标注（标准日语东京方言）
+# is_vowel: 纯母音行 (ア行/あ行) = true，其余 = false
+#
+# 顺序: 按五十音图行列顺序排列（あ か さ た な は ま や ら わ + ん）
+letters:
+  # ── あ行 (A-row) ──────────────────────────────────────
+  - char: "あ"
+    uppercase: "ア"
+    is_vowel: true
+    phonetic: "/a/"
+    romaji: "a"
+  - char: "い"
+    uppercase: "イ"
+    is_vowel: true
+    phonetic: "/i/"
+    romaji: "i"
+  - char: "う"
+    uppercase: "ウ"
+    is_vowel: true
+    phonetic: "/ɯ/"
+    romaji: "u"
+  - char: "え"
+    uppercase: "エ"
+    is_vowel: true
+    phonetic: "/e/"
+    romaji: "e"
+  - char: "お"
+    uppercase: "オ"
+    is_vowel: true
+    phonetic: "/o/"
+    romaji: "o"
+
+  # ── か行 (KA-row) ─────────────────────────────────────
+  - char: "か"
+    uppercase: "カ"
+    is_vowel: false
+    phonetic: "/ka/"
+    romaji: "ka"
+  - char: "き"
+    uppercase: "キ"
+    is_vowel: false
+    phonetic: "/ki/"
+    romaji: "ki"
+  - char: "く"
+    uppercase: "ク"
+    is_vowel: false
+    phonetic: "/kɯ/"
+    romaji: "ku"
+  - char: "け"
+    uppercase: "ケ"
+    is_vowel: false
+    phonetic: "/ke/"
+    romaji: "ke"
+  - char: "こ"
+    uppercase: "コ"
+    is_vowel: false
+    phonetic: "/ko/"
+    romaji: "ko"
+
+  # ── さ行 (SA-row) ─────────────────────────────────────
+  - char: "さ"
+    uppercase: "サ"
+    is_vowel: false
+    phonetic: "/sa/"
+    romaji: "sa"
+  - char: "し"
+    uppercase: "シ"
+    is_vowel: false
+    phonetic: "/ɕi/"
+    romaji: "shi"
+  - char: "す"
+    uppercase: "ス"
+    is_vowel: false
+    phonetic: "/sɯ/"
+    romaji: "su"
+  - char: "せ"
+    uppercase: "セ"
+    is_vowel: false
+    phonetic: "/se/"
+    romaji: "se"
+  - char: "そ"
+    uppercase: "ソ"
+    is_vowel: false
+    phonetic: "/so/"
+    romaji: "so"
+
+  # ── た行 (TA-row) ─────────────────────────────────────
+  - char: "た"
+    uppercase: "タ"
+    is_vowel: false
+    phonetic: "/ta/"
+    romaji: "ta"
+  - char: "ち"
+    uppercase: "チ"
+    is_vowel: false
+    phonetic: "/tɕi/"
+    romaji: "chi"
+  - char: "つ"
+    uppercase: "ツ"
+    is_vowel: false
+    phonetic: "/tsɯ/"
+    romaji: "tsu"
+  - char: "て"
+    uppercase: "テ"
+    is_vowel: false
+    phonetic: "/te/"
+    romaji: "te"
+  - char: "と"
+    uppercase: "ト"
+    is_vowel: false
+    phonetic: "/to/"
+    romaji: "to"
+
+  # ── な行 (NA-row) ─────────────────────────────────────
+  - char: "な"
+    uppercase: "ナ"
+    is_vowel: false
+    phonetic: "/na/"
+    romaji: "na"
+  - char: "に"
+    uppercase: "ニ"
+    is_vowel: false
+    phonetic: "/ni/"
+    romaji: "ni"
+  - char: "ぬ"
+    uppercase: "ヌ"
+    is_vowel: false
+    phonetic: "/nɯ/"
+    romaji: "nu"
+  - char: "ね"
+    uppercase: "ネ"
+    is_vowel: false
+    phonetic: "/ne/"
+    romaji: "ne"
+  - char: "の"
+    uppercase: "ノ"
+    is_vowel: false
+    phonetic: "/no/"
+    romaji: "no"
+
+  # ── は行 (HA-row) ─────────────────────────────────────
+  - char: "は"
+    uppercase: "ハ"
+    is_vowel: false
+    phonetic: "/ha/"
+    romaji: "ha"
+  - char: "ひ"
+    uppercase: "ヒ"
+    is_vowel: false
+    phonetic: "/çi/"
+    romaji: "hi"
+  - char: "ふ"
+    uppercase: "フ"
+    is_vowel: false
+    phonetic: "/ɸɯ/"
+    romaji: "fu"
+  - char: "へ"
+    uppercase: "ヘ"
+    is_vowel: false
+    phonetic: "/he/"
+    romaji: "he"
+  - char: "ほ"
+    uppercase: "ホ"
+    is_vowel: false
+    phonetic: "/ho/"
+    romaji: "ho"
+
+  # ── ま行 (MA-row) ─────────────────────────────────────
+  - char: "ま"
+    uppercase: "マ"
+    is_vowel: false
+    phonetic: "/ma/"
+    romaji: "ma"
+  - char: "み"
+    uppercase: "ミ"
+    is_vowel: false
+    phonetic: "/mi/"
+    romaji: "mi"
+  - char: "む"
+    uppercase: "ム"
+    is_vowel: false
+    phonetic: "/mɯ/"
+    romaji: "mu"
+  - char: "め"
+    uppercase: "メ"
+    is_vowel: false
+    phonetic: "/me/"
+    romaji: "me"
+  - char: "も"
+    uppercase: "モ"
+    is_vowel: false
+    phonetic: "/mo/"
+    romaji: "mo"
+
+  # ── や行 (YA-row) ─────────────────────────────────────
+  - char: "や"
+    uppercase: "ヤ"
+    is_vowel: false
+    phonetic: "/ja/"
+    romaji: "ya"
+  - char: "ゆ"
+    uppercase: "ユ"
+    is_vowel: false
+    phonetic: "/jɯ/"
+    romaji: "yu"
+  - char: "よ"
+    uppercase: "ヨ"
+    is_vowel: false
+    phonetic: "/jo/"
+    romaji: "yo"
+
+  # ── ら行 (RA-row) ─────────────────────────────────────
+  - char: "ら"
+    uppercase: "ラ"
+    is_vowel: false
+    phonetic: "/ɾa/"
+    romaji: "ra"
+  - char: "り"
+    uppercase: "リ"
+    is_vowel: false
+    phonetic: "/ɾi/"
+    romaji: "ri"
+  - char: "る"
+    uppercase: "ル"
+    is_vowel: false
+    phonetic: "/ɾɯ/"
+    romaji: "ru"
+  - char: "れ"
+    uppercase: "レ"
+    is_vowel: false
+    phonetic: "/ɾe/"
+    romaji: "re"
+  - char: "ろ"
+    uppercase: "ロ"
+    is_vowel: false
+    phonetic: "/ɾo/"
+    romaji: "ro"
+
+  # ── わ行 (WA-row) ─────────────────────────────────────
+  - char: "わ"
+    uppercase: "ワ"
+    is_vowel: false
+    phonetic: "/wa/"
+    romaji: "wa"
+  - char: "を"
+    uppercase: "ヲ"
+    is_vowel: false
+    phonetic: "/o/"
+    romaji: "wo"
+
+  # ── ん (N) ────────────────────────────────────────────
+  - char: "ん"
+    uppercase: "ン"
+    is_vowel: false
+    phonetic: "/n/"
+    romaji: "n"

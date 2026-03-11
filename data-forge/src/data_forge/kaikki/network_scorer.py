@@ -95,14 +95,16 @@ def expand_coverage_from_kaikki(
         cursor = col.find(trans_filter, {"word": 1, "translations": 1}, batch_size=2000)
         try:
             for doc in cursor:
-                concept_id = concept_map.get(doc.get("word", "").lower())
-                if not concept_id:
+                # concept_map 现返回 list[str]，一词可对应多个概念
+                concept_ids = concept_map.get(doc.get("word", "").lower()) or []
+                if not concept_ids:
                     continue
                 for trans in doc.get("translations", []):
                     raw_code = trans.get("code") or trans.get("lang")
                     active_id = _iso3_from_code(raw_code, active_lang_ids)
                     if active_id:
-                        coverage[concept_id].add(active_id)
+                        for concept_id in concept_ids:
+                            coverage[concept_id].add(active_id)
         finally:
             cursor.close()
 
@@ -207,15 +209,18 @@ def backfill_missing_langs(
                 )
                 try:
                     for doc in cursor:
-                        concept_id = src_concept_map.get(doc.get("word", "").lower())
-                        if not concept_id or concept_id not in missing_concepts:
+                        # concept_map 返回 list[str]，取全部匹配概念
+                        concept_ids_here = src_concept_map.get(doc.get("word", "").lower()) or []
+                        matched_missing = [cid for cid in concept_ids_here if cid in missing_concepts]
+                        if not matched_missing:
                             continue
                         for trans in doc.get("translations", []):
                             raw_code = trans.get("code") or trans.get("lang")
                             if _iso3_from_code(raw_code, active_lang_ids) == target_lang:
                                 wf = trans.get("word", "").strip()
                                 if wf:
-                                    candidates[concept_id].add(wf)
+                                    for concept_id in matched_missing:
+                                        candidates[concept_id].add(wf)
                 finally:
                     cursor.close()
 

@@ -12,7 +12,7 @@ from dagster import asset, AssetExecutionContext, MaterializeResult, MetadataVal
 from data_forge.pipeline.config_loader import load_active_sprint_languages
 from data_forge.resources.mongo_resource import MongoResource
 from data_forge.resources.pg_resource import PostgresResource
-from data_forge.kaikki.word_extractor import load_concept_map
+from data_forge.kaikki.word_extractor import load_concept_map, load_concept_pos_map
 from data_forge.kaikki.refiner import build_pass1, build_pass2_from_eng
 
 
@@ -34,10 +34,11 @@ def kaikki_refine_layer(
 
     active_lang_ids: set[str] = {lc["lang_id"] for lc in active_langs}
 
-    # Pass 1: 
+    # Pass 1 (+1b):
     pass1_stats: dict[str, int] = {}
     eng_concept_map: dict = {}  # 保留英文 concept_map 供 Pass 2 使用
     with Session(engine) as session:
+        concept_pos_map = load_concept_pos_map(session)  # concept_id → universal_pos
         for lang_conf in active_langs:
             lang_id = lang_conf["lang_id"]
             concept_map = load_concept_map(session, lang_id, log=context.log)
@@ -45,8 +46,8 @@ def kaikki_refine_layer(
                 eng_concept_map = concept_map  # 英文映射留存，供 Pass 2 嵌入 concept_id
             if not concept_map:
                 context.log.warning(
-                    f"[{lang_id.upper()}] concept_map  Pass 1，"
-                    f" seed_concepticon_mappings_to_pg"
+                    f"[{lang_id.upper()}] concept_map 为空，跳过 Pass 1，"
+                    f"请先执行 seed_concepticon_mappings_to_pg"
                 )
                 pass1_stats[lang_id] = 0
                 continue
@@ -54,9 +55,13 @@ def kaikki_refine_layer(
             raw_col = db[f"kaikki_raw_{lang_id}"]
             refine_col = db[f"kaikki_refine_{lang_id}"]
 
-            n = build_pass1(raw_col, refine_col, concept_map, lang_conf, log=context.log)
+            n = build_pass1(
+                raw_col, refine_col, concept_map, lang_conf,
+                concept_pos_map=concept_pos_map,
+                log=context.log,
+            )
             pass1_stats[lang_id] = n
-            context.log.info(f"[{lang_id.upper()}] Pass 1 : {n:,} ")
+            context.log.info(f"[{lang_id.upper()}] Pass 1+1b 完成: {n:,} 条")
 
     context.log.info(
         f"Pass 1  ({sum(pass1_stats.values()):,} )，Pass 2..."
@@ -70,10 +75,12 @@ def kaikki_refine_layer(
         eng_refine_col = db["kaikki_refine_eng"]
         raw_cols = {lc["lang_id"]: db[f"kaikki_raw_{lc['lang_id']}"] for lc in active_langs}
         refine_cols = {lc["lang_id"]: db[f"kaikki_refine_{lc['lang_id']}"] for lc in active_langs}
+        lang_code_map = {lc["lang_id"]: lc.get("kaikki_lang_codes", []) for lc in active_langs}
 
         pass2_stats = build_pass2_from_eng(
             eng_refine_col, raw_cols, refine_cols, active_lang_ids,
             eng_concept_map=eng_concept_map,
+            lang_code_map=lang_code_map,
             log=context.log,
         )
         total_pass2 = sum(pass2_stats.values())

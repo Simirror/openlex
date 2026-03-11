@@ -1,0 +1,306 @@
+# 汉语拼音系统 (普通话 / Mandarin Pinyin)
+# 策略: 以声母(initials)和核心韵母(finals)作为"字母单元"
+# char:     拼音字符串（小写）
+# uppercase: 大写形式（仅 ASCII）
+# is_vowel: 韵母(final/vowel) = true，声母(initial/consonant) = false
+# phonetic: 对应的 IPA 宽式标注（普通话标准音）
+#
+# 分类: type = "initial" (声母) | "final" (韵母)
+letters:
+  # ── 声母 (Initials / Consonants) ──────────────────────
+  - char: "b"
+    uppercase: "B"
+    is_vowel: false
+    phonetic: "/p/"
+    type: "initial"
+  - char: "p"
+    uppercase: "P"
+    is_vowel: false
+    phonetic: "/pʰ/"
+    type: "initial"
+  - char: "m"
+    uppercase: "M"
+    is_vowel: false
+    phonetic: "/m/"
+    type: "initial"
+  - char: "f"
+    uppercase: "F"
+    is_vowel: false
+    phonetic: "/f/"
+    type: "initial"
+  - char: "d"
+    uppercase: "D"
+    is_vowel: false
+    phonetic: "/t/"
+    type: "initial"
+  - char: "t"
+    uppercase: "T"
+    is_vowel: false
+    phonetic: "/tʰ/"
+    type: "initial"
+  - char: "n"
+    uppercase: "N"
+    is_vowel: false
+    phonetic: "/n/"
+    type: "initial"
+  - char: "l"
+    uppercase: "L"
+    is_vowel: false
+    phonetic: "/l/"
+    type: "initial"
+  - char: "g"
+    uppercase: "G"
+    is_vowel: false
+    phonetic: "/k/"
+    type: "initial"
+  - char: "k"
+    uppercase: "K"
+    is_vowel: false
+    phonetic: "/kʰ/"
+    type: "initial"
+  - char: "h"
+    uppercase: "H"
+    is_vowel: false
+    phonetic: "/x/"
+    type: "initial"
+  - char: "j"
+    uppercase: "J"
+    is_vowel: false
+    phonetic: "/tɕ/"
+    type: "initial"
+  - char: "q"
+    uppercase: "Q"
+    is_vowel: false
+    phonetic: "/tɕʰ/"
+    type: "initial"
+  - char: "x"
+    uppercase: "X"
+    is_vowel: false
+    phonetic: "/ɕ/"
+    type: "initial"
+  - char: "zh"
+    uppercase: "ZH"
+    is_vowel: false
+    phonetic: "/tʂ/"
+    type: "initial"
+  - char: "ch"
+    uppercase: "CH"
+    is_vowel: false
+    phonetic: "/tʂʰ/"
+    type: "initial"
+  - char: "sh"
+    uppercase: "SH"
+    is_vowel: false
+    phonetic: "/ʂ/"
+    type: "initial"
+  - char: "r"
+    uppercase: "R"
+    is_vowel: false
+    phonetic: "/ʐ/"
+    type: "initial"
+  - char: "z"
+    uppercase: "Z"
+    is_vowel: false
+    phonetic: "/ts/"
+    type: "initial"
+  - char: "c"
+    uppercase: "C"
+    is_vowel: false
+    phonetic: "/tsʰ/"
+    type: "initial"
+  - char: "s"
+    uppercase: "S"
+    is_vowel: false
+    phonetic: "/s/"
+    type: "initial"
+  - char: "y"
+    uppercase: "Y"
+    is_vowel: false
+    phonetic: "/j/"
+    type: "initial"
+  - char: "w"
+    uppercase: "W"
+    is_vowel: false
+    phonetic: "/w/"
+    type: "initial"
+
+  # ── 单韵母 (Simple Finals / Vowels) ───────────────────
+  - char: "a"
+    uppercase: "A"
+    is_vowel: true
+    phonetic: "/a/"
+    type: "final"
+  - char: "o"
+    uppercase: "O"
+    is_vowel: true
+    phonetic: "/o/"
+    type: "final"
+  - char: "e"
+    uppercase: "E"
+    is_vowel: true
+    phonetic: "/ɤ/"
+    type: "final"
+  - char: "i"
+    uppercase: "I"
+    is_vowel: true
+    phonetic: "/i/"
+    type: "final"
+  - char: "u"
+    uppercase: "U"
+    is_vowel: true
+    phonetic: "/u/"
+    type: "final"
+  - char: "ü"
+    uppercase: "Ü"
+    is_vowel: true
+    phonetic: "/y/"
+    type: "final"
+  - char: "er"
+    uppercase: "ER"
+    is_vowel: true
+    phonetic: "/ɚ/"
+    type: "final"
+
+  # ── 复韵母 (Compound Finals) ──────────────────────────
+  - char: "ai"
+    uppercase: "AI"
+    is_vowel: true
+    phonetic: "/ai̯/"
+    type: "final"
+  - char: "ei"
+    uppercase: "EI"
+    is_vowel: true
+    phonetic: "/ei̯/"
+    type: "final"
+  - char: "ao"
+    uppercase: "AO"
+    is_vowel: true
+    phonetic: "/au̯/"
+    type: "final"
+  - char: "ou"
+    uppercase: "OU"
+    is_vowel: true
+    phonetic: "/ou̯/"
+    type: "final"
+  - char: "ia"
+    uppercase: "IA"
+    is_vowel: true
+    phonetic: "/ia/"
+    type: "final"
+  - char: "ie"
+    uppercase: "IE"
+    is_vowel: true
+    phonetic: "/iɛ/"
+    type: "final"
+  - char: "ua"
+    uppercase: "UA"
+    is_vowel: true
+    phonetic: "/ua/"
+    type: "final"
+  - char: "uo"
+    uppercase: "UO"
+    is_vowel: true
+    phonetic: "/uo/"
+    type: "final"
+  - char: "üe"
+    uppercase: "ÜE"
+    is_vowel: true
+    phonetic: "/yɛ/"
+    type: "final"
+  - char: "iao"
+    uppercase: "IAO"
+    is_vowel: true
+    phonetic: "/iau̯/"
+    type: "final"
+  - char: "iou"
+    uppercase: "IOU"
+    is_vowel: true
+    phonetic: "/iou̯/"
+    type: "final"
+  - char: "uai"
+    uppercase: "UAI"
+    is_vowel: true
+    phonetic: "/uai̯/"
+    type: "final"
+  - char: "uei"
+    uppercase: "UEI"
+    is_vowel: true
+    phonetic: "/uei̯/"
+    type: "final"
+
+  # ── 鼻韵母 (Nasal Finals) ────────────────────────────
+  - char: "an"
+    uppercase: "AN"
+    is_vowel: true
+    phonetic: "/an/"
+    type: "final"
+  - char: "en"
+    uppercase: "EN"
+    is_vowel: true
+    phonetic: "/ən/"
+    type: "final"
+  - char: "in"
+    uppercase: "IN"
+    is_vowel: true
+    phonetic: "/in/"
+    type: "final"
+  - char: "un"
+    uppercase: "UN"
+    is_vowel: true
+    phonetic: "/uən/"
+    type: "final"
+  - char: "ün"
+    uppercase: "ÜN"
+    is_vowel: true
+    phonetic: "/yn/"
+    type: "final"
+  - char: "ian"
+    uppercase: "IAN"
+    is_vowel: true
+    phonetic: "/iɛn/"
+    type: "final"
+  - char: "uan"
+    uppercase: "UAN"
+    is_vowel: true
+    phonetic: "/uan/"
+    type: "final"
+  - char: "üan"
+    uppercase: "ÜAN"
+    is_vowel: true
+    phonetic: "/yɛn/"
+    type: "final"
+  - char: "ang"
+    uppercase: "ANG"
+    is_vowel: true
+    phonetic: "/aŋ/"
+    type: "final"
+  - char: "eng"
+    uppercase: "ENG"
+    is_vowel: true
+    phonetic: "/əŋ/"
+    type: "final"
+  - char: "ing"
+    uppercase: "ING"
+    is_vowel: true
+    phonetic: "/iŋ/"
+    type: "final"
+  - char: "ong"
+    uppercase: "ONG"
+    is_vowel: true
+    phonetic: "/ʊŋ/"
+    type: "final"
+  - char: "iang"
+    uppercase: "IANG"
+    is_vowel: true
+    phonetic: "/iaŋ/"
+    type: "final"
+  - char: "uang"
+    uppercase: "UANG"
+    is_vowel: true
+    phonetic: "/uaŋ/"
+    type: "final"
+  - char: "iong"
+    uppercase: "IONG"
+    is_vowel: true
+    phonetic: "/yʊŋ/"
+    type: "final"

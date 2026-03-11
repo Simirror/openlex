@@ -1,0 +1,108 @@
+# 法语字母表 (Alphabet Français)
+# phonetic: 字母名称的 IPA（标准法语）
+# 法语官方字母表含 26 个拉丁字母（带变音符的为同一字母的变体，非额外字母）
+letters:
+  - char: "a"
+    uppercase: "A"
+    is_vowel: true
+    phonetic: "/a/"
+  - char: "b"
+    uppercase: "B"
+    is_vowel: false
+    phonetic: "/be/"
+  - char: "c"
+    uppercase: "C"
+    is_vowel: false
+    phonetic: "/se/"
+  - char: "d"
+    uppercase: "D"
+    is_vowel: false
+    phonetic: "/de/"
+  - char: "e"
+    uppercase: "E"
+    is_vowel: true
+    phonetic: "/ø/"
+  - char: "f"
+    uppercase: "F"
+    is_vowel: false
+    phonetic: "/ɛf/"
+  - char: "g"
+    uppercase: "G"
+    is_vowel: false
+    phonetic: "/ʒe/"
+  - char: "h"
+    uppercase: "H"
+    is_vowel: false
+    phonetic: "/aʃ/"
+  - char: "i"
+    uppercase: "I"
+    is_vowel: true
+    phonetic: "/i/"
+  - char: "j"
+    uppercase: "J"
+    is_vowel: false
+    phonetic: "/ʒi/"
+  - char: "k"
+    uppercase: "K"
+    is_vowel: false
+    phonetic: "/ka/"
+  - char: "l"
+    uppercase: "L"
+    is_vowel: false
+    phonetic: "/ɛl/"
+  - char: "m"
+    uppercase: "M"
+    is_vowel: false
+    phonetic: "/ɛm/"
+  - char: "n"
+    uppercase: "N"
+    is_vowel: false
+    phonetic: "/ɛn/"
+  - char: "o"
+    uppercase: "O"
+    is_vowel: true
+    phonetic: "/o/"
+  - char: "p"
+    uppercase: "P"
+    is_vowel: false
+    phonetic: "/pe/"
+  - char: "q"
+    uppercase: "Q"
+    is_vowel: false
+    phonetic: "/ky/"
+  - char: "r"
+    uppercase: "R"
+    is_vowel: false
+    phonetic: "/ɛʁ/"
+  - char: "s"
+    uppercase: "S"
+    is_vowel: false
+    phonetic: "/ɛs/"
+  - char: "t"
+    uppercase: "T"
+    is_vowel: false
+    phonetic: "/te/"
+  - char: "u"
+    uppercase: "U"
+    is_vowel: true
+    phonetic: "/y/"
+  - char: "v"
+    uppercase: "V"
+    is_vowel: false
+    phonetic: "/ve/"
+  - char: "w"
+    uppercase: "W"
+    is_vowel: false
+    phonetic: "/dubləve/"
+  - char: "x"
+    uppercase: "X"
+    is_vowel: false
+    phonetic: "/iks/"
+  - char: "y"
+    uppercase: "Y"
+    is_vowel: true
+    phonetic: "/iɡʁɛk/"
+  - char: "z"
+    uppercase: "Z"
+    is_vowel: false
+    phonetic: "/zɛd/"

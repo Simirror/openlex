@@ -1,0 +1,136 @@
+# 俄语字母表 (Русский Алфавит)
+# phonetic: 字母名称的 IPA（现代俄语）
+# 俄语西里尔字母表含 33 个字母
+letters:
+  - char: "а"
+    uppercase: "А"
+    is_vowel: true
+    phonetic: "/a/"
+  - char: "б"
+    uppercase: "Б"
+    is_vowel: false
+    phonetic: "/be/"
+  - char: "в"
+    uppercase: "В"
+    is_vowel: false
+    phonetic: "/ve/"
+  - char: "г"
+    uppercase: "Г"
+    is_vowel: false
+    phonetic: "/ɡe/"
+  - char: "д"
+    uppercase: "Д"
+    is_vowel: false
+    phonetic: "/de/"
+  - char: "е"
+    uppercase: "Е"
+    is_vowel: true
+    phonetic: "/je/"
+  - char: "ё"
+    uppercase: "Ё"
+    is_vowel: true
+    phonetic: "/jo/"
+  - char: "ж"
+    uppercase: "Ж"
+    is_vowel: false
+    phonetic: "/ʐe/"
+  - char: "з"
+    uppercase: "З"
+    is_vowel: false
+    phonetic: "/ze/"
+  - char: "и"
+    uppercase: "И"
+    is_vowel: true
+    phonetic: "/i/"
+  - char: "й"
+    uppercase: "Й"
+    is_vowel: false
+    phonetic: "/i ˈkratkəjə/"
+  - char: "к"
+    uppercase: "К"
+    is_vowel: false
+    phonetic: "/ka/"
+  - char: "л"
+    uppercase: "Л"
+    is_vowel: false
+    phonetic: "/el/"
+  - char: "м"
+    uppercase: "М"
+    is_vowel: false
+    phonetic: "/em/"
+  - char: "н"
+    uppercase: "Н"
+    is_vowel: false
+    phonetic: "/en/"
+  - char: "о"
+    uppercase: "О"
+    is_vowel: true
+    phonetic: "/o/"
+  - char: "п"
+    uppercase: "П"
+    is_vowel: false
+    phonetic: "/pe/"
+  - char: "р"
+    uppercase: "Р"
+    is_vowel: false
+    phonetic: "/er/"
+  - char: "с"
+    uppercase: "С"
+    is_vowel: false
+    phonetic: "/es/"
+  - char: "т"
+    uppercase: "Т"
+    is_vowel: false
+    phonetic: "/te/"
+  - char: "у"
+    uppercase: "У"
+    is_vowel: true
+    phonetic: "/u/"
+  - char: "ф"
+    uppercase: "Ф"
+    is_vowel: false
+    phonetic: "/ef/"
+  - char: "х"
+    uppercase: "Х"
+    is_vowel: false
+    phonetic: "/xa/"
+  - char: "ц"
+    uppercase: "Ц"
+    is_vowel: false
+    phonetic: "/tse/"
+  - char: "ч"
+    uppercase: "Ч"
+    is_vowel: false
+    phonetic: "/tɕe/"
+  - char: "ш"
+    uppercase: "Ш"
+    is_vowel: false
+    phonetic: "/ʂa/"
+  - char: "щ"
+    uppercase: "Щ"
+    is_vowel: false
+    phonetic: "/ɕːe/"
+  - char: "ъ"
+    uppercase: "Ъ"
+    is_vowel: false
+    phonetic: "/tvʲordɨj znak/"
+  - char: "ы"
+    uppercase: "Ы"
+    is_vowel: true
+    phonetic: "/ɨ/"
+  - char: "ь"
+    uppercase: "Ь"
+    is_vowel: false
+    phonetic: "/mʲaxkɪj znak/"
+  - char: "э"
+    uppercase: "Э"
+    is_vowel: true
+    phonetic: "/e/"
+  - char: "ю"
+    uppercase: "Ю"
+    is_vowel: true
+    phonetic: "/ju/"
+  - char: "я"
+    uppercase: "Я"
+    is_vowel: true
+    phonetic: "/ja/"

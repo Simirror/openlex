@@ -1,9 +1,11 @@
 """
-OpenLex 构建级补丁管理 — 屏蔽列表 R/W
+OpenLex 构建级补丁管理 — 屏蔽列表 R/W + 字母表元数据加载
 
-两个 git 追踪的补丁文件：
+git 追踪的补丁文件：
     {workspace}/patches/suppressed_concepts.yaml
     {workspace}/patches/suppressed_words.yaml
+    {workspace}/patches/lang_equivalents.yaml
+    {workspace}/patches/alphabets/{lang_id}.yaml
 
 文件变更在下次 ETL 构建时自动生效：
   - 概念屏蔽 → 从 concept_map 中排除，对应 word_senses 从 PG 删除
@@ -17,6 +19,8 @@ OpenLex 构建级补丁管理 — 屏蔽列表 R/W
     restore_concept(concept_id)
     restore_word(lang_id, lemma)
     patches_hash()                      -> str   # 联合 MD5，供 Dagster 检测变更
+    load_lang_equivalents()             -> dict[str, list[dict]]  # lang_id -> [{from_char, to_char}]
+    load_alphabet_stub(lang_id)         -> list[dict]             # 字母表 fallback 数据
 """
 import hashlib
 import os
@@ -33,6 +37,8 @@ PATCHES_DIR = Path(os.environ.get("OPENLEX_PATCHES_DIR", _DEFAULT_PATCHES_DIR))
 
 _CONCEPTS_FILE = PATCHES_DIR / "suppressed_concepts.yaml"
 _WORDS_FILE    = PATCHES_DIR / "suppressed_words.yaml"
+_EQUIVALENTS_FILE = PATCHES_DIR / "lang_equivalents.yaml"
+_ALPHABETS_DIR    = PATCHES_DIR / "alphabets"
 
 
 # ── 内部 I/O ──────────────────────────────────────────────────────────────────
@@ -130,3 +136,32 @@ def patches_hash() -> str:
         if p.exists():
             h.update(p.read_bytes())
     return h.hexdigest()
+
+
+# ── 字母表与等价输入 API ──────────────────────────────────────────────────────
+
+def load_lang_equivalents() -> dict[str, list[dict]]:
+    """
+    加载所有语言的输入等价映射。
+    返回 {lang_id: [{from_char: str, to_char: str}, ...]} 字典。
+    """
+    if not _EQUIVALENTS_FILE.exists():
+        return {}
+    with open(_EQUIVALENTS_FILE, encoding="utf-8") as f:
+        data = yaml.safe_load(f) or {}
+    return {lang_id: entries for lang_id, entries in data.items() if isinstance(entries, list)}
+
+
+def load_alphabet_stub(lang_id: str) -> list[dict]:
+    """
+    加载指定语言的字母表 fallback YAML 数据。
+    每条记录保证含有 char, uppercase, is_vowel, phonetic 字段（其中部分可为 None）。
+    若文件不存在则返回空列表。
+    """
+    path = _ALPHABETS_DIR / f"{lang_id}.yaml"
+    if not path.exists():
+        return []
+    with open(path, encoding="utf-8") as f:
+        data = yaml.safe_load(f) or {}
+    return data.get("letters", [])
+

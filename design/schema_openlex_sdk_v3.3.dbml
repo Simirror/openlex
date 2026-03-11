@@ -22,7 +22,8 @@ Table language_alphabets {
   char varchar [not null]
   uppercase varchar
   is_vowel boolean [default: false]
-  phonetic varchar
+  phonetic varchar [note: "IPA 宽式音标，如 /eɪ/"]
+  audio_url varchar [note: "发音音频 URL；Kaikki 优先，无则 TTS 回退"]
   indexes {
     (lang_id, char) [unique]
   }

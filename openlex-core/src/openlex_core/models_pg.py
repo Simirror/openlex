@@ -50,7 +50,8 @@ class LanguageAlphabet(Base):
     char: Mapped[str] = mapped_column(String, nullable=False)
     uppercase: Mapped[Optional[str]] = mapped_column(String)
     is_vowel: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
-    phonetic: Mapped[Optional[str]] = mapped_column(String)
+    phonetic: Mapped[Optional[str]] = mapped_column(String, comment="IPA 宽式音标，如 /eɪ/")
+    audio_url: Mapped[Optional[str]] = mapped_column(String, comment="发音音频 URL；Kaikki 优先，无则 TTS 回退")
     
     __table_args__ = (Index('idx_lang_char', 'lang_id', 'char', unique=True),)
 
