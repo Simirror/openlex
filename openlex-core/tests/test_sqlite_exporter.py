@@ -27,6 +27,10 @@ from data_forge.exporters.core import (
     _row_to_tuple,
     _batch_insert,
     _write_meta,
+    _build_override_index,
+    _export_words,
+    _export_example_sentences,
+    _export_sentence_word_links,
     _SCHEMA_STATEMENTS,
     _FTS5_DDL,
 )
@@ -257,3 +261,316 @@ class TestWriteMeta:
             "SELECT value FROM _meta WHERE key='version_id'"
         ).fetchone()[0]
         assert version == "v2"
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Direction B: 漏斗过滤 + manual_overrides 端到端测试
+# 通过 mock PG Session + 真实 SQLite 内存库，验证导出逻辑的关键路径。
+# ══════════════════════════════════════════════════════════════════════════════
+
+# ── 共享辅助 ───────────────────────────────────────────────────────────────────
+
+def _make_pg_session(rows: list[dict]) -> MagicMock:
+    """构建一个 mock PG Session，其 execute().mappings().all() 返回预设行列表。"""
+    mock_session = MagicMock()
+    mock_result = MagicMock()
+    mock_result.mappings.return_value.all.return_value = rows
+    mock_session.execute.return_value = mock_result
+    return mock_session
+
+
+def _setup_export_conn() -> sqlite3.Connection:
+    """
+    创建含完整导出 Schema 的 SQLite 内存连接。
+    禁用外键约束（FK OFF），允许在无父表数据的情况下单独测试子表写入。
+    """
+    conn = sqlite3.connect(":memory:")
+    conn.execute("PRAGMA foreign_keys = OFF")
+    for stmt in _SCHEMA_STATEMENTS:
+        conn.execute(stmt)
+    # 预插入一条 language 行，供 words 外键引用（FK ON 时需要）
+    conn.execute(
+        "INSERT OR IGNORE INTO languages(id, native_name, direction, word_boundaries) "
+        "VALUES ('eng', 'English', 'ltr', 'space')"
+    )
+    conn.commit()
+    return conn
+
+
+# Word 列定义（与 _export_words 内部一致）
+_WORD_COLS = [
+    "id", "lang_id", "lemma", "pos", "frequency_rank", "frequency_score",
+    "ipa", "romanization", "audio_url", "cefr_level",
+    "source_name", "source_reference", "audit_rationale", "traits",
+    "created_at", "updated_at",
+]
+
+# ExampleSentence 列定义（与 _export_example_sentences 内部一致）
+_SENT_COLS = [
+    "id", "lang_id", "text", "translation_text", "audio_url",
+    "difficulty_level", "source_name", "source_reference",
+    "audit_rationale", "created_at", "updated_at",
+]
+
+# SentenceWordLink 列定义（与 _export_sentence_word_links 内部一致）
+_LINK_COLS = ["sentence_id", "word_id", "group_id", "span_start", "span_end"]
+
+
+def _make_word_row(**kwargs) -> dict:
+    """构建含 None 默认值的 word 行字典，可覆写指定字段。"""
+    return {col: None for col in _WORD_COLS} | kwargs
+
+
+def _make_sent_row(**kwargs) -> dict:
+    """构建含 None 默认值的 sentence 行字典，可覆写指定字段。"""
+    return {col: None for col in _SENT_COLS} | kwargs
+
+
+# ── TestBuildOverrideIndex ────────────────────────────────────────────────────
+
+class TestBuildOverrideIndex:
+    """验证 _build_override_index 的索引结构构建与边界情况。"""
+
+    def test_basic_structure(self):
+        """多张表的多条补丁应正确映射到 {table: {id: patch_dict}}。"""
+        rows = [
+            {"target_table": "words",            "target_id": 1,  "patched_data": '{"ipa": "/dɔːg/"}'},
+            {"target_table": "words",            "target_id": 2,  "patched_data": '{"ipa": "/kæt/"}'},
+            {"target_table": "example_sentences", "target_id": 10, "patched_data": '{"text": "corrected"}'},
+        ]
+        index = _build_override_index(_make_pg_session(rows))
+        assert index["words"][1] == {"ipa": "/dɔːg/"}
+        assert index["words"][2] == {"ipa": "/kæt/"}
+        assert index["example_sentences"][10] == {"text": "corrected"}
+
+    def test_empty_overrides_returns_empty_dict(self):
+        index = _build_override_index(_make_pg_session([]))
+        assert index == {}
+
+    def test_patched_data_already_dict(self):
+        """patched_data 若已是 dict（非 JSON 字符串），应直接使用不再解析。"""
+        rows = [{"target_table": "words", "target_id": 5, "patched_data": {"ipa": "/dɒg/"}}]
+        index = _build_override_index(_make_pg_session(rows))
+        assert index["words"][5] == {"ipa": "/dɒg/"}
+
+    def test_multiple_patches_same_table(self):
+        rows = [
+            {"target_table": "words", "target_id": 1, "patched_data": '{"lemma": "corrected"}'},
+            {"target_table": "words", "target_id": 2, "patched_data": '{"audio_url": "http://x.com/a.mp3"}'},
+        ]
+        index = _build_override_index(_make_pg_session(rows))
+        assert len(index["words"]) == 2
+
+    def test_later_row_overwrites_earlier_same_id(self):
+        """同一 (table, id) 的两条补丁，后者覆盖前者（dict 赋值语义）。"""
+        rows = [
+            {"target_table": "words", "target_id": 1, "patched_data": '{"ipa": "/v1/"}'},
+            {"target_table": "words", "target_id": 1, "patched_data": '{"ipa": "/v2/"}'},
+        ]
+        index = _build_override_index(_make_pg_session(rows))
+        assert index["words"][1]["ipa"] == "/v2/"
+
+    def test_cross_table_keys_are_independent(self):
+        """不同表的补丁 id 空间相互独立，不应混用。"""
+        rows = [
+            {"target_table": "words",            "target_id": 1, "patched_data": '{"ipa": "/x/"}'},
+            {"target_table": "concept_definitions", "target_id": 1, "patched_data": '{"definition_text": "fixed"}'},
+        ]
+        index = _build_override_index(_make_pg_session(rows))
+        assert index["words"][1] != index["concept_definitions"][1]
+
+
+# ── TestExportWordsFunnel ─────────────────────────────────────────────────────
+
+class TestExportWordsFunnel:
+    """
+    验证 _export_words 的漏斗输出与 manual_overrides 覆写行为。
+    mock PG Session 模拟漏斗过滤后的结果集（绕过 PG-specific ANY() 语法）。
+    """
+
+    def test_words_written_correctly(self):
+        """_export_words 应将 mock PG 返回的所有词条写入 SQLite。"""
+        conn = _setup_export_conn()
+        pg_rows = [
+            _make_word_row(id=1, lang_id="eng", lemma="dog", pos="NOUN", source_name="Kaikki"),
+            _make_word_row(id=2, lang_id="eng", lemma="cat", pos="NOUN", source_name="Kaikki"),
+        ]
+        count = _export_words(conn, _make_pg_session(pg_rows), word_overrides={})
+        assert count == 2
+        assert conn.execute("SELECT COUNT(*) FROM words").fetchone()[0] == 2
+        conn.close()
+
+    def test_manual_override_replaces_ipa(self):
+        """word_overrides 中的补丁应覆盖目标词条的 IPA 字段。"""
+        conn = _setup_export_conn()
+        pg_rows = [_make_word_row(id=1, lang_id="eng", lemma="dog", pos="NOUN",
+                                  ipa=None, source_name="Kaikki")]
+        _export_words(conn, _make_pg_session(pg_rows), word_overrides={1: {"ipa": "/dɔːg/"}})
+        ipa = conn.execute("SELECT ipa FROM words WHERE id=1").fetchone()[0]
+        assert ipa == "/dɔːg/"
+        conn.close()
+
+    def test_override_does_not_affect_other_words(self):
+        """补丁只影响目标词条，其他词条保持原值。"""
+        conn = _setup_export_conn()
+        pg_rows = [
+            _make_word_row(id=1, lang_id="eng", lemma="dog", pos="NOUN",
+                           ipa="/dɒg/", source_name="Kaikki"),
+            _make_word_row(id=2, lang_id="eng", lemma="cat", pos="NOUN",
+                           ipa="/kæt/", source_name="Kaikki"),
+        ]
+        _export_words(conn, _make_pg_session(pg_rows), word_overrides={1: {"ipa": "/dɔːg/"}})
+        ipa_dog = conn.execute("SELECT ipa FROM words WHERE id=1").fetchone()[0]
+        ipa_cat = conn.execute("SELECT ipa FROM words WHERE id=2").fetchone()[0]
+        assert ipa_dog == "/dɔːg/"  # 补丁生效
+        assert ipa_cat == "/kæt/"   # 原值保留
+        conn.close()
+
+    def test_empty_pg_result_writes_nothing(self):
+        conn = _setup_export_conn()
+        count = _export_words(conn, _make_pg_session([]), word_overrides={})
+        assert count == 0
+        assert conn.execute("SELECT COUNT(*) FROM words").fetchone()[0] == 0
+        conn.close()
+
+    def test_json_traits_serialized_as_string(self):
+        """dict 类型的 traits 字段应被序列化为 JSON 字符串写入 SQLite。"""
+        conn = _setup_export_conn()
+        pg_rows = [_make_word_row(id=1, lang_id="eng", lemma="run", pos="VERB",
+                                  source_name="Kaikki",
+                                  traits={"etymology": "Old English 'rinnan'"})]
+        _export_words(conn, _make_pg_session(pg_rows), word_overrides={})
+        traits = conn.execute("SELECT traits FROM words WHERE id=1").fetchone()[0]
+        assert isinstance(traits, str)
+        assert "Old English" in traits
+        conn.close()
+
+    def test_duplicate_insert_ignored(self):
+        """INSERT OR IGNORE 保证重复写入同一 id 不报错、也不产生重复行。"""
+        conn = _setup_export_conn()
+        pg_row = _make_word_row(id=1, lang_id="eng", lemma="dog", pos="NOUN", source_name="Kaikki")
+        _export_words(conn, _make_pg_session([pg_row]), word_overrides={})
+        _export_words(conn, _make_pg_session([pg_row]), word_overrides={})  # 重复
+        assert conn.execute("SELECT COUNT(*) FROM words").fetchone()[0] == 1
+        conn.close()
+
+    def test_override_json_field_via_patch(self):
+        """通过 override 注入 JSON traits，验证 _row_to_tuple 的补丁覆写逻辑。"""
+        conn = _setup_export_conn()
+        pg_rows = [_make_word_row(id=1, lang_id="eng", lemma="swim", pos="VERB",
+                                  source_name="Kaikki", traits=None)]
+        # 用补丁写入 traits（原来是 None）
+        _export_words(conn, _make_pg_session(pg_rows),
+                      word_overrides={1: {"traits": {"note": "irregular"}}})
+        traits_raw = conn.execute("SELECT traits FROM words WHERE id=1").fetchone()[0]
+        assert traits_raw is not None
+        assert "irregular" in traits_raw
+        conn.close()
+
+
+# ── TestExportSentencesAndLinks ───────────────────────────────────────────────
+
+class TestExportSentencesAndLinks:
+    """
+    验证 _export_example_sentences 和 _export_sentence_word_links 的写入行为。
+    mock PG Session 模拟漏斗过滤后的结果集。
+    """
+
+    def _setup_conn_with_word(self) -> sqlite3.Connection:
+        """预插入一条 word，供 sentence_word_links 外键引用（FK OFF 时可省略）。"""
+        conn = _setup_export_conn()
+        conn.execute(
+            "INSERT OR IGNORE INTO words(id, lang_id, lemma, pos, source_name) "
+            "VALUES (1, 'eng', 'dog', 'NOUN', 'Kaikki')"
+        )
+        conn.commit()
+        return conn
+
+    def test_example_sentences_written(self):
+        conn = self._setup_conn_with_word()
+        pg_rows = [
+            _make_sent_row(id=1001, lang_id="eng", text="the dog runs", source_name="Tatoeba"),
+            _make_sent_row(id=1002, lang_id="eng", text="she has a cat", source_name="Tatoeba"),
+        ]
+        count = _export_example_sentences(conn, _make_pg_session(pg_rows), sent_overrides={})
+        assert count == 2
+        assert conn.execute("SELECT COUNT(*) FROM example_sentences").fetchone()[0] == 2
+        conn.close()
+
+    def test_sentence_text_override_applied(self):
+        """sent_overrides 中的补丁应覆盖 text 字段（纠正错别字场景）。"""
+        conn = self._setup_conn_with_word()
+        pg_rows = [_make_sent_row(id=2001, lang_id="eng", text="origina text", source_name="Tatoeba")]
+        _export_example_sentences(conn, _make_pg_session(pg_rows),
+                                   sent_overrides={2001: {"text": "original text"}})
+        text = conn.execute("SELECT text FROM example_sentences WHERE id=2001").fetchone()[0]
+        assert text == "original text"
+        conn.close()
+
+    def test_sentence_idempotent_insert(self):
+        """同一 sentence_id 重复导出不产生重复行。"""
+        conn = self._setup_conn_with_word()
+        pg_rows = [_make_sent_row(id=3001, lang_id="eng", text="the dog", source_name="Tatoeba")]
+        _export_example_sentences(conn, _make_pg_session(pg_rows), {})
+        _export_example_sentences(conn, _make_pg_session(pg_rows), {})
+        assert conn.execute("SELECT COUNT(*) FROM example_sentences").fetchone()[0] == 1
+        conn.close()
+
+    def test_sentence_word_links_written(self):
+        conn = self._setup_conn_with_word()
+        # 先写入父句子
+        _export_example_sentences(
+            conn,
+            _make_pg_session([_make_sent_row(id=4001, lang_id="eng",
+                                              text="the dog", source_name="Tatoeba")]),
+            {},
+        )
+        link_rows = [
+            {"sentence_id": 4001, "word_id": 1, "group_id": None, "span_start": 4, "span_end": 7}
+        ]
+        count = _export_sentence_word_links(conn, _make_pg_session(link_rows))
+        assert count == 1
+        assert conn.execute("SELECT COUNT(*) FROM sentence_word_links").fetchone()[0] == 1
+        conn.close()
+
+    def test_sentence_word_links_span_values_stored(self):
+        """验证 span_start / span_end 精确存入 SQLite。"""
+        conn = self._setup_conn_with_word()
+        _export_example_sentences(
+            conn,
+            _make_pg_session([_make_sent_row(id=5001, lang_id="eng",
+                                              text="dog", source_name="Tatoeba")]),
+            {},
+        )
+        link_rows = [
+            {"sentence_id": 5001, "word_id": 1, "group_id": None, "span_start": 0, "span_end": 3}
+        ]
+        _export_sentence_word_links(conn, _make_pg_session(link_rows))
+        row = conn.execute(
+            "SELECT span_start, span_end FROM sentence_word_links WHERE sentence_id=5001"
+        ).fetchone()
+        assert row == (0, 3)
+        conn.close()
+
+    def test_sentence_word_links_idempotent(self):
+        """相同 (sentence_id, word_id, span_start) 重复导出不产生重复行。"""
+        conn = self._setup_conn_with_word()
+        _export_example_sentences(
+            conn,
+            _make_pg_session([_make_sent_row(id=6001, lang_id="eng",
+                                              text="the dog", source_name="Tatoeba")]),
+            {},
+        )
+        link_rows = [
+            {"sentence_id": 6001, "word_id": 1, "group_id": None, "span_start": 4, "span_end": 7}
+        ]
+        for _ in range(3):
+            _export_sentence_word_links(conn, _make_pg_session(link_rows))
+        assert conn.execute("SELECT COUNT(*) FROM sentence_word_links").fetchone()[0] == 1
+        conn.close()
+
+    def test_empty_pg_returns_zero(self):
+        conn = self._setup_conn_with_word()
+        assert _export_example_sentences(conn, _make_pg_session([]), {}) == 0
+        assert _export_sentence_word_links(conn, _make_pg_session([])) == 0
+        conn.close()
